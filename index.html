@@ -3494,7 +3494,9 @@
       setTcState("서버 연결됨 · 음성 " + fmtSec(res.voice) + " · " + done + "장면", "ok");
       toast("성우 음성 " + fmtSec(res.voice) + " — " + (res.fit
         ? "오디오 믹서(성우 트랙)에 넣고 장면 길이·SRT를 음성에 맞췄습니다."
-        : "오디오 믹서(성우 트랙)에 넣었습니다. 장면 길이는 그대로(총 " + fmtSec(totalSec()) + ")입니다."));
+        : (res.extended && res.extended.length
+            ? "오디오 믹서(성우 트랙)에 넣었습니다. 음성이 넘친 " + res.extended.join("·") + "장면만 늘렸습니다(총 " + fmtSec(totalSec()) + ")."
+            : "오디오 믹서(성우 트랙)에 넣었습니다. 장면 길이는 그대로(총 " + fmtSec(totalSec()) + ")입니다.")));
     } catch (e){
       failMsg = netMsg(e) || "음성을 만들지 못했습니다.";
       API.stateErr = MSG_MAKE_FAIL;
