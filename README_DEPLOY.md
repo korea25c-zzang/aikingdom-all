@@ -59,6 +59,26 @@
   - 증거 화면: `work/all-v3/evidence/v305_live_topic_field-2026-12-11.png` · `v305_live_title_field-2026-12-11.png` · `v305_live_fit_note-2026-12-11.png` · `v305_live_fit_button-2026-12-11.png` · `v305_live_after_fit-2026-12-11.png` · `v305_fit_box_note-2026-12-11.png` · `v305_fit_button-2026-12-11.png`.
 - 주의: GitHub Pages `Cache-Control: max-age=600` — 배포 직후 10분 안에 이미 열어 둔 화면은 옛 사본일 수 있으니 새로고침(또는 Ctrl+F5)해서 본다.
 
+### 패치 기록 — v3.0.6 (2026-12-12 04:1x · C홍보 · A.총괄실 P2 3건)
+
+A.총괄실 검수에서 나온 **P2 보완 3건만** 반영했다. v3.0.5 기능(프로젝트 이름 맞춤 · 음성 길이 대비 장면 줄이기), 롱폼 11장면·110초·16:9, 배치 생성, 4팀 분리, 하단 고정 문구, 상단 `현재 배정: ○○ · 보관실`, ★ 오미자 기본 목소리, `Korea25c@gmail.com` 팀별 폴더 안내, 타입캐스트 연결, 5호 상황판 기록, 결제 뒤 기능(AI 이미지·AI 영상·정밀 업스케일·1080p), `robots.txt`는 그대로다. 1차 커밋 `9cdefc6` → 최종 `1947f4d`.
+
+| # | 항목 | 수정 |
+|---|---|---|
+| P2-1 | **`AI 영상으로 만들기` 405 콘솔 에러 제거** | AI 영상 API 엔드포인트 상수 `AIV.endpoint`(기본값 `""` = 미연결)와 `aiVideoReady()`를 넣어, **미연결이면 `fetch` 자체를 보내지 않는다**. 버튼을 누르면 그 장면에 `notready` 상태가 붙어 **`AI 영상 서버 미연결 — Ken Burns 무료 모션으로 만들 수 있습니다`** + **`Ken Burns로 바꾸기` 폴백 버튼**이 뜨고, 2단계 AI 영상 상자에는 상시 안내(`#aiVidOff`, 노란 점선)가 보인다. 지정 장면 수·비용은 **0장면 / $0.00** 그대로다. 나중에 서버가 붙으면 `AIV.endpoint`(또는 `window.AK_AI_VIDEO_ENDPOINT`)만 채우면 기존 `makeAiVideo` 경로가 그대로 동작한다("다시 시도" 버튼도 그때만 나온다) |
+| P2-2 | **`.btn.sm` 터치 높이 상향** | `.btn.sm` `min-height 36 → 46px`, 좌우 패딩 11 → 14px, 글자 12.5 → 13px, 모서리 10 → 11px(모바일 520px 이하 패딩 12px). 접힌 프롬프트 상자의 작은 버튼(`.prow .btn`, 28px)도 **44px**로 올렸다. 확인: 화면에 보이는 `.btn.sm` 55개 **최소 높이 44px·최대 46px, 44px 미만 0개**, 글자 잘림·줄바꿈 0건, 가로 넘침(`scrollWidth-clientWidth`) **0px** |
+| P2-3 | **샘플 듣기 중복 TTS 과금 방지(캐시)** | 샘플 오디오를 `성우 id · 모델 · 감정 · 속도 · 문구`를 키로 **메모리 캐시(최대 8개, LRU)** 에 담아, 같은 조건으로 다시 누르면 **TTS 재호출 없이 캐시된 Blob을 즉시 재생**한다(상태줄 `캐시 재생 · 크레딧 0`, 버튼 이름 `▶ 샘플 다시 듣기 (크레딧 0)`). 성우·모델·감정·속도가 하나라도 바뀌면 키가 달라져 새로 만든다. 서버가 끊겨도 캐시가 있으면 재생 버튼이 살아 있다(오프라인 재청취). 감정·모델·속도를 바꾸면 버튼 이름이 바로 캐시 여부로 바뀐다 |
+
+- **검증(라이브 `https://all.korea24c.com/`, 최종 커밋 `1947f4d`)**
+  - [P2-1] 3단계 장면 `🎞️ AI 영상으로 만들기` 클릭 → `fetch` 스파이 기록 **0건**(요청 없음), 상태 `notready`, 안내문·`Ken Burns로 바꾸기` 표시, AI 영상 지정 0장면·`$0.00`. 새로고침 뒤에도 그 장면은 폴백 버튼이 남아 있다. 콘솔 405 없음(요청을 보내지 않으므로 발생 경로 자체가 사라짐).
+  - [P2-2] `AK_ALL.v306().btnSm` → `minHeight 46px`, 보이는 버튼 55개 `under44:0`, `minVisible:46`, `wrapped:[]`, `overflowX:0`. 모바일 규칙(≤520px)도 46px 유지.
+  - [P2-3] 같은 성우(★ 오미자·SSFM 3.0·기본·1.0배)로 ▶ 샘플 듣기 → `이 기기 사용 글자 132 → 174자`(42자 1회) · 프록시 POST 1건 → 곧바로 다시 클릭 → **사용 글자 174자 그대로, POST 0건 추가**, 상태 `캐시 재생 · 크레딧 0`. 감정을 `밝게`로 바꾸면 새로 생성(+42자, 캐시 2개), 다시 `밝게`로 돌아오면 그 키의 캐시를 재생(0자). 시험 생성 4회로 쓴 크레딧은 **약 168자**.
+  - 검증용 읽기 API: `window.AK_ALL.v306()` → `{patch, aiVideo:{ready,endpoint,offShown,offText,count,note,status,statusText,fixShown,fixText}, btnSm:{minHeight,padding,fontSize,count,visible,under44,minVisible,wrapped,overflowX}, sample:{usedChars,bufChars,cacheCount,keys,playingKey,hasBlob,state,btnDisabled}, team, mode}` · `window.AK_ALL.playSample()` · `window.AK_ALL.v3AiVideoClick(i)` · `window.AK_ALL.sampleCacheClear()`.
+  - Pages 빌드 `built`(커밋 `1947f4d`) · 라이브 응답 MD5 `75cd6fdf4a4485845d1dedf92b66bcf8` = 로컬 파일 MD5 · HTTP 200.
+  - 증거 화면: `work/all-v3/evidence/v306_live_ai_video_off-2026-12-12.png` · `v306_live_aivrow_fallback-2026-12-12.png` · `v306_live_btnsm_46px-2026-12-12.png` · `v306_live_sample_cached-2026-12-12.png`.
+- **알려진 한계**: 샘플 캐시는 **그 화면을 열어 둔 동안만** 유지된다(메모리). 새로고침하면 캐시가 비어 첫 재청취는 다시 42자를 쓴다(과금 방지는 '같은 화면에서 여러 번 들을 때'). 원하면 다음 판에 IndexedDB 보관으로 늘릴 수 있다.
+- 주의: GitHub Pages `Cache-Control: max-age=600` — 배포 직후 10분 안에 이미 열어 둔 화면은 옛 사본일 수 있으니 새로고침(또는 Ctrl+F5)해서 본다. 실제로 배포 직후 첫 확인 때 브라우저가 옛 사본(직전 커밋)을 물고 있어 `?v=<커밋>`으로 다시 열어 최종본을 확인했다.
+
 ### 저장 구조 (v3.0에서 더해진 것)
 
 | 키 | 위치 | 내용 |
