@@ -169,7 +169,9 @@
   .btn.primary{background:linear-gradient(140deg,var(--gold),#FDE68A);border-color:transparent;color:#1A1500;box-shadow:0 10px 22px rgba(250,204,21,.2)}
   .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1500}
   .btn.ghost{background:transparent}
-  .btn.sm{min-height:36px;padding:0 11px;font-size:12.5px;border-radius:10px}
+  .btn.sm{min-height:46px;padding:0 14px;font-size:13px;border-radius:11px}   /* v3.0.6 — 시니어·모바일 터치 높이 36 → 46px(권장 44px 이상) */
+  .btn.sm.ghost{padding:0 13px}
+  @media (max-width:520px){ .btn.sm{min-height:46px;padding:0 12px} }
   .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
   /* 오른쪽 설정 패널 */
@@ -418,6 +420,9 @@
   .envline{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
   .envline b{color:var(--ink-soft)}
   .aiwarn{margin-top:8px;padding:9px 10px;border-radius:9px;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.1);font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.55}
+  /* v3.0.6 — AI 영상 서버 미연결 상시 안내(요청을 보내지 않는다) */
+  .aivoff{margin:6px 0 0;padding:9px 10px;border-radius:9px;border:1px dashed rgba(250,204,21,.45);background:rgba(250,204,21,.07);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .aivoff b{color:var(--gold)}
   .imgcard .aiimgstat{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--gold);line-height:1.5}
   .imgcard textarea.pr{width:100%;resize:vertical;min-height:70px;margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
   .prow{display:flex;justify-content:flex-end;margin-top:5px}
@@ -705,6 +710,7 @@
           <div class="costline"><span>1순위 Pika</span><b>720p $0.04/초 · 1080p $0.06/초</b></div>
           <div class="costline"><span>2순위 Kling</span><b>$0.11~$0.17/초</b><span class="badge2">나중에 켜짐</span></div>
           <p class="envline">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 업스케일합니다 · AI 영상 API 키는 서버에만</p>
+          <p class="aivoff" id="aiVidOff" hidden>💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
           <p class="costline" id="aiVidCost">지정 0장면 — 지금 $0.00</p>
           <p class="aiwarn" id="aiVidNote" hidden></p>
         </div>
@@ -3169,7 +3175,12 @@
   };
   var IDB = { db: null, failed: false };
   var PROJ = { id: "", restoring: false, lastAt: 0, migrated: false, assetsOk: 0, assetsMiss: 0 };
-  var AIV = { busy: {} };
+  /* v3.0.6 — AI 영상 API 는 아직 서버에 연결되지 않았다(빈 값 = 미연결).
+     미연결이면 405 콘솔 에러가 나는 fetch 를 아예 보내지 않고 안내+Ken Burns 폴백만 띄운다. */
+  var AIV = { busy: {}, endpoint: (typeof window !== "undefined" && window.AK_AI_VIDEO_ENDPOINT) || "" };
+  function aiVideoReady(){ return !!AIV.endpoint; }
+  var MSG_AIV_OFF = "AI 영상은 아직 서버·결제가 연결되지 않아 만들 수 없습니다. 지금은 Ken Burns 무료 모션으로 장면을 움직여 주세요.";
+  var MSG_AIV_OFF_ROW = "AI 영상 서버 미연결 — Ken Burns 무료 모션으로 만들 수 있습니다";
   var AIB = { blocked: 0 };
 
   /* ── 날짜·시간 (한국 시간) ── */
@@ -3521,13 +3532,17 @@
       btn.classList.toggle("gold", !!sc.aiVideo && status !== "failed");
       btn.textContent = sc.aiVideo ? "🎞️ AI 영상 지정됨 (누르면 해제)" : "🎞️ AI 영상으로 만들기";
     }
-    var map = { "":"Ken Burns 무료 모션", selected:"AI 영상 지정 — 만들어 보세요", making:"AI 영상 만드는 중…", failed:"AI 영상 만들기 실패", kenburns:"Ken Burns로 바꿈" };
+    var map = { "":"Ken Burns 무료 모션", selected:"AI 영상 지정 — 만들어 보세요", making:"AI 영상 만드는 중…", failed:"AI 영상 만들기 실패", kenburns:"Ken Burns로 바꿈", notready:MSG_AIV_OFF_ROW };
     if (st) st.textContent = map[status] || status;
-    if (note){ note.hidden = status !== "failed"; note.textContent = status === "failed" ? "AI 영상 만들기에 실패했습니다. Ken Burns로 바꿀까요?" : ""; }
+    if (note){
+      note.hidden = (status !== "failed" && status !== "notready");
+      note.textContent = status === "failed" ? "AI 영상 만들기에 실패했습니다. Ken Burns로 바꿀까요?"
+        : (status === "notready" ? "AI 영상 서버·결제가 아직 연결되지 않았습니다 — 이 장면은 Ken Burns 무료 모션으로 만들 수 있습니다." : "");
+    }
     if (fix){
-      fix.hidden = status !== "failed";
+      fix.hidden = (status !== "failed" && status !== "notready");
       fix.innerHTML = '<button type="button" class="btn sm" data-kb="' + i + '">Ken Burns로 바꾸기</button>' +
-                      '<button type="button" class="btn sm ghost" data-retryai="' + i + '">다시 시도</button>';
+                      (status === "failed" ? '<button type="button" class="btn sm ghost" data-retryai="' + i + '">다시 시도</button>' : '');
     }
   }
   function toggleAiVideo(i){
@@ -3544,6 +3559,14 @@
       toast("AI 영상은 한 번에 1~" + V2.aiVideoMax + "개 장면까지만 만들 수 있습니다.");
       return;
     }
+    /* v3.0.6 — 서버 미연결이면 네트워크 요청 자체를 보내지 않고 안내+Ken Burns 폴백만 띄운다(405 콘솔 에러 0) */
+    if (!aiVideoReady()){
+      sc.aiVideo = 0; sc.aiVideoStatus = "notready";
+      aiVideoNote(MSG_AIV_OFF);
+      syncAiVideoRow(i); syncAiVideoPanel(); saveState();
+      toast(MSG_AIV_OFF);
+      return;
+    }
     sc.aiVideo = 1;
     sc.aiVideoStatus = "making";
     aiVideoNote("");
@@ -3552,7 +3575,9 @@
   }
   function makeAiVideo(i){
     var sc = state.scenes[i];
-    if (!sc || !sc.aiVideo) return;
+    if (!sc) return;
+    if (!aiVideoReady()){ aiVideoNotReady(i); return; }   /* v3.0.6 — 미연결이면 fetch 0 */
+    if (!sc.aiVideo) return;
     if (AIV.busy[i]) return;
     AIV.busy[i] = true;
     sc.aiVideoStatus = "making";
@@ -3565,7 +3590,7 @@
       setTimeout(function(){ aiVideoFailed(i); }, wait);
     };
     try {
-      fetch("/api/ai-video", { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: body })
+      fetch(AIV.endpoint, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: body })
         .then(function(r){ throw new Error("HTTP " + r.status); })
         .catch(function(){ fail(); });
     } catch (e){ fail(); }
@@ -3578,6 +3603,22 @@
     aiVideoNote("AI 영상 만들기에 실패했습니다. Ken Burns로 바꿀까요?");
     toast("AI 영상 만들기에 실패했습니다. Ken Burns로 바꿀까요?");
     saveState();
+  }
+  /* v3.0.6 — 서버 미연결 안내 + 폴백 UI(네트워크 요청 없음) */
+  function aiVideoNotReady(i){
+    var sc = state.scenes[i];
+    if (!sc) return;
+    AIV.busy[i] = false;
+    sc.aiVideo = 0;
+    sc.aiVideoStatus = "notready";
+    syncAiVideoRow(i); syncAiVideoPanel();
+    aiVideoNote(MSG_AIV_OFF);
+    toast(MSG_AIV_OFF);
+    saveState();
+  }
+  function syncAiVideoReady(){
+    var el = $("#aiVidOff");
+    if (el) el.hidden = aiVideoReady();
   }
   function kenBurnsOf(i){
     var sc = state.scenes[i];
@@ -4263,7 +4304,7 @@
   var API = {
     voices:null, voicesLoading:false, busy:false, gmBusy:false,
     lastSec:0, sampleUrl:"", wavUrl:"", stateErr:"", stateDetail:"", filter:"all", stale:false,
-    sampleBusy:false, sampleBlob:"", mp3Busy:false, mp3Url:"", srt:"",
+    sampleBusy:false, sampleBlob:"", sampleCache:{}, sampleKey:"", mp3Busy:false, mp3Url:"", srt:"",
     proxy:{ connected:false, checking:false, checked:false, pending:true, plan:"", err:"", lastMs:0 }
   };
 
@@ -4381,7 +4422,12 @@
     var lb = $("#tcLoadBtn");
     if (lb){ lb.disabled = API.voicesLoading; lb.textContent = API.voicesLoading ? "불러오는 중…" : "보이스 목록 불러오기"; }
     var sb = $("#tcSample");
-    if (sb) sb.disabled = !st.typecast || !state.cfg.voice.id || API.sampleBusy || API.busy;
+    if (sb){
+      /* v3.0.6 — 이 성우·감정·속도로 이미 만든 샘플이 있으면 서버가 없어도(오프라인) 다시 들을 수 있다 */
+      var sampleCached = !!sampleCacheGet(sampleKeyOf(state.cfg.voice));
+      sb.disabled = (!st.typecast && !sampleCached) || !state.cfg.voice.id || API.sampleBusy || API.busy;
+      sb.textContent = sampleCached ? "▶ 샘플 다시 듣기 (크레딧 0)" : "▶ 샘플 듣기";
+    }
 
     /* v3.0.1 — 확인이 끝나기 전에는 '미연결'을 보이지 않고 '연결 확인 중…'을 유지한다 */
     if (proxyPending()) setHead("타입캐스트 연결 확인 중…", "wait");
@@ -5031,29 +5077,74 @@
     return { ok: !failMsg, scenes: done, spent: spent, sec: failMsg ? 0 : API.lastSec };
   }
 
-  /* 샘플 듣기 — 서버 프록시로 짧은 문장을 실제로 만 들어 본다 */
+  /* 샘플 듣기 — 서버 프록시로 짧은 문장을 실제로 만 들어 본다
+     v3.0.6 — 같은 성우·문구·모델·감정·속도면 이미 만든 오디오를 캐시에서 바로 재생(재클릭 TTS 재호출·중복 과금 0) */
+  var TC_SAMPLE_CACHE_MAX = 8;
+  function sampleKeyOf(v){
+    if (!v || !v.id) return "";
+    return [v.id, v.model || "ssfm-v30", v.emotion || "normal", String(Number(v.speed) || 1), TC_SAMPLE_TEXT].join("|");
+  }
+  function sampleCacheGet(k){
+    var c = k ? API.sampleCache[k] : null;
+    return (c && c.url) ? c : null;
+  }
+  function sampleCachePut(k, url, mime){
+    if (!k || !url) return;
+    var keys = Object.keys(API.sampleCache);
+    if (keys.length >= TC_SAMPLE_CACHE_MAX){
+      keys.sort(function(a, b){ return (API.sampleCache[a].ts || 0) - (API.sampleCache[b].ts || 0); });
+      for (var j = 0; j < keys.length - TC_SAMPLE_CACHE_MAX + 1; j++){
+        var o = API.sampleCache[keys[j]];
+        try { if (o && o.url && o.url !== API.sampleBlob) URL.revokeObjectURL(o.url); } catch (e){}
+        delete API.sampleCache[keys[j]];
+      }
+    }
+    API.sampleCache[k] = { url: url, mime: mime || "audio/wav", ts: Date.now() };
+  }
+  function playSampleAudio(url){
+    if (API.sampleAudio){ try { API.sampleAudio.pause(); } catch (e){} }
+    API.sampleBlob = url;
+    var a = new Audio();
+    a.preload = "auto";
+    a.src = url;
+    API.sampleAudio = a;
+    try { a.play(); } catch (e){ /* 브라우저가 소리를 막아도 파일은 만들어진 상태 */ }
+    return a;
+  }
+  function sampleSpentChars(){ return TC_SAMPLE_TEXT.length; }
   async function playSample(){
     var v = state.cfg.voice;
     if (!v.id){ toast("목소리를 먼저 고르세요."); return false; }
     if (API.sampleBusy || API.busy) return false;
+    var key = sampleKeyOf(v);
+    var cached = sampleCacheGet(key);
+    if (cached){
+      /* 캐시 재생 — 서버 요청도, 크레딧 차감도 없다 */
+      API.stateErr = ""; API.stateDetail = "";
+      syncApiUI();
+      playSampleAudio(cached.url);
+      API.sampleKey = key;
+      setTcState("샘플 캐시 재생 · " + (v.name || "") + " — 크레딧 0자", "ok");
+      toast("이미 만든 샘플을 다시 재생했습니다 — 크레딧을 쓰지 않습니다.");
+      return true;
+    }
     if (!API.proxy.connected){
       var okp = await proxyHealth({ silent: false });
       if (!okp){ toast(MSG_SAMPLE_FAIL); return false; }
     }
     API.sampleBusy = true; API.stateErr = ""; API.stateDetail = "";
+    var okMsg = "";
     syncApiUI();
     setTcState("미리듣는 중…");
     try {
       var got = await proxyTTS(TC_SAMPLE_TEXT, v);
-      if (API.sampleBlob) URL.revokeObjectURL(API.sampleBlob);
-      API.sampleBlob = URL.createObjectURL(new Blob([got.buf], { type: got.mime || "audio/wav" }));
-      var a = new Audio();
-      a.preload = "auto";
-      a.src = API.sampleBlob;
-      API.sampleAudio = a;
-      try { await a.play(); } catch (e){ /* 브라우저가 소리를 막아도 파일은 만들어졌다 */ }
-      setTcState("샘플 준비 · " + (v.name || "") + " — ▶ 를 다시 누르면 재생", "ok");
-      toast("샘플을 만들었습니다 — " + (v.name || "선택한 목소리"));
+      var url = URL.createObjectURL(new Blob([got.buf], { type: got.mime || "audio/wav" }));
+      sampleCachePut(key, url, got.mime || "audio/wav");
+      playSampleAudio(url);
+      API.sampleKey = key;
+      okMsg = "샘플 준비 · " + (v.name || "") + " — ▶ 를 다시 누르면 캐시로 바로 재생(크레딧 0)";
+      setTcState(okMsg, "ok");
+      toast("샘플을 만들었습니다 — " + (v.name || "선택한 목소리") + " (약 " + sampleSpentChars() + "크레딧, 다시 들을 때는 0)");
       return true;
     } catch (e){
       API.stateErr = MSG_SAMPLE_FAIL;
@@ -5064,6 +5155,7 @@
       API.sampleBusy = false;
       syncApiUI();
       if (API.stateErr === MSG_SAMPLE_FAIL) setTcState(MSG_SAMPLE_FAIL, "err");
+      else if (okMsg) setTcState(okMsg, "ok");
     }
   }
 
@@ -6095,6 +6187,7 @@
     batchLoad();
     renderProjList();
     syncAiVideoPanel();
+    syncAiVideoReady();
     state.scenes.forEach(function(s, i){ syncAiVideoRow(i); });
     if (restored) setChip("ok"); else setChip("");
     /* restoreAssets 는 아래 updateFormatNotice 뒤에서 한 번만 부른다 */
@@ -6115,7 +6208,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.0.5",         /* v3.0.5 — 프로젝트 이름 맞춤 · 음성 길이 대비 장면 줄이기 */
+    patch: "3.0.6",         /* v3.0.6 — A총괄 P2 보완 3건(AI 영상 405 제거·버튼 터치 높이·샘플 캐시) */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
@@ -6213,6 +6306,52 @@
         voiceParts: (state.voiceParts || []).slice(), voiceDurs: (state.voiceDurs || []).slice(),
         scenes: state.scenes.map(function(s){ return s.dur; })
       };
+    },
+    /* ── v3.0.6 검증용 (읽기·제어) — P2 보완 3건 ── */
+    v306: function(){
+      var off = $("#aiVidOff");
+      var sm = document.querySelector(".btn.sm");
+      var cs = sm ? getComputedStyle(sm) : null;
+      var d = document.documentElement;
+      var r = sm ? sm.getBoundingClientRect() : null;
+      return {
+        patch: "3.0.6",
+        aiVideo: {
+          ready: aiVideoReady(), endpoint: AIV.endpoint,
+          offShown: off ? !off.hidden : false,
+          offText: off ? off.textContent.replace(/\s+/g, " ").trim() : "",
+          count: aiVideoCount(),
+          note: ($("#aiVidNote") && !$("#aiVidNote").hidden) ? $("#aiVidNote").textContent : "",
+          status: state.scenes.map(function(s){ return s.aiVideoStatus || ""; }),
+          statusText: state.scenes.map(function(s, i){ var e = document.querySelector('[data-aivstat="' + i + '"]'); return e ? e.textContent : ""; }),
+          fixShown: state.scenes.map(function(s, i){ var e = document.querySelector('[data-aivfix="' + i + '"]'); return e ? !e.hidden : false; }),
+          fixText: state.scenes.map(function(s, i){ var e = document.querySelector('[data-aivfix="' + i + '"]'); return (e && !e.hidden) ? e.textContent.replace(/\s+/g, " ").trim() : ""; })
+        },
+        btnSm: {
+          minHeight: cs ? cs.minHeight : "", padding: cs ? cs.padding : "", fontSize: cs ? cs.fontSize : "",
+          rectHeight: r ? Math.round(r.height * 10) / 10 : 0,
+          count: $all(".btn.sm").length,
+          under44: $all(".btn.sm").filter(function(b){ return b.getBoundingClientRect().height < 44; }).length,
+          overflowX: Math.max(0, d.scrollWidth - d.clientWidth)
+        },
+        sample: {
+          usedChars: tcUsed(), bufChars: TC_SAMPLE_TEXT.length,
+          cacheCount: Object.keys(API.sampleCache).length,
+          keys: Object.keys(API.sampleCache),
+          playingKey: API.sampleKey,
+          hasBlob: !!API.sampleBlob,
+          state: $("#tcState") ? $("#tcState").textContent : "",
+          btnDisabled: $("#tcSample") ? !!$("#tcSample").disabled : null
+        },
+        team: state.team, mode: state.mode
+      };
+    },
+    playSample: playSample,
+    v3AiVideoClick: function(i){ toggleAiVideo(Number(i) || 0); return { count: aiVideoCount(), status: state.scenes.map(function(s){ return s.aiVideoStatus || ""; }) }; },
+    sampleCacheClear: function(){
+      Object.keys(API.sampleCache).forEach(function(k){ var o = API.sampleCache[k]; try { if (o && o.url && o.url !== API.sampleBlob) URL.revokeObjectURL(o.url); } catch (e){} });
+      API.sampleCache = {}; API.sampleKey = "";
+      return { cacheCount: 0 };
     },
     fitVoice: fitScenesToVoice,
     syncTopic: syncAutoTopic,
