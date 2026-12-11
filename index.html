@@ -39,7 +39,7 @@
      기본 예시 대본을 5장면 약 290자(≈44초) 홍보 대본으로 교체했다.
    - v2.0 (2단계): ① 3단계 'AI 이미지→영상' 포인트 장면 1~2개(Pika 1순위·Kling 2순위, 서버 API 미연결이라
      실행하면 실패 안내 + 원클릭 Ken Burns 전환) ② 2단계 'AI 이미지 만들기'(제미나이 Nano Banana 2.1, 결제 전이라
-     안내만 — 키는 서버 환경변수 GEMINI_API_KEY 에만, 브라우저 0바이트) ③ 프로젝트 자동 저장(localStorage + IndexedDB,
+     안내만 — 키는 서버 환경변수 GEMINI_API_KEY 에만, 브라우저 0바이트) ③ 프로젝트 자동 저장(작업본은 브라우저 저장소 — localStorage·IndexedDB, 최종 보관은 팀별 Google 드라이브 폴더)
      대본·사진·성우·BGM·장면 길이·AI 영상 지정, '✓ 저장됨' 표시, 여러 프로젝트 목록) ④ 6단계 '5호 상황판에 기록하기'
      (상황판은 다른 사이트라 기록 형식만 맞춰 hub/receive.html 로 넘긴다 — 상황판 파일은 건드리지 않음)
      ⑤ 'AI 업스케일(정밀 모드)' 선택 옵션(1080p 최종에서만, 기본은 무료 업스케일)
@@ -595,7 +595,7 @@
           <div class="teamuse" id="teamUse">이번 달 타입캐스트 <b>0자</b> 사용 · 남은 약 <b>50,000</b> 크레딧</div>
           <p class="teamlimit" id="teamLimit" role="status" aria-live="polite" hidden>이번 달 한도를 넘었습니다</p>
           <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 예시 대본도 팀마다 다르고, 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
-          <p class="teamstore" id="teamStoreNote">각 팀 저장소는 Google 드라이브 각자 폴더(01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실)입니다. 이 브라우저(localStorage + IndexedDB)는 팀별 작업 공간입니다.</p>
+          <p class="teamstore" id="teamStoreNote">팀 저장 위치는 <b>구글 드라이브(Korea25c@gmail.com)</b>의 팀별 폴더입니다 — A 총괄 → 01_A총괄_보관실 · B 기획 → 02_B기획_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실.</p>
         </div>
 
         <label class="fl">영상 길이 <span class="cnt" id="modeCnt">숏폼 50초</span></label>
@@ -652,9 +652,9 @@
         <div class="phead"><span class="badge gold">2단계</span><h2 id="ph2">이미지</h2></div>
         <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나 <b>드라이브에서 가져오거나</b>, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
         <div class="drivebox" id="driveBox">
-          <div class="dh"><b>📁 드라이브 폴더를 4팀과 공유해주세요</b><span class="badge2" id="driveBadge">미연결</span></div>
-          <p>장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
-          <p class="dnote">각 팀원은 <b>본인 Google 계정</b>으로 로그인해 <b>자기 드라이브 권한으로만</b> 사진을 가져옵니다. 다른 사람 드라이브를 몰래 보지 않습니다. 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
+          <div class="dh"><b>📁 팀 드라이브 Korea25c@gmail.com · 4팀 보관실</b><span class="badge2" id="driveBadge">미연결</span></div>
+          <p>장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>팀 드라이브(Korea25c@gmail.com)</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
+          <p class="dnote">팀 드라이브는 <b>Korea25c@gmail.com</b> 고정 계정이고, 팀별 보관실은 01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실입니다. 사진을 고를 때만 로그인하며 <b>로그인한 계정이 열 수 있는 것만</b> 가져옵니다(다른 사람 드라이브를 몰래 보지 않습니다). 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
           <p class="dstat" id="driveStatus" role="status" aria-live="polite" hidden></p>
           <p class="dhint" id="driveHint" hidden></p>
         </div>
@@ -864,9 +864,9 @@
 
         <div class="projbox" id="projBox">
           <h3>프로젝트 자동 저장 <span class="badge2" id="projBadge">저장 준비</span></h3>
-          <p class="teamscope" id="projTeamNote">현재 팀: <b id="projTeamName">A 총괄</b> · 독립 저장소(<code id="projTeamStore">team_A</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
-          <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 이 브라우저(localStorage + IndexedDB)에 자동 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
-          <p class="teamstore" id="projStoreNote">각 팀 저장소는 Google 드라이브 각자 폴더(01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실)입니다. 이 브라우저(localStorage + IndexedDB)는 팀별 작업 공간입니다.</p>
+          <p class="teamscope" id="projTeamNote">현재 팀: <b id="projTeamName">A 총괄</b> · 보관실(<code id="projTeamStore">01_A총괄_보관실</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
+          <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 프로젝트 한 묶음으로 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
+          <p class="teamstore" id="projStoreNote">이 프로젝트의 저장 위치는 <b>구글 드라이브(Korea25c@gmail.com)</b> 팀별 폴더입니다 — A 총괄 → 01_A총괄_보관실 · B 기획 → 02_B기획_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실. 완성본(480p·1080p·포스터)과 제작 기록은 그 팀 폴더에 저장합니다.</p>
           <ul class="projlist" id="projList"></ul>
           <div class="row">
             <button type="button" class="btn sm ghost" id="projSaveNowBtn">지금 저장</button>
@@ -942,7 +942,7 @@
       타입캐스트 키는 <b>서버(Google Apps Script 비밀 속성)</b>에만 있고 브라우저는 프록시 URL만 부릅니다 —
       소스·localStorage·로그에 키가 한 글자도 들어가지 않습니다. 제미나이는 구글 AI Studio가 브라우저 직접 호출(CORS)을 허용해
       <b>이 기기의 키</b>로 연결합니다. 둘 다 없으면 기존 <b>내 사진·내 성우 파일 올리기</b>는 그대로 동작합니다.
-      드라이브 사진은 <b>로그인한 본인 계정의 권한</b>으로만 가져오며, OAuth 토큰은 저장하지 않습니다.
+      드라이브 사진은 <b>팀 드라이브(Korea25c@gmail.com)</b> 기준으로 <b>로그인한 계정이 열 수 있는 것만</b> 가져오며, OAuth 토큰은 저장하지 않습니다.
     </div>
     <div class="dlgfoot">
       <button type="button" class="btn primary" id="apiCloseBtn">닫기</button>
@@ -1284,7 +1284,7 @@
     setText("teamScopeStore", FOOT_DRIVE[t] || FOOT_DRIVE.A);
     setText("teamScopeCount", String(cnt));
     setText("projTeamName", TEAMS[t]);
-    setText("projTeamStore", "team_" + t);
+    setText("projTeamStore", FOOT_DRIVE[t] || ("team_" + t));
     setText("projTeamCount", String(cnt));
     $all("#teamStrip button").forEach(function(b){
       var k = b.getAttribute("data-strip-team"), on = k === t, c = teamProjCount(k);
@@ -3060,7 +3060,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     7-B. v2.0 2단계 — 프로젝트 자동 저장(localStorage + IndexedDB) · AI 이미지/영상 · 업스케일 · 상황판 기록
+     7-B. v2.0 2단계 — 프로젝트 자동 저장(작업본: localStorage·IndexedDB) · AI 이미지/영상 · 업스케일 · 상황판 기록
      · 키는 브라우저에 두지 않는다(AI 이미지·AI 영상은 서버 유료 연결 뒤에만 동작)
      · 5호 상황판은 다른 사이트(studio.korea24c.com)라 기록은 전용 전달 페이지로 넘긴다
      ══════════════════════════════════════════════════════════ */
