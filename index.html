@@ -400,6 +400,9 @@
   .envline b{color:var(--ink-soft)}
   .aiwarn{margin-top:8px;padding:9px 10px;border-radius:9px;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.1);font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.55}
   .imgcard .aiimgstat{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--gold);line-height:1.5}
+  .imgcard textarea.pr{width:100%;resize:vertical;min-height:70px;margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  .prow{display:flex;justify-content:flex-end;margin-top:5px}
+  .prow .btn{min-height:28px;font-size:11px}
   .btn.sm.aiimg{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.42);color:#BFDBFE}
   .aivrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;padding:7px 8px;border-radius:10px;background:#101722;border:1px dashed var(--line-2)}
   .aivrow .sn2{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;background:#1B2434;border:1px solid var(--line);color:var(--blue)}
@@ -560,7 +563,7 @@
         <div id="imgCards"></div>
         <div class="aibox2" id="aiImageBox">
           <div class="ah">🖼️ AI 이미지 만들기 <span class="badge2 wait" id="aiImgBadge">결제 전 · 꺼짐</span></div>
-          <p>장면 대본과 <b>이미지 프롬프트</b>로 사진을 만듭니다. 결제가 끝나면 서버에서 <b>제미나이 Nano Banana 2.1</b>로 만들고, 지금은 버튼을 누르면 안내만 나옵니다.</p>
+          <p>장면 대본과 <b>이미지 프롬프트</b>로 사진을 만듭니다. 결제가 끝나면 서버에서 <b>제미나이 Nano Banana 2.1</b>로 만들고, 지금은 버튼을 누르면 안내만 나옵니다. 프롬프트는 장면마다 <b>‘이미지 프롬프트’</b>에서 직접 고칠 수 있습니다.</p>
           <input class="inp" id="aiImgStyle" type="text" autocomplete="off" placeholder="색감·구도 지시(선택) — 예) 따뜻한 겨울 저녁, 부산 바다, 사람 없이">
           <div class="swrow"><span>이미지 안에 한글 글자 넣지 않기(왜곡 방지)</span><label class="switch"><input type="checkbox" id="swAiNoText" checked aria-label="이미지 안에 한글 글자 넣지 않기"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>같은 프로젝트 안에서 색감·캐릭터 일관성 유지</span><label class="switch"><input type="checkbox" id="swAiConsist" checked aria-label="같은 프로젝트 안에서 색감·캐릭터 일관성 유지"><span class="tr"></span><span class="kn"></span></label></div>
@@ -915,7 +918,7 @@
     var out = [];
     for (var i = 0; i < 5; i++){
       out.push({ sub:"", narr:"", mood:"", dur:10, motion: MOTIONS[i % 4][0], seed: i + 1, variant: 0, img:null, imgName:"",
-                 imgBlob:null, aiVideo:0, aiVideoStatus:"", hasImgFlag:false });   /* v2.0 — AI 영상 지정·저장본 표시 */
+                 imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false });   /* v2.0 — AI 영상·프롬프트·저장본 표시 */
     }
     return out;
   }
@@ -2365,7 +2368,10 @@
           '<button type="button" class="btn sm ghost" data-clear="' + i + '" hidden>사진 빼기</button>' +
         '</div>' +
         '<p class="aiimgstat" data-aiimgstat="' + i + '" hidden></p>' +
-        '<details><summary>이미지 프롬프트</summary><p class="pr" data-prompt="' + i + '"></p></details>' +
+        '<details><summary>이미지 프롬프트 (장면 대본 + 내 지시)</summary>' +
+          '<textarea class="inp pr" data-promptedit="' + i + '" rows="3" aria-label="장면 ' + (i+1) + ' 이미지 프롬프트"></textarea>' +
+          '<div class="prow"><button type="button" class="btn sm ghost" data-promptreset="' + i + '">추천 프롬프트로</button></div>' +
+        '</details>' +
         '<input type="file" accept="image/*" data-file="' + i + '" hidden>' +
         '</div>';
       host.appendChild(card);
@@ -2385,6 +2391,22 @@
     $all("[data-aiimg]").forEach(function(b){
       b.addEventListener("click", function(){
         aiImageBlocked(Number(b.getAttribute("data-aiimg")));   /* v2.0 — 결제 전이라 안내만 */
+      });
+    });
+    $all("[data-promptedit]").forEach(function(el){
+      el.addEventListener("input", function(){
+        state.scenes[Number(el.getAttribute("data-promptedit"))].imgPrompt = el.value;
+        saveState();
+      });
+    });
+    $all("[data-promptreset]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = Number(b.getAttribute("data-promptreset"));
+        state.scenes[i].imgPrompt = "";
+        var el = document.querySelector('[data-promptedit="' + i + '"]');
+        if (el) el.value = defaultImgPrompt(i);
+        saveState();
+        toast((i + 1) + "장면 프롬프트를 추천값으로 되돌렸습니다.");
       });
     });
     $all("[data-file]").forEach(function(inp){
@@ -2473,6 +2495,19 @@
     });
   }
 
+  /* v2.0 — 장면 이미지 프롬프트 기본값(장면 대본 + 색감·옵션). 사용자가 고쳐 쓰면 그 값을 저장한다 */
+  function defaultImgPrompt(i){
+    var sc = state.scenes[i] || {};
+    var pal = paletteOf(sc);
+    var bits = [];
+    if (state.aiImg && state.aiImg.style) bits.push(state.aiImg.style);
+    bits.push("vertical cinematic background, " + (sc.sub ? "theme: " + String(sc.sub).slice(0, 60) : "calm minimal mood"));
+    bits.push("palette " + pal.a + " / " + pal.b + " with " + pal.c + " accent, soft light, lots of empty space at the bottom");
+    if (!state.aiImg || state.aiImg.noText !== false) bits.push("no text, no letters (이미지 안 한글 글자 넣지 않기 — 왜곡 방지)");
+    if (!state.aiImg || state.aiImg.consist !== false) bits.push("same color palette and same character design as the other scenes in this project");
+    return bits.join(", ");
+  }
+
   function syncImageCard(i){
     var sc = state.scenes[i];
     var tag = document.querySelector('[data-tag="' + i + '"]');
@@ -2482,16 +2517,10 @@
     }
     var clr = document.querySelector('[data-clear="' + i + '"]');
     if (clr) clr.hidden = !sc.img;
-    var pr = document.querySelector('[data-prompt="' + i + '"]');
-    if (pr){
-      var pal = paletteOf(sc);
-      var bits = [];
-      if (state.aiImg && state.aiImg.style) bits.push(state.aiImg.style);
-      bits.push("vertical cinematic background, " + (sc.sub ? "theme: " + sc.sub.slice(0, 40) : "calm minimal mood"));
-      bits.push("palette " + pal.a + " / " + pal.b + " with " + pal.c + " accent, soft light, lots of empty space at the bottom");
-      if (!state.aiImg || state.aiImg.noText !== false) bits.push("no text, no letters (이미지 안 한글 글자 넣지 않기 — 왜곡 방지)");
-      if (!state.aiImg || state.aiImg.consist !== false) bits.push("same color palette and same character design as the other scenes in this project");
-      pr.textContent = bits.join(", ");
+    var pe = document.querySelector('[data-promptedit="' + i + '"]');
+    if (pe && document.activeElement !== pe){
+      var own = (sc.imgPrompt || "").trim();
+      pe.value = own ? sc.imgPrompt : defaultImgPrompt(i);
     }
     var thumb = document.querySelector('[data-thumb="' + i + '"]');
     if (thumb){
@@ -2774,7 +2803,7 @@
       audio: state.audio, saveQual: state.saveQual, upscale: !!state.upscale, aiImg: state.aiImg, scene: state.scene,
       scenes: state.scenes.map(function(s){
         return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, seed:s.seed, variant:s.variant,
-                 aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", hasImg: !!s.img };
+                 aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", imgPrompt: s.imgPrompt || "", hasImg: !!s.img };
       })
     };
   }
@@ -3597,6 +3626,7 @@
         state.scenes[i].aiVideo = s.aiVideo ? 1 : 0;
         state.scenes[i].aiVideoStatus = String(s.aiVideoStatus || "");
         state.scenes[i].imgName = String(s.imgName || "");
+        state.scenes[i].imgPrompt = String(s.imgPrompt || "");
         state.scenes[i].hasImgFlag = !!s.hasImg;
       });
     }
