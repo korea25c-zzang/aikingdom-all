@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#12161F">
 <meta name="robots" content="noindex, nofollow">
-<title>Ai KingDom 올인원 · all.korea24c.com</title>
-<meta name="description" content="Ai KingDom 올인원 스튜디오 1단계 — 텍스트·이미지·영상·음성·음악·완성을 한 화면에서. all.korea24c.com">
+<title>Ai KingDom 올인원 3단계 · all.korea24c.com</title>
+<meta name="description" content="Ai KingDom 올인원 스튜디오 3단계 — 숏폼 50초·롱폼 110초, 배치 생성, 4팀 공용. 텍스트·이미지·영상·음성·음악·완성을 한 화면에서. all.korea24c.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ai KingDom 올인원">
 <meta property="og:title" content="Ai KingDom 올인원 · all.korea24c.com">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v2.0 (2026-12-11 · 2단계)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (2026-12-11 · 3단계)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
@@ -43,6 +43,15 @@
      대본·사진·성우·BGM·장면 길이·AI 영상 지정, '✓ 저장됨' 표시, 여러 프로젝트 목록) ④ 6단계 '5호 상황판에 기록하기'
      (상황판은 다른 사이트라 기록 형식만 맞춰 hub/receive.html 로 넘긴다 — 상황판 파일은 건드리지 않음)
      ⑤ 'AI 업스케일(정밀 모드)' 선택 옵션(1080p 최종에서만, 기본은 무료 업스케일)
+   - v3.0 (3단계, C홍보 인계): ① 1단계 '영상 길이' — 숏폼 50초(5장면 그대로) / 롱폼(11장면 × 10초 = 110초,
+     비율 기본 16:9 · 9:16 전환 가능, 예시 대본 600~700자) ② '배치 생성' — 주제 3~5개를 한 번에 넣어
+     편마다 대본·장면·이미지 프롬프트·나레이션을 따로 만들고 팀 프로젝트로 저장, 진행 '1/3 만드는 중…',
+     실패한 편은 '○번 편이 실패했습니다. 다시 만들기', 끝나면 5호 상황판에 한 번에 기록
+     ③ 4팀 공용(A 총괄·B 기획·C 홍보·D 디자인) — 팀별 프로젝트 분리 저장 + 팀별 이번 달 타입캐스트
+     사용량·남은 크레딧(팀별 월 50,000) 표시, 넘으면 '이번 달 한도를 넘었습니다'
+     ④ 사투리·복제 목소리는 연결하지 않고 화면에 '사투리·복제 목소리는 동의·계약 뒤에 켜집니다'만 표시
+     — 1·2단계(텍스트·이미지·Ken Burns·성우·BGM·480p/1080p·자동 저장·상황판 기록)와 결제 뒤에 켜지는
+     기능(AI 이미지·AI 영상·정밀 업스케일·1080p)은 손대지 않았다.
    - robots.txt(Disallow: /) + meta robots(noindex)
   ============================================================================
 -->
@@ -433,6 +442,36 @@
   .qualnote{margin:7px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
   .qualnote b{color:var(--gold)}
 
+  /* v3.0 — 3단계: 4팀 공용 · 길이 · 배치 · 목소리 정책 */
+  .teambox{margin:0 0 12px;padding:11px;border-radius:12px;border:1px solid rgba(250,204,21,.42);background:linear-gradient(180deg,rgba(250,204,21,.1),rgba(250,204,21,.02))}
+  .teambox .th{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:900;margin-bottom:7px}
+  .teambox .th .badge2{margin-left:auto}
+  .teamseg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .teamseg button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-height:44px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:11.5px;font-weight:900;cursor:pointer;text-align:left}
+  .teamseg button small{font-size:9.5px;font-weight:700;color:var(--muted)}
+  .teamseg button.on{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.15);color:var(--gold)}
+  .teamseg button.on small{color:#E8D27A}
+  .teamuse{margin-top:8px;padding:8px 10px;border-radius:9px;background:#0E141E;border:1px dashed var(--line-2);font-size:11.5px;font-weight:800;color:var(--ink-soft);line-height:1.55}
+  .teamuse b{color:var(--gold)}
+  .teamuse.over{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08);color:#FCA5A5}
+  .teamuse.over b{color:#FCA5A5}
+  .teamlimit{margin:6px 0 0;font-size:11.5px;font-weight:900;color:#FCA5A5}
+  .batchlist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .batchlist li{padding:8px 9px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:11.5px;line-height:1.55}
+  .batchlist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06)}
+  .batchlist li.fail{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.07)}
+  .batchlist li.run{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.08)}
+  .batchlist .bhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:900;color:var(--ink)}
+  .batchlist .bno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#1B2434;border:1px solid var(--line);font-size:10.5px;color:var(--gold)}
+  .batchlist .bmeta{color:var(--muted);font-size:10.5px;font-weight:700}
+  .batchlist .berr{color:#FCA5A5;font-weight:800;font-size:11px;margin-top:3px}
+  .batchlist .bbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .vpolicy{margin:0 0 12px;padding:10px;border-radius:11px;border:1px solid rgba(167,139,250,.42);background:rgba(167,139,250,.08)}
+  .vpolicy b{color:#C4B5FD}
+  .vpolicy p{margin:5px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .vpolicy .plock{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .vpolicy .btn[disabled]{opacity:.62;cursor:not-allowed}
+
   @media (max-width:520px){
     body{font-size:15px}
     .wrap{padding:0 12px}
@@ -462,7 +501,7 @@
       </span>
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
-    <span class="ver" id="verTag">v2.0</span>
+    <span class="ver" id="verTag">v3.0</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
@@ -519,11 +558,32 @@
       <!-- 1 텍스트 -->
       <section data-panel="1" id="panel1" aria-labelledby="ph1">
         <div class="phead"><span class="badge gold">1단계</span><h2 id="ph1">텍스트</h2></div>
-        <p class="pdesc">주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 <b>5개 장면(기본 10초 × 5 = 50초)</b>으로 나뉩니다. 제미나이를 연결하면 <b>AI가 5장면을 통째로</b> 만들어 줍니다.</p>
+        <p class="pdesc" id="p1desc">주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼</b>(11장면 · 110초) 중에 고를 수 있습니다.</p>
+
+        <div class="teambox" id="teamBox">
+          <div class="th">👥 4팀 공용 <span class="badge2" id="teamBadge">A 총괄</span></div>
+          <div class="teamseg" id="teamSeg" role="group" aria-label="팀 선택">
+            <button type="button" data-team="A" class="on" aria-pressed="true">A 총괄<small>전체 총괄실</small></button>
+            <button type="button" data-team="B" aria-pressed="false">B 기획<small>기획실</small></button>
+            <button type="button" data-team="C" aria-pressed="false">C 홍보<small>홍보실</small></button>
+            <button type="button" data-team="D" aria-pressed="false">D 디자인<small>디자인실</small></button>
+          </div>
+          <div class="teamuse" id="teamUse">이번 달 타입캐스트 <b>0자</b> 사용 · 남은 약 <b>50,000</b> 크레딧</div>
+          <p class="teamlimit" id="teamLimit" role="status" aria-live="polite" hidden>이번 달 한도를 넘었습니다</p>
+          <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
+        </div>
+
+        <label class="fl">영상 길이 <span class="cnt" id="modeCnt">숏폼 50초</span></label>
+        <div class="seg" id="modeSeg" role="group" aria-label="영상 길이">
+          <button type="button" data-mode="short" class="on" aria-pressed="true">숏폼 50초<small>5장면 · 9:16</small></button>
+          <button type="button" data-mode="long" aria-pressed="false">롱폼<small>11장면 · 110초 · 16:9</small></button>
+        </div>
+        <p class="hint" id="modeNote">숏폼은 5장면 × 10초 = 50초입니다. 롱폼을 고르면 11장면 × 10초 = 110초로 바뀌고 비율도 <b>16:9</b>가 기본이 됩니다(9:16으로 바꿀 수 있습니다).</p>
+
         <label class="fl" for="topic">주제</label>
         <input class="inp" id="topic" type="text" autocomplete="off" placeholder="예) 12월 매장 홍보">
         <label class="fl" for="script">대본 <span class="cnt" id="scriptCnt">0자</span></label>
-        <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 5장면에 고르게 나눕니다."></textarea>
+        <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 장면 수만큼 고르게 나뉩니다."></textarea>
         <p class="estline" id="voiceEst">예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.</p>
         <p class="estline scenes" id="sceneEst" hidden></p>
         <p class="lenwarn" id="lenWarn" role="status" aria-live="polite" hidden></p>
@@ -531,10 +591,10 @@
         <p class="hint" id="splitNote">문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다.</p>
 
         <div class="aibox">
-          <div class="ah">✨ AI 대본·5장면 자동 생성<span class="badge2" id="aiBadge">키 미연결</span></div>
-          <p>주제만 적고 눌러도 되고, 대본이 있으면 그것을 다듬습니다. <b>제미나이 Flash</b>가 40~60초 분량 5장면의 <b>나레이션·자막·분위기</b>를 만들고 아래 칸을 채웁니다.</p>
+          <div class="ah">✨ AI 대본·장면 자동 생성<span class="badge2" id="aiBadge">키 미연결</span></div>
+          <p>주제만 적고 눌러도 되고, 대본이 있으면 그것을 다듬습니다. <b>제미나이 Flash</b>가 지금 고른 길이(숏폼 5장면 · 롱폼 11장면)에 맞춰 <b>나레이션·자막·분위기</b>를 만들고 아래 칸을 채웁니다.</p>
           <input class="inp" id="aiHint" type="text" autocomplete="off" placeholder="덧붙일 요청(선택) — 예) 60대 부부가 듣기 좋게, 따뜻한 말투로">
-          <div class="row"><button type="button" class="btn" id="aiMakeBtn" disabled>✨ 대본·5장면 만들기</button></div>
+          <div class="row"><button type="button" class="btn" id="aiMakeBtn" disabled>✨ 대본·장면 만들기</button></div>
           <p class="hint" id="aiNote">🔑 API 키를 연결하면 켜집니다. 만들어진 초안은 언제든 직접 고칠 수 있습니다.</p>
         </div>
         <label class="fl" for="title">제목</label>
@@ -543,10 +603,23 @@
         <input class="inp" id="price" type="text" autocomplete="off" placeholder="예) 오늘만 9,900원부터">
         <label class="fl" for="tagline">한 줄 문구</label>
         <input class="inp" id="tagline" type="text" autocomplete="off" placeholder="예) 촛불 하나로 방의 공기가 달라집니다">
-        <div class="notebox gray"><b>장면 5개 · 자막/시간 조절</b><br>아래에서 장면별 <b>자막</b>·<b>성우가 읽을 말</b>·<b>길이</b>(5~15초 · 1초 단위)를 직접 고칠 수 있습니다.</div>
+        <div class="notebox gray" id="sceneBoxNote"><b>장면 5개 · 자막/시간 조절</b><br>아래에서 장면별 <b>자막</b>·<b>성우가 읽을 말</b>·<b>길이</b>(5~15초 · 1초 단위)를 직접 고칠 수 있습니다.</div>
         <div class="swrow"><span>장면 길이 자동 맞춤</span><label class="switch"><input type="checkbox" id="swFit" aria-label="장면 길이 자동 맞춤"><span class="tr"></span><span class="kn"></span></label></div>
         <p class="hint" id="fitNote">꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남는 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.</p>
         <div class="scenelist" id="sceneList"></div>
+
+        <div class="aibox2" id="batchBox">
+          <div class="ah">📦 배치 생성 — 여러 편 한 번에 <span class="badge2" id="batchBadge">0편</span></div>
+          <p>주제를 <b>한 줄에 하나씩 3~5개</b> 넣고 누르면, 편마다 <b>대본·장면·이미지 프롬프트·나레이션</b>을 따로 만들어 그 팀의 프로젝트로 저장합니다. 지금 고른 길이(<b id="batchModeName">숏폼 50초</b>)로 만듭니다.</p>
+          <textarea class="inp" id="batchTopics" rows="4" placeholder="예)&#10;겨울 광안리 야경 산책&#10;12월 수영구 복지 소식&#10;겨울철 전기요금 아끼는 법"></textarea>
+          <div class="swrow"><span>성우 음성까지 만들기 <small style="color:#5B6A82;font-weight:700">(타입캐스트 크레딧 사용)</small></span><label class="switch"><input type="checkbox" id="swBatchVoice" aria-label="배치에서 성우 음성까지 만들기"><span class="tr"></span><span class="kn"></span></label></div>
+          <div class="row"><button type="button" class="btn primary" id="batchRunBtn">📦 배치 생성 시작</button></div>
+          <div class="prog" id="batchProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <p class="hint" id="batchNote">진행은 <b>1/3 만드는 중…</b>처럼 보여 줍니다. 실패한 편은 <b>다시 만들기</b>로 그 편만 retry합니다.</p>
+          <ul class="batchlist" id="batchList"></ul>
+          <div class="row"><button type="button" class="btn sm gold" id="batchHubBtn" hidden>5호 상황판에 한 번에 기록</button></div>
+          <p class="hint" id="batchHubNote" hidden></p>
+        </div>
       </section>
 
       <!-- 2 이미지 -->
@@ -592,7 +665,7 @@
         </div>
         <label class="fl">장면별 카메라 모션 <span class="cnt" id="motionTotal">총 50초</span></label>
         <div id="motionList"></div>
-        <div class="notebox mint"><b>미리보기 50초</b><br>가운데 <b>▶ 재생</b>을 누르면 5장면이 50초로 이어서 재생됩니다. 비율을 바꾸면 미리보기 캔버스도 바로 바뀝니다.</div>
+        <div class="notebox mint" id="motionNote"><b>미리보기 50초</b><br>가운데 <b>▶ 재생</b>을 누르면 5장면이 50초로 이어서 재생됩니다. 비율을 바꾸면 미리보기 캔버스도 바로 바뀝니다.</div>
         <div class="notebox gray"><b>AI 이미지→영상은 2단계(v2.0)에서 켰습니다</b><br>장면마다 <b>AI 영상으로 만들기</b>를 눌러 <b>1~2개 포인트 장면만</b> AI 영상으로 바꿉니다. 나머지 장면은 지금처럼 무료 카메라 모션(Ken Burns)이 들어갑니다.</div>
         <div class="aibox2" id="aiVideoBox">
           <div class="ah">🎞️ AI 이미지→영상 (포인트 장면 1~2개) <span class="badge2" id="aiVidBadge">0 / 2 지정</span></div>
@@ -609,6 +682,14 @@
       <section data-panel="4" id="panel4" aria-labelledby="ph4" hidden>
         <div class="phead"><span class="badge gold">4단계</span><h2 id="ph4">음성</h2></div>
         <p class="pdesc">성우 파일(MP3/WAV)을 올리거나 테스트 톤으로 확인합니다. 대본으로 <b>SRT 자막</b>을 만들어 받을 수 있습니다.</p>
+        <div class="vpolicy" id="voicePolicy">
+          <b>사투리·복제 목소리는 동의·계약 뒤에 켜집니다</b>
+          <p>지금은 <b>표준 한국어 보이스</b>만 씁니다. 사투리 보이스와 내 목소리 복제는 <b>동의·계약이 끝난 뒤</b>에만 켜고, 그때까지는 아래 버튼도 잠겨 있습니다.</p>
+          <div class="plock">
+            <button type="button" class="btn sm ghost" id="dialectBtn" disabled aria-disabled="true">사투리 보이스 · 준비 중</button>
+            <button type="button" class="btn sm ghost" id="cloneBtn" disabled aria-disabled="true">내 목소리 복제 · 준비 중</button>
+          </div>
+        </div>
         <div class="atbox">
           <div class="at-head"><b>🎙️ 성우 음성</b><span class="at-meta" id="voiceMeta">파일 없음</span></div>
           <div class="row">
@@ -676,6 +757,8 @@
           <input id="tcSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1">
           <div class="credit"><span>예상 크레딧</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
           <div class="credit"><span>남은 크레딧</span><b id="tcRemain">불러오는 중…</b><span id="tcRemainNote">이 기기에서 보낸 글자 기준 · 서버 Lite 월 200,000 크레딧</span></div>
+          <div class="credit"><span>팀 사용량</span><b id="tcTeamUse">이번 달 타입캐스트 0자 사용 · 남은 약 50,000 크레딧</b><span id="tcTeamNote">A 총괄 · 팀 월 한도 50,000 크레딧</span></div>
+          <p class="teamlimit" id="tcTeamLimit" hidden>이번 달 한도를 넘었습니다</p>
           <div class="row"><button type="button" class="btn primary" id="tcMakeBtn" disabled>🎙️ 성우 음성 만들기</button></div>
           <div class="row"><button type="button" class="btn sm ghost" id="tcMp3Btn" disabled>⬇ MP3로 받기 (나레이션 한 파일)</button></div>
           <div class="prog" id="tcProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
@@ -744,7 +827,7 @@
         <div class="saved" id="savedInfo" role="status" aria-live="polite"></div>
         <div class="hubbox">
           <h3>5호 상황판에 기록하기</h3>
-          <p>제목·날짜·길이·썸네일·장면 정보를 <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">상황판(/hub/)</a>의 기록 형식 그대로 보냅니다. 상황판 파일은 건드리지 않고 기록만 넘깁니다.</p>
+          <p>제목·날짜·길이·썸네일·장면 정보를 <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">상황판(/hub/)</a>의 기록 형식 그대로 보냅니다. 상황판 파일은 건드리지 않고 기록만 넘깁니다. 지금 팀(<b id="hubTeamName">A 총괄</b>) 이름이 함께 붙어 상황판에서 <b>팀별로 골라 볼 수</b> 있습니다.</p>
           <div class="thumbpw"><img id="hubThumb" alt="이번 편 썸네일" width="90" height="160"><span id="hubThumbMeta">썸네일은 6단계에서 만듭니다.</span></div>
           <div class="row">
             <button type="button" class="btn sm gold" id="hubSendBtn">5호 상황판에 기록하기</button>
@@ -770,7 +853,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v2.0 (2단계) · B.기획실 · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · C.홍보실 · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -803,7 +886,7 @@
     </div>
 
     <div class="keyrow">
-      <div class="kh"><b>제미나이 (대본·5장면)</b><span class="badge2" id="gmBadge">미연결</span></div>
+      <div class="kh"><b>제미나이 (대본·장면)</b><span class="badge2" id="gmBadge">미연결</span></div>
       <input class="inp" id="gmKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Google AI Studio API 키를 붙여 넣으세요">
       <div class="kmask" id="gmKeyMask">저장된 키 없음</div>
       <div class="krow">
@@ -850,7 +933,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "2.0";
+  var VERSION = "3.0";
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -861,11 +944,17 @@
     "1:1":  { w:1080, h:1080, dw:480, dh:480, label:"1:1 (정사각·피드)", short:"1:1", file:"11",
               safe:{ l:.06, r:.10, t:.10, b:.12 } }
   };
+  /* v3.0 — 3단계: 4팀 공용 · 길이 · 팀별 사용량 */
+  var TEAMS = { A:"A 총괄", B:"B 기획", C:"C 홍보", D:"D 디자인" };
+  var TEAM_ORDER = ["A", "B", "C", "D"];
+  var TEAM_LIMIT = 50000;              /* 팀별 월 타입캐스트 한도 — 서버 Lite 월 200,000 ÷ 4팀 */
+  var SCENES_SHORT = 5, SCENES_LONG = 11;
+  var MODE_NAME = { short:"숏폼 50초", long:"롱폼" };
   var STEP_NAME = ["텍스트","이미지","영상","음성","음악","완성"];
   var STEP_SUB = [
     "주제·대본·제목·가격·장면 나누기",
     "드라이브·내 사진 · 무드 카드",
-    "Ken Burns 50초 · 비율 3종",
+    "Ken Burns · 비율 3종",
     "성우 API · SRT · 실제 음성",
     "BGM · 덕킹 · 페이드아웃",
     "글자 9종 · 480p/1080p 저장"
@@ -898,10 +987,34 @@
   };
   /* v1.3까지의 예시 대본 — 이 기기에 저장된 옛 기본값을 v1.4 예시로 한 번만 바꾸기 위한 대조용 */
   var OLD_DEFAULT_SCRIPT = "12월의 밤, 문을 열면 촛불이 먼저 반깁니다.\n천연 콩왁스와 향료만 골라 담았습니다.\n타는 내내 은은하고, 연기는 없습니다.\n오늘 주문하면 바로 보내 드립니다.\n12월, 우리 가게에서 만나요.";
+  /* v3.0 — 롱폼(11장면 · 110초) 예시 대본 · 공백 제외 654자(공백 포함 869자) · 11줄이면 그대로 11장면이 된다 */
+  var LONG_SAMPLE = [
+    "12월의 광안리, 해가 지면 바다 위로 불빛이 하나둘 켜지고 찬 바람결에 사람들 웃음소리가 따뜻하게 번집니다. 겨울 밤의 시작입니다.",
+    "여름의 광안리가 화려함으로 가득하다면, 겨울 바다는 훨씬 조용합니다. 그 조용한 수평선 너머로 우리 동네의 하루가 천천히 저물어 갑니다.",
+    "오늘 소개할 곳은 광안동 골목 안의 작은 공방입니다. 낡은 나무문을 열면 따뜻한 촛불 향이 먼저 반겨 주고, 창가에 놓인 작은 등불이 길손을 맞습니다.",
+    "공방 대표는 십여 년 동안 같은 자리에서 같은 손길로 촛불을 만들어 왔습니다. 서두르지 않고, 한 번에 하나씩, 오늘도 같은 방식으로 작업을 시작합니다.",
+    "콩왁스와 향료를 하나씩 고르고, 온도를 재고, 천천히 굳히는 동안 공방 안은 고요한 향기로 가득 차오릅니다. 기다림이 곧 완성이라는 것을 보여 주는 시간입니다.",
+    "겨울 한정으로 준비한 세 가지 향은 차분한 나무 향, 은은한 시트러스, 그리고 포근한 바닐라 향입니다. 어느 하나도 지나치지 않게 담아냈습니다.",
+    "선물 포장은 말씀만 하시면 무료로 해 드립니다. 카드에 짧은 글씨도 대신 써 드릴 수 있어, 마음을 전하는 일이 조금 더 쉬워집니다.",
+    "가격은 부담 없이 시작합니다. 작은 촛불 하나가 만 원 안쪽이고, 세트는 조금 더 넉넉하게 준비해 두었습니다. 부담 없이 둘러보세요.",
+    "주말에는 공방 앞 작은 마당에서 촛불 만드는 체험도 열립니다. 아이와 함께 오셔도 좋고, 어른만 오셔도 충분히 즐거운 시간이 될 것입니다.",
+    "재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있습니다. 오시기 전에 전화 한 통 주시면 남은 향과 시간을 미리 안내해 드립니다.",
+    "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고, 오늘 하루만 특별한 가격으로 오래 기다리겠습니다."
+  ].join("\n");
+  /* 길이(숏폼/롱폼)에 맞는 기본 예시 — 새 프로젝트·길이를 바꿀 때 쓴다 */
+  function defaultTextForMode(m){
+    if (m === "long"){
+      return { topic:"12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
+               title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나" };
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_TEXT));
+  }
 
   var state = {
     step: 1,
     ratio: "9:16",
+    mode: "short",              /* v3.0 — short(숏폼 5장면 50초) · long(롱폼 11장면 110초) */
+    team: "A",                  /* v3.0 — A 총괄 · B 기획 · C 홍보 · D 디자인 */
     text: { topic:"", script:"", title:"", price:"", tagline:"" },
     scenes: [],
     cfg: { shape:"arch", strength:80, voice:{ id:"", eng:"", name:"", model:"ssfm-v30", emotion:"normal", speed:1, gender:"", age:"", uses:[] } },
@@ -914,13 +1027,135 @@
     scene: 0
   };
 
-  function defaultScenes(){
+  function sceneCount(){ return state.mode === "long" ? SCENES_LONG : SCENES_SHORT; }
+  function defaultScenes(n){
     var out = [];
-    for (var i = 0; i < 5; i++){
+    var total = n || SCENES_SHORT;
+    for (var i = 0; i < total; i++){
       out.push({ sub:"", narr:"", mood:"", dur:10, motion: MOTIONS[i % 4][0], seed: i + 1, variant: 0, img:null, imgName:"",
                  imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false });   /* v2.0 — AI 영상·프롬프트·저장본 표시 */
     }
     return out;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     0-B. v3.0 — 길이(숏폼/롱폼) · 4팀 공용 · 팀별 사용량
+     ══════════════════════════════════════════════════════════ */
+  function modeTotal(){ return sceneCount() * 10; }
+
+  function setRatioValue(v, silent){
+    if (!RATIOS[v]) return;
+    state.ratio = v;
+    $all("#ratioSeg button").forEach(function(b){
+      var on = b.getAttribute("data-ratio") === v;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    applyCanvasSize();
+    if (!silent){ refreshAll(); saveState(); toast("비율 " + RATIOS[v].label + " — 저장 " + RATIOS[v].w + "×" + RATIOS[v].h); }
+  }
+
+  /* 장면 수가 바뀌면 목록(1·2·3단계)을 다시 그린다 — 앞 장면의 자막·나레이션은 살린다 */
+  function rebuildScenes(n){
+    var old = state.scenes || [];
+    state.scenes = defaultScenes(n);
+    for (var i = 0; i < Math.min(old.length, n); i++){
+      state.scenes[i].sub = old[i].sub || "";
+      state.scenes[i].narr = old[i].narr || "";
+      state.scenes[i].mood = old[i].mood || "";
+      state.scenes[i].imgPrompt = old[i].imgPrompt || "";
+      state.scenes[i].motion = old[i].motion || state.scenes[i].motion;
+    }
+    if (state.scene >= n) state.scene = 0;
+    buildSceneList();
+    buildImageCards();
+    buildMotionList();
+    updateTotals();
+  }
+
+  function setMode(m, silent){
+    m = (m === "long") ? "long" : "short";
+    var changed = (m !== state.mode);
+    state.mode = m;
+    var sample = String(state.text.script || "").trim();
+    var isSample = !sample || sample === String(DEFAULT_TEXT.script || "").trim() || sample === OLD_DEFAULT_SCRIPT || sample === LONG_SAMPLE;
+    if (isSample) state.text = defaultTextForMode(m);
+    setRatioValue(m === "long" ? "16:9" : "9:16", true);
+    rebuildScenes(sceneCount());
+    syncTextInputs();
+    doSplit(true);
+    syncModeUI();
+    refreshAll();
+    saveState();
+    if (!silent && changed){
+      toast(m === "long"
+        ? "롱폼 — " + sceneCount() + "장면 × 10초 = " + modeTotal() + "초 · 비율 16:9(기본). 예시 대본 " + LONG_SAMPLE.replace(/\s/g, "").length + "자"
+        : "숏폼 — 5장면 × 10초 = 50초 · 비율 9:16(기본)");
+    }
+  }
+
+  function syncModeUI(){
+    var n = sceneCount(), tot = n * 10, long = state.mode === "long";
+    setText("modeCnt", long ? "롱폼 · " + n + "장면 · " + tot + "초" : "숏폼 50초");
+    $all("#modeSeg button").forEach(function(b){
+      var on = b.getAttribute("data-mode") === state.mode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    setText("splitBtn", "장면 나누기 (" + n + "장면 · " + tot + "초)");
+    var sd = $("#splitNote");
+    if (sd) sd.textContent = long
+      ? "문장·줄바꿈 기준으로 " + n + "장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다."
+      : "문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다.";
+    var pd = $("#p1desc");
+    if (pd) pd.innerHTML = "주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 " + n + "장면으로 나뉩니다. 지금은 <b>" + (long ? "롱폼 " + n + "장면 × 10초 = " + tot + "초" : "숏폼 5장면 × 10초 = 50초") + "</b>입니다.";
+    var sb = $("#sceneBoxNote");
+    if (sb) sb.innerHTML = "<b>장면 " + n + "개 · 자막/시간 조절</b><br>아래에서 장면별 <b>자막</b>·<b>성우가 읽을 말</b>·<b>길이</b>(5~15초 · 1초 단위)를 직접 고칠 수 있습니다.";
+    var mn = $("#motionNote");
+    if (mn) mn.innerHTML = "<b>미리보기 " + tot + "초</b><br>가운데 <b>▶ 재생</b>을 누르면 " + n + "장면이 " + tot + "초로 이어서 재생됩니다. 비율을 바꾸면 미리보기 캔바스도 바로 바뀝니다.";
+    var bm = $("#batchModeName");
+    if (bm) bm.textContent = long ? "롱폼 " + n + "장면 · " + tot + "초" : "숏폼 50초";
+    var am = $("#aiMakeBtn");
+    if (am && !API.gmBusy) am.textContent = "✨ 대본·" + n + "장면 만들기";
+    setText("aiImgCost", n + "장면 약 $" + (n * 0.0336).toFixed(3).replace(/0$/, ""));
+    syncTeamUsage();
+    reflectFit();
+  }
+
+  /* ── 팀별 이번 달 타입캐스트 사용량 (localStorage · 이 브라우저) ── */
+  function teamMonthKey(t){ var d = new Date(); return "akAllTcUse_v30_" + t + "_" + d.getFullYear() + "_" + (d.getMonth() + 1); }
+  function teamUsed(t){ var n = parseInt(lsGet(teamMonthKey(t)), 10); return isFinite(n) && n > 0 ? n : 0; }
+  function teamLeft(t){ return Math.max(0, TEAM_LIMIT - teamUsed(t)); }
+  function teamOver(t){ return teamUsed(t) >= TEAM_LIMIT; }
+  function teamSpend(t, n){ if (!n) return; lsSet(teamMonthKey(t), String(teamUsed(t) + n)); syncTeamUsage(); }
+  function syncTeamUsage(){
+    var t = state.team, used = teamUsed(t), left = teamLeft(t), over = used >= TEAM_LIMIT;
+    var usedTxt = used.toLocaleString("ko-KR"), leftTxt = left.toLocaleString("ko-KR");
+    var line = "이번 달 타입캐스트 <b>" + usedTxt + "자</b> 사용 · 남은 약 <b>" + leftTxt + " 크레딧";
+    var el = $("#teamUse");
+    if (el){ el.innerHTML = line; el.classList.toggle("over", over); }
+    var tl = $("#teamLimit"); if (tl) tl.hidden = !over;
+    var tu = $("#tcTeamUse");
+    if (tu) tu.innerHTML = over ? "이번 달 한도를 넘었습니다" : line;
+    setText("tcTeamNote", TEAMS[t] + " · 팀 월 한도 " + TEAM_LIMIT.toLocaleString("ko-KR") + " 크레딧");
+    var t2 = $("#tcTeamLimit"); if (t2) t2.hidden = !over;
+    setText("teamBadge", TEAMS[t]);
+    setText("hubTeamName", TEAMS[t]);
+    $all("#teamSeg button").forEach(function(b){
+      var on = b.getAttribute("data-team") === t;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* 팀 전환 — 그 팀의 프로젝트만 열린다(팀마다 따로 저장된 지금 프로젝트를 연다) */
+  function setTeam(t){
+    if (!TEAMS[t] || t === state.team) return false;
+    saveStateNow();
+    lsSet("akAllTeam_v30", t);
+    toast(TEAMS[t] + " 팀으로 바꿉니다 — 그 팀 프로젝트를 여는 중…");
+    setTimeout(function(){ location.reload(); }, 220);
+    return true;
   }
 
   /* ── 작은 도구들 ── */
@@ -991,12 +1226,13 @@
     var sec = estSecOf(chars);
     var narrChars = 0;
     var scenes = state.scenes.map(function(sc){ var n = nsLen(sceneText(sc)); narrChars += n; return estSecOf(n); });
+    var lo = state.mode === "long" ? 90 : 40, hi = state.mode === "long" ? 125 : 60;
     return {
       chars: chars, sec: sec,
       narrChars: narrChars, narrSec: estSecOf(narrChars),
-      scenes: scenes,
-      short: chars > 0 && sec < 40,
-      long: chars > 0 && sec > 60
+      scenes: scenes, mode: state.mode, lo: lo, hi: hi,
+      short: chars > 0 && sec < lo,
+      long: chars > 0 && sec > hi
     };
   }
   /* 대본·나레이션·장면 길이가 바뀔 때마다 미리 보여준다 (음성 만들기 전) */
@@ -1010,12 +1246,14 @@
     }
     var se = $("#sceneEst");
     if (se){
-      var has = e.narrChars > 0 && state.scenes.length === 5;
+      var has = e.narrChars > 0 && state.scenes.length >= 5;
       se.hidden = !has;
       if (has){
-        se.textContent = "장면당 예상 — " + state.scenes.map(function(sc, i){
-          return (i + 1) + "장면 " + estSecOf(nsLen(sceneText(sc))) + "초";
-        }).join(" · ") + " (합 약 " + e.narrSec + "초)";
+        se.textContent = state.scenes.length > 6
+          ? (state.scenes.length + "장면 · 장면당 평균 약 " + Math.round(e.narrSec / state.scenes.length) + "초 · 합 약 " + e.narrSec + "초")
+          : ("장면당 예상 — " + state.scenes.map(function(sc, i){
+              return (i + 1) + "장면 " + estSecOf(nsLen(sceneText(sc))) + "초";
+            }).join(" · ") + " (합 약 " + e.narrSec + "초)");
       }
     }
     $all("[data-est]").forEach(function(el){
@@ -1026,9 +1264,10 @@
     var w = $("#lenWarn");
     if (w){
       w.hidden = !(e.short || e.long);
+      var longMode = state.mode === "long";
       w.textContent = e.short
-        ? "대본이 짧아요. 40~60초 영상을 만들려면 대본을 약 300자 이상으로 늘려주세요"
-        : (e.long ? "대본이 길어요. 60초를 넘으면 장면을 나누거나 대본을 줄여주세요" : "");
+        ? (longMode ? "대본이 짧아요. 롱폼 110초를 채우려면 대본을 약 600자 이상으로 늘려주세요" : "대본이 짧아요. 40~60초 영상을 만들려면 대본을 약 300자 이상으로 늘려주세요")
+        : (e.long ? (longMode ? "대본이 길어요. 롱폼 110초에 맞추려면 약 700자 안쪽으로 줄여주세요" : "대본이 길어요. 60초를 넘으면 장면을 나누거나 대본을 줄여주세요") : "");
     }
     return e;
   }
@@ -2155,9 +2394,12 @@
     });
     return out;
   }
-  function balanceToFive(items){
+  /* v3.0 — 5장면(숏폼)과 11장면(롱폼) 모두 같은 방식으로 고르게 나뉜다 */
+  function balanceToFive(items){ return balanceToN(items, 5); }
+  function balanceToN(items, n){
+    n = Math.max(1, Math.round(Number(n) || SCENES_SHORT));
     var arr = items.slice();
-    while (arr.length > 5){
+    while (arr.length > n){
       var bi = 0, bl = 1e9;
       for (var i = 0; i < arr.length - 1; i++){
         var len = arr[i].length + arr[i+1].length;
@@ -2165,7 +2407,7 @@
       }
       arr.splice(bi, 2, (arr[bi] + " " + arr[bi+1]).trim());
     }
-    while (arr.length < 5){
+    while (arr.length < n){
       var li = 0, ll = -1;
       for (var k = 0; k < arr.length; k++){ if (arr[k].length > ll){ ll = arr[k].length; li = k; } }
       var words = arr[li].split(/\s+/).filter(Boolean);
@@ -2186,20 +2428,22 @@
   function doSplit(silent){
     var sents = splitSentences(state.text.script);
     if (!sents.length){ toast("대본이 비어 있습니다. 대본을 먼저 넣어 주세요."); return false; }
-    /* v1.4 — 대본을 5줄로 적어 두면 그 5줄을 그대로 5장면으로 쓴다(장면당 글자 수를 지키기 위해) */
+    var n = sceneCount(), tot = n * 10;
+    /* v1.4 — 대본을 장면 수만큼 줄로 적어 두면 그 줄을 그대로 장면으로 쓴다(장면당 글자 수를 지키기 위해) */
     var lines = String(state.text.script || "").replace(/\r/g, "").split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
-    var five = (lines.length === 5) ? lines.slice() : balanceToFive(sents);
+    var picks = (lines.length === n) ? lines.slice() : balanceToN(sents, n);
+    if (state.scenes.length !== n) rebuildScenes(n);
     state.scenes.forEach(function(sc, i){
-      sc.sub = five[i] || "";
+      sc.sub = picks[i] || "";
       sc.narr = "";
       sc.dur = 10;
     });
     syncSceneInputs();
     refreshAll();
     syncCredit();
-    setText("splitNote", "대본을 5장면(각 10초 · 총 50초)으로 나눴습니다. 장면별 자막과 길이를 고칠 수 있습니다.");
+    setText("splitNote", "대본을 " + n + "장면(각 10초 · 총 " + tot + "초)으로 나눴습니다. 장면별 자막과 길이를 고칠 수 있습니다.");
     updateEstimate();
-    if (!silent) toast("5장면으로 나눴습니다 — 총 50초");
+    if (!silent) toast(n + "장면으로 나눴습니다 — 총 " + tot + "초");
     return true;
   }
 
@@ -2654,14 +2898,16 @@
      ══════════════════════════════════════════════════════════ */
   var V2 = {
     listKey: "akAllProjects_v20",
-    curKey: "akAllCur_v20",
+    curKey: "akAllCur_v20",          /* v1~v2 호환 · 지금은 팀별 키(akAllCur_v20_<팀>)를 쓴다 */
+    teamKey: "akAllTeam_v30",
+    batchKey: "akAllBatch_v30",
     logKey: "akAllLog_v20",
     projPrefix: "akAllProj_v20_",
     dbName: "akAllDB_v20",
     store: "assets",
     hubRelay: "https://studio.korea24c.com/hub/receive.html",
     hubHome: "https://studio.korea24c.com/hub/",
-    maxProj: 16,
+    maxProj: 40,          /* v3.0 — 4팀 × 여러 편(배치 포함)을 담는다 */
     aiVideoMax: 2,
     lastHubUrl: "",
     thumbUrl: ""
@@ -2761,8 +3007,9 @@
 
   /* ── 프로젝트 목록 ── */
   function newProjId(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function curKeyFor(t){ return V2.curKey + "_" + (TEAMS[t] ? t : "A"); }   /* v3.0 — 팀별 지금 프로젝트 */
   function ensureProjId(){
-    if (!PROJ.id){ PROJ.id = newProjId(); try { localStorage.setItem(V2.curKey, PROJ.id); } catch (e){} }
+    if (!PROJ.id){ PROJ.id = newProjId(); try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){} }
     return PROJ.id;
   }
   function projList(){
@@ -2799,6 +3046,7 @@
   function stateSnapshot(){
     return {
       projId: PROJ.id, app: "v" + VERSION, savedAt: new Date().toISOString(),
+      mode: state.mode, team: state.team,
       ratio: state.ratio, text: state.text, cfg: state.cfg, safe: state.safe, fit: !!state.fit,
       audio: state.audio, saveQual: state.saveQual, upscale: !!state.upscale, aiImg: state.aiImg, scene: state.scene,
       scenes: state.scenes.map(function(s){
@@ -2823,12 +3071,13 @@
     var ok = true;
     try { localStorage.setItem(V2.projPrefix + PROJ.id, JSON.stringify(stateSnapshot())); } catch (e){ ok = false; }
     try { localStorage.setItem("akAllState_v10", JSON.stringify(stateSnapshotLegacy())); } catch (e){}
-    try { localStorage.setItem(V2.curKey, PROJ.id); } catch (e){}
+    try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){}
     var list = projList(), hit = -1, i;
     for (i = 0; i < list.length; i++){ if (list[i] && list[i].id === PROJ.id){ hit = i; break; } }
     var meta = {
       id: PROJ.id, name: projName(), title: String(state.text.title || ""), topic: String(state.text.topic || ""),
       updatedAt: new Date().toISOString(), totalSec: totalSec(), ratio: state.ratio, scenesTotal: state.scenes.length,
+      team: state.team, mode: state.mode,
       images: state.scenes.filter(function(s){ return !!s.img; }).length,
       hasVoice: !!AU.voiceBuf, hasBgm: !!AU.bgmBuf, aiVideo: aiVideoCount()
     };
@@ -2843,11 +3092,15 @@
   function renderProjList(){
     var host = $("#projList");
     if (!host) return;
-    var list = projList();
+    /* v3.0 — 팀별로 따로 보여 준다(팀 표시가 없는 옛 저장본은 A 총괄 것으로 본다) */
+    var list = projList().filter(function(p){
+      var t = (p && p.team) || "A";
+      return t === state.team;
+    });
     host.innerHTML = "";
     if (!list.length){
       var li0 = document.createElement("li");
-      li0.textContent = "저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.";
+      li0.textContent = TEAMS[state.team] + " 팀에 저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.";
       host.appendChild(li0);
       return;
     }
@@ -2855,8 +3108,9 @@
       var li = document.createElement("li");
       if (p && p.id === PROJ.id) li.className = "cur";
       var d = p && p.updatedAt ? String(p.updatedAt).replace("T", " ").slice(5, 16) : "";
+      var nSc = Math.max(5, Number(p && p.scenesTotal) || 5);
       li.innerHTML = '<span class="pnm">' + escHtml((p && p.name) || "(이름 없음)") + '</span>' +
-        '<span class="pmeta">' + escHtml(d) + ' · ' + Math.round(Number(p && p.totalSec) || 0) + '초 · 사진 ' + (Number(p && p.images) || 0) + '/5</span>' +
+        '<span class="pmeta">' + escHtml(d) + ' · ' + (p && p.mode === "long" ? "롱폼 " : "숏폼 ") + nSc + '장면 · ' + Math.round(Number(p && p.totalSec) || 0) + '초 · 사진 ' + (Number(p && p.images) || 0) + '/' + nSc + '</span>' +
         '<span style="display:flex;gap:4px;flex-wrap:wrap">' +
           '<button type="button" class="btn sm ghost" data-projopen="' + escHtml(p.id) + '">열기</button>' +
           '<button type="button" class="btn sm ghost" data-projdel="' + escHtml(p.id) + '">삭제</button>' +
@@ -2868,7 +3122,7 @@
     if (!id) return;
     saveStateNow();
     PROJ.id = id;
-    try { localStorage.setItem(V2.curKey, id); } catch (e){}
+    try { localStorage.setItem(curKeyFor(state.team), id); } catch (e){}
     location.reload();
   }
   function deleteProject(id){
@@ -2879,7 +3133,7 @@
     setProjList(projList().filter(function(p){ return p && p.id !== id; }));
     if (id === PROJ.id){
       PROJ.id = newProjId();
-      try { localStorage.setItem(V2.curKey, PROJ.id); } catch (e){}
+      try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){}
     }
     renderProjList();
     toast("프로젝트를 지웠습니다.");
@@ -2889,8 +3143,8 @@
     saveStateNow();
     var id = newProjId();
     try {
-      localStorage.setItem(V2.curKey, id);
-      localStorage.setItem(V2.projPrefix + id, JSON.stringify({ projId: id, fresh: true, savedAt: new Date().toISOString() }));
+      localStorage.setItem(curKeyFor(state.team), id);
+      localStorage.setItem(V2.projPrefix + id, JSON.stringify({ projId: id, fresh: true, team: state.team, mode: state.mode, savedAt: new Date().toISOString() }));
     } catch (e){}
     location.reload();
   }
@@ -3232,6 +3486,38 @@
     });
   }
 
+  /* ── v3.0 입력 연결 — 길이·팀·배치 ── */
+  function bindV3(){
+    bindSeg("#modeSeg", "data-mode", function(v){ setMode(v); });
+    bindSeg("#teamSeg", "data-team", function(v){ setTeam(v); });
+    var run = $("#batchRunBtn");
+    if (run) run.addEventListener("click", function(){ batchRun(); });
+    var bh = $("#batchHubBtn");
+    if (bh) bh.addEventListener("click", batchHubSend);
+    var bl = $("#batchList");
+    if (bl) bl.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var rt = t.getAttribute("data-batchretry"), op = t.getAttribute("data-batchopen");
+      if (rt !== null && rt !== undefined && rt !== ""){ batchRetry(Number(rt)); return; }
+      if (op) openProject(op);
+    });
+    var sv = $("#swBatchVoice");
+    if (sv) sv.addEventListener("change", function(){
+      if (sv.checked && teamOver(state.team)){
+        sv.checked = false;
+        syncTeamUsage();
+        toast("이번 달 한도를 넘었습니다 — " + TEAMS[state.team] + " 팀은 음성을 더 만들 수 없습니다.");
+        return;
+      }
+      if (sv.checked) toast("배치에서 성우 음성까지 만듭니다 — 타입캐스트 크레딧을 씁니다(편당 대본 글자 수만큼).");
+    });
+    /* 사투리·복제 목소리는 동의·계약 전에는 잠금 — 눌러도 안내만 */
+    $all("#voicePolicy button").forEach(function(b){
+      b.addEventListener("click", function(){ toast("사투리·복제 목소리는 동의·계약 뒤에 켜집니다"); });
+    });
+  }
+
   /* ══════════════════════════════════════════════════════════
      8. 입력 연결
      ══════════════════════════════════════════════════════════ */
@@ -3278,7 +3564,7 @@
     if (sw) sw.checked = !!state.fit;
     setText("fitNote", state.fit
       ? "켜짐 — 음성을 만들면 장면 길이가 음성 길이에 맞춰 다시 나뉩니다(총 길이가 바뀔 수 있습니다)."
-      : "꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남은 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.");
+      : "꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × " + sceneCount() + " = " + modeTotal() + "초). 음성이 짧으면 남은 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.");
   }
 
   function reflectAudioSwitches(){
@@ -3316,7 +3602,7 @@
         saveState();
         toast(state.fit
           ? "장면 길이 자동 맞춤 켬 — 음성을 만들면 장면 길이가 음성에 맞춰 다시 나뉩니다."
-          : "장면 길이 자동 맞춤 끔 — 정한 장면 길이(기본 10초 × 5 = 50초)를 그대로 지킵니다.");
+          : ("장면 길이 자동 맞춤 끔 — 정한 장면 길이(10초 × " + sceneCount() + " = " + modeTotal() + "초)를 그대로 지킵니다."));
       });
     }
 
@@ -3429,7 +3715,7 @@
       reader.onload = function(){
         var cues = parseSRT(reader.result);
         if (!cues.length){ toast("SRT에서 자막을 찾지 못했습니다. 파일 형식을 확인해 주세요."); return; }
-        cues.slice(0, 5).forEach(function(c, i){
+        cues.slice(0, state.scenes.length).forEach(function(c, i){
           state.scenes[i].sub = c.text;
           if (isFinite(c.start) && isFinite(c.end)){
             var d = c.end - c.start;
@@ -3440,7 +3726,7 @@
         refreshAll();
         saveState();
         setText("srtMeta", cues.length + "개 자막 읽음");
-        toast("SRT " + Math.min(5, cues.length) + "개 자막을 장면에 넣었습니다.");
+        toast("SRT " + Math.min(state.scenes.length, cues.length) + "개 자막을 장면에 넣었습니다.");
       };
       reader.onerror = function(){ toast("SRT 파일을 읽지 못했습니다."); };
       reader.readAsText(f, "utf-8");
@@ -3484,9 +3770,13 @@
     return {
       v: VERSION,
       src: "all.korea24c.com",
+      team: state.team,                          /* v3.0 — A 총괄 · B 기획 · C 홍보 · D 디자인 */
+      teamName: TEAMS[state.team],
+      mode: state.mode,
+      scenesTotal: state.scenes.length,
       title: state.text.title || state.text.topic || "(제목 없음)",
       topic: state.text.topic || "",
-      project: projName(),
+      project: TEAMS[state.team] + " · " + projName(),
       at: new Date().toISOString(),
       date: todayKst(),
       dateKst: kstStamp() + " KST",
@@ -3545,27 +3835,37 @@
   }
   function loadState(){
     PROJ.id = "";
-    try { PROJ.id = localStorage.getItem(V2.curKey) || ""; } catch (e){}
+    /* v3.0 — 팀별 저장소: 팀을 먼저 읽고 그 팀의 지금 프로젝트를 연다 */
+    var tm = "";
+    try { tm = localStorage.getItem(V2.teamKey) || ""; } catch (e){}
+    state.team = TEAMS[tm] ? tm : "A";
+    state.mode = "short";
+    try { PROJ.id = localStorage.getItem(curKeyFor(state.team)) || ""; } catch (e){}
+    if (!PROJ.id && state.team === "A"){ try { PROJ.id = localStorage.getItem(V2.curKey) || ""; } catch (e){} }
     var raw = null, legacy = false;
     if (PROJ.id){
       try { raw = localStorage.getItem(V2.projPrefix + PROJ.id) || null; } catch (e){ raw = null; }
     }
-    if (!raw){
-      legacy = true;      /* v1.x 저장본 호환 로드 */
+    if (!raw && state.team === "A"){
+      legacy = true;      /* v1.x 저장본 호환 로드 — A 총괄 팀에서만(다른 팀에 섞이지 않게) */
       try { raw = localStorage.getItem("akAllState_v10"); } catch (e){ raw = null; }
     }
     if (!raw){
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
-      state.scenes = defaultScenes();
+      state.text = defaultTextForMode(state.mode);
+      state.ratio = (state.mode === "long") ? "16:9" : "9:16";
+      state.scenes = defaultScenes(sceneCount());
       return false;
     }
     var d;
     try { d = JSON.parse(raw); } catch (e){ d = null; }
     if (!d || d.fresh){
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
-      state.scenes = defaultScenes();
+      if (d && d.mode === "long") state.mode = "long";
+      state.text = defaultTextForMode(state.mode);
+      state.ratio = (state.mode === "long") ? "16:9" : "9:16";
+      state.scenes = defaultScenes(sceneCount());
       return false;
     }
+    state.mode = (d.mode === "long") ? "long" : "short";
     PROJ.migrated = legacy;
     if (d.projId) PROJ.id = String(d.projId);
     else if (!PROJ.id) PROJ.id = newProjId();
@@ -3577,12 +3877,12 @@
       tagline: d.text && d.text.tagline || ""
     };
     if (!state.text.title && !state.text.script){
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
+      state.text = defaultTextForMode(state.mode);
     }
-    /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 50초 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
+    /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
     var oldExample = (state.text.script === OLD_DEFAULT_SCRIPT);
-    if (oldExample) state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
-    state.ratio = RATIOS[d.ratio] ? d.ratio : "9:16";
+    if (oldExample) state.text = defaultTextForMode(state.mode);
+    state.ratio = RATIOS[d.ratio] ? d.ratio : (state.mode === "long" ? "16:9" : "9:16");
     state.cfg.shape = SHAPE_NAME[d.cfg && d.cfg.shape] ? d.cfg.shape : "arch";
     state.cfg.strength = clampNum(d.cfg && d.cfg.strength, 0, 100);
     if (d.cfg && typeof d.cfg.strength !== "number") state.cfg.strength = 80;
@@ -3612,9 +3912,10 @@
       noText: !(d.aiImg && d.aiImg.noText === false),
       consist: !(d.aiImg && d.aiImg.consist === false)
     };
-    state.scenes = defaultScenes();
-    if (d.scenes && d.scenes.length === 5 && !oldExample){
-      d.scenes.forEach(function(s, i){
+    state.scenes = defaultScenes(sceneCount());
+    if (d.scenes && d.scenes.length >= 5 && d.scenes.length <= 12 && !oldExample){
+      if (state.scenes.length !== sceneCount()) state.scenes = defaultScenes(sceneCount());
+      d.scenes.slice(0, state.scenes.length).forEach(function(s, i){
         state.scenes[i].sub = s.sub || "";
         state.scenes[i].narr = s.narr || "";
         state.scenes[i].mood = s.mood || "";
@@ -3631,8 +3932,9 @@
       });
     }
     if (!state.text.script && !state.scenes.some(function(s){ return (s.sub || "").trim(); })){
-      state.text.script = DEFAULT_TEXT.script;
+      state.text.script = (state.mode === "long") ? LONG_SAMPLE : DEFAULT_TEXT.script;
     }
+    if (state.mode === "long" && state.scenes.length > 12) state.scenes = state.scenes.slice(0, 12);
     return true;
   }
 
@@ -3710,6 +4012,7 @@
   function tcSpend(n){
     if (!n) return;
     lsSet(tcMonthKey(), String(tcUsed() + n));
+    teamSpend(state.team, n);          /* v3.0 — 팀별 이번 달 사용량에도 쌓는다 */
     syncCredit();
   }
   function setHead(txt, kind){
@@ -3763,7 +4066,7 @@
     var aiBtn = $("#aiMakeBtn");
     if (aiBtn){
       aiBtn.disabled = !st.gemini || API.gmBusy;
-      aiBtn.innerHTML = API.gmBusy ? '<span class="spin"></span> 만드는 중…' : "✨ 대본·5장면 만들기";
+      aiBtn.innerHTML = API.gmBusy ? '<span class="spin"></span> 만드는 중…' : ("✨ 대본·" + sceneCount() + "장면 만들기");
     }
     setBadge("aiBadge", API.gmBusy ? "만드는 중" : (st.gemini ? "준비됨" : "키 미연결"), API.gmBusy ? "wait" : (st.gemini ? "ok" : ""));
 
@@ -4220,7 +4523,7 @@
     if (ln){
       ln.hidden = false;
       var durNote = fitMode
-        ? "5장면 길이와 SRT 자막을 이 길이에 맞췄습니다."
+        ? (state.scenes.length + "장면 길이와 SRT 자막을 이 길이에 맞췄습니다.")
         : (extScenes.length
             ? extScenes.join("·") + "장면만 음성에 맞춰 늘렸고 나머지는 그대로입니다(총 " + fmtSec(totalSec()) + ")."
             : "장면 길이는 그대로 두었습니다(총 " + fmtSec(totalSec()) + "). 남는 시간은 마지막 화면과 BGM이 채웁니다.");
@@ -4235,6 +4538,12 @@
     if (API.busy) return;
     var v = state.cfg.voice;
     if (!v.id){ toast("목소리를 먼저 고르세요."); return; }
+    if (teamOver(state.team)){
+      setTcState("이번 달 한도를 넘었습니다", "err");
+      toast("이번 달 한도를 넘었습니다 — " + TEAMS[state.team] + " 팀은 이번 달 타입캐스트를 더 쓸 수 없습니다. 다음 달에 다시 켜집니다.");
+      syncTeamUsage();
+      return { ok:false, over:true };
+    }
     var texts = state.scenes.map(sceneText);
     if (!texts.some(function(t){ return t; })){ toast("장면 나레이션이 비어 있습니다. 1단계에서 대본을 나누거나 AI로 만드세요."); return; }
     if (!API.proxy.connected){
@@ -4413,26 +4722,38 @@
     return "제미나이 오류 (" + status + ")";
   }
   function gmPrompt(){
-    var topic = (state.text.topic || "").trim();
-    var draft = (state.text.script || "").trim();
-    var hint = (($("#aiHint") || {}).value || "").trim();
+    return gmPromptFor(state.text.topic, state.text.script, (($("#aiHint") || {}).value || ""), sceneCount(), state.mode === "long");
+  }
+  /* v3.0 — 숏폼(5장면 50초)과 롱폼(11장면 110초 · 600~700자)을 같은 함수로 만든다 */
+  function gmPromptFor(topic, draft, hint, n, longMode){
+    topic = String(topic || "").trim();
+    draft = String(draft || "").trim();
+    hint = String(hint || "").trim();
     var L = [];
-    L.push("너는 한국어 숏폼(쇼츠·릴스) 영상 대본 작가다. 아래 조건으로 5장면 대본을 만든다.");
+    L.push(longMode
+      ? "너는 한국어 롱폼(유튜브) 영상 대본 작가다. 아래 조건으로 " + n + "장면 대본을 만든다."
+      : "너는 한국어 숏폼(쇼츠·릴스) 영상 대본 작가다. 아래 조건으로 " + n + "장면 대본을 만든다.");
     L.push("");
     L.push("[조건]");
-    L.push("1. 전체 길이 40~60초. 나레이션 5장면 합계가 공백 포함 320~400자가 되게 쓴다(한국어 성우는 1초에 약 8자를 읽는다). 5장면이 하나의 이야기로 자연스럽게 이어진다.");
-    L.push("2. 각 장면 narr: 성우가 읽을 말. 62~80자(공백 포함). 입에 붙는 구어체 존댓말. 두 문장까지, 마침표로 끝난다. 너무 짧으면 영상이 비고 너무 길면 넘친다.");
+    if (longMode){
+      L.push("1. 전체 길이 100~120초. " + n + "장면은 각 10초이고, 나레이션 합계가 공백 포함 600~700자가 되게 쓴다(한국어 성우는 1초에 약 8자를 읽는다). 장면이 하나의 이야기로 자연스럽게 이어지고, 도입·전개·사례·마무리 흐름을 갖춘다.");
+      L.push("2. 각 장면 narr: 성우가 읽을 말. 50~64자(공백 포함). 입에 붙는 구어체 존댓말. 두 문장까지, 마침표로 끝난다. 너무 짧으면 영상이 비고 너무 길면 10초를 넘친다.");
+    } else {
+      L.push("1. 전체 길이 40~60초. 나레이션 " + n + "장면 합계가 공백 포함 320~400자가 되게 쓴다(한국어 성우는 1초에 약 8자를 읽는다). " + n + "장면이 하나의 이야기로 자연스럽게 이어진다.");
+      L.push("2. 각 장면 narr: 성우가 읽을 말. 62~80자(공백 포함). 입에 붙는 구어체 존댓말. 두 문장까지, 마침표로 끝난다. 너무 짧으면 영상이 비고 너무 길면 넘친다.");
+    }
     L.push("3. 각 장면 sub: 화면 자막. 12~22자. narr을 줄인 말. 따옴표·이모지·해시태그 없이.");
     L.push("4. 각 장면 mood: 그 장면의 분위기를 한 구절로. 예) 촛불의 따뜻한 주황빛, 겨울 바다의 푸른 새벽");
     L.push("5. 마지막 장면은 행동을 부르는 한마디로 끝난다.");
-    L.push("6. title: 12~22자. 호기심을 당기되 낚시·과장·허위 없이.");
+    L.push("6. title: " + (longMode ? "16~30자" : "12~22자") + ". 호기심을 당기되 낚시·과장·허위 없이.");
     L.push("7. price: 가격·혜택 한 줄. 없으면 빈 문자열.");
     L.push("8. tagline: 15~30자 한 줄 문구.");
-    L.push("9. script: 5장면 narr을 줄바꿈으로 이은 것.");
+    L.push("9. script: " + n + "장면 narr을 줄바꿈으로 이은 것.");
     L.push("10. 없는 수치·수상·인증을 만들지 않는다. 확인되지 않은 사실은 쓰지 않는다.");
+    L.push("11. scenes 배열은 정확히 " + n + "개다.");
     L.push("");
     L.push("[주제] " + (topic || "(주제 없음 — 초안의 뜻을 살려 정한다)"));
-    if (draft){ L.push(""); L.push("[초안]"); L.push(draft.slice(0, 1500)); }
+    if (draft){ L.push(""); L.push("[초안]"); L.push(draft.slice(0, 2200)); }
     if (hint){ L.push(""); L.push("[추가 요청] " + hint.slice(0, 300)); }
     L.push("");
     L.push("위 조건에 맞는 JSON 하나만 출력한다. 설명·인사말·코드펜스를 붙이지 않는다.");
@@ -4503,15 +4824,17 @@
   }
 
   function applyAIScript(d){
-    var sc = (d && Array.isArray(d.scenes)) ? d.scenes.slice(0, 5) : [];
+    var n = sceneCount(), longMode = state.mode === "long";
+    var sc = (d && Array.isArray(d.scenes)) ? d.scenes.slice(0, n) : [];
+    if (state.scenes.length !== n) rebuildScenes(n);
     var narrs = [];
-    for (var i = 0; i < 5; i++){
+    for (var i = 0; i < n; i++){
       var s = sc[i] || {};
-      var n = String(s.narr || "").trim() || String(s.sub || "").trim();
-      state.scenes[i].narr = n;
-      state.scenes[i].sub = (String(s.sub || "").trim() || n).slice(0, 60);
+      var t = String(s.narr || "").trim() || String(s.sub || "").trim();
+      state.scenes[i].narr = t;
+      state.scenes[i].sub = (String(s.sub || "").trim() || t).slice(0, 60);
       state.scenes[i].mood = String(s.mood || "").trim();
-      narrs.push(n);
+      narrs.push(t);
     }
     if (d.title) state.text.title = String(d.title).trim();
     if (typeof d.price === "string") state.text.price = d.price.trim();
@@ -4519,13 +4842,15 @@
     state.text.script = String(d.script || narrs.filter(Boolean).join("\n")).trim();
     var w = narrs.map(function(t){ return Math.max(1, t.replace(/\s/g, "").length); });
     var sum = w.reduce(function(a, b){ return a + b; }, 0) || 1;
-    state.scenes.forEach(function(s, k){ s.dur = clampNum(Math.round(50 * w[k] / sum), 5, 15); });   /* v1.4 — 1초 단위 5~15초 */
+    state.scenes.forEach(function(s, k){
+      s.dur = longMode ? 10 : clampNum(Math.round(50 * w[k] / sum), 5, 15);   /* 롱폼은 10초 고정 · 숏폼은 50초 배분 */
+    });
     syncTextInputs();
     syncSceneInputs();
     refreshAll();
     syncCredit();
     saveState();
-    setText("splitNote", "AI가 5장면을 만들었습니다 — 나레이션·자막·분위기를 확인하고 고치세요.");
+    setText("splitNote", "AI가 " + n + "장면을 만들었습니다 — 나레이션·자막·분위기를 확인하고 고치세요.");
     markVoiceStale();
   }
 
@@ -4538,11 +4863,11 @@
     if (!topic && !draft){ toast("주제나 초안을 먼저 적어 주세요."); var tp = $("#topic"); if (tp) tp.focus(); return; }
     API.gmBusy = true; API.stateErr = "";
     syncApiUI();
-    setText("aiNote", "제미나이가 5장면을 쓰고 있습니다… (10~20초)");
+    setText("aiNote", "제미나이가 " + sceneCount() + "장면을 쓰고 있습니다… (10~20초)");
     try {
       var d = await gmGenerate(key, gmPrompt());
       applyAIScript(d);
-      toast("AI 대본 5장면을 만들었습니다 — 확인 후 고치세요.");
+      toast("AI 대본 " + sceneCount() + "장면을 만들었습니다 — 확인 후 고치세요.");
       setText("aiNote", "AI가 만든 초안입니다 (" + (API.gmModel || "gemini") + "). 사실·말투를 확인하고 고치세요" + (d.price ? "" : " · 가격은 비워 두었습니다") + ".");
     } catch (e){
       setText("aiNote", "만들지 못했습니다 — " + e.message);
@@ -4918,6 +5243,367 @@
   }
 
   /* ══════════════════════════════════════════════════════════
+     10-B. v3.0 — 배치 생성 (주제 3~5개 → 편마다 대본·장면·이미지 프롬프트·나레이션)
+     · 지금 작업 중인 프로젝트는 건드리지 않고, 편마다 별도 프로젝트로 저장한다
+     · 실패한 편은 그 편만 다시 만든다(다시 만들기)
+     ══════════════════════════════════════════════════════════ */
+  var BATCH = { running:false, items:[], mode:"short", failOnce:-1 };
+
+  /* 기본 대본(제미나이 키 없을 때) — 숏폼 약 300자 · 롱폼 약 660자(공백 제외) */
+  var BATCH_SHORT_TPL = [
+    "%T, 오늘은 핵심만 짧게 정리해 드립니다. 복잡하게 생각하지 않으셔도 됩니다. 지금부터 차근차근 알려 드리겠습니다.",
+    "%T에서 가장 중요한 건 기본을 지키는 일입니다. 작은 습관 하나가 한 달 뒤 결과를 바꾸고, 다음 달의 여유까지 만들어 줍니다.",
+    "현장에서 확인한 숫자와 사례를 그대로 전해 드립니다. 과장 없이, 실제로 해 본 사람의 이야기만 골라서 말씀드립니다.",
+    "준비물은 많지 않습니다. 오늘 바로 해볼 수 있는 방법부터 차근차근 알려 드리겠습니다. 비용도 거의 들지 않습니다.",
+    "궁금한 점은 댓글로 남겨 주세요. 하나씩 확인해서 다음 영상에서 답해 드리겠습니다. 끝까지 봐 주셔서 고맙습니다."
+  ];
+  var BATCH_LONG_TPL = [
+    "%T, 오늘 영상에서는 이 주제를 처음부터 끝까지 차분하게 짚어 보겠습니다. 끝까지 보시면 분명히 도움이 되실 겁니다. 지금 시작합니다.",
+    "먼저 왜 지금 이 이야기가 필요한지부터 말씀드리겠습니다. 요즘 달라진 점이 있고, 그 변화가 우리 생활에 바로 닿아 있습니다. 함께 살펴보겠습니다.",
+    "%T에서 가장 중요한 기준은 기본입니다. 화려한 방법보다 매일 지키는 습관이 오래 갑니다. 오늘부터 하나만 바꿔 보세요. 오늘 결정해 보세요.",
+    "현장에서 확인한 사례를 하나 소개합니다. 실제로 해 보니 결과가 분명하게 달라졌고, 주변에서도 같은 이야기가 이어졌습니다. 직접 확인하실 수 있습니다.",
+    "숫자로 보면 더 분명합니다. 작은 차이가 쌓이면 한 달 뒤에는 큰 차이로 나타납니다. 한 번 계산해 보시면 바로 아실 겁니다. 숫자는 거짓말하지 않습니다.",
+    "준비물은 많지 않습니다. 지금 있는 것부터 시작해도 충분하고, 비용도 거의 들지 않습니다. 처음이라면 더욱 그렇습니다. 누구나 할 수 있습니다.",
+    "처음 하시는 분들이 가장 자주 하는 실수도 함께 알려 드리겠습니다. 미리 알고 시작하시면 시간과 비용을 아낄 수 있습니다. 순서만 지키면 됩니다.",
+    "오늘 바로 해볼 수 있는 방법을 세 가지만 골라 정리했습니다. 하나씩 따라 해 보시고, 되는 것부터 쌓아 가시면 됩니다. 오늘 한 가지만 해보세요.",
+    "시간이 없으신 분은 첫 번째 방법만 해도 충분합니다. 부담 갖지 마시고 오늘 한 가지만 시작해 보시면 좋겠습니다. 작은 시작이면 충분합니다.",
+    "궁금한 점은 댓글로 남겨 주세요. 하나씩 확인해서 다음 영상에서 답해 드리겠습니다. 작은 질문도 반갑습니다. 언제든 남겨 주세요.",
+    "%T, 오늘부터 하나씩 시작해 보시면 좋겠습니다. 끝까지 봐 주셔서 고맙습니다. 다음 영상에서 또 뵙겠습니다. 오늘도 좋은 하루 되세요."
+  ];
+
+  function batchKey(){ return V2.batchKey + "_" + state.team; }
+  function batchOkItems(){ return BATCH.items.filter(function(it){ return it.status === "ok"; }); }
+
+  function batchSave(){
+    try {
+      localStorage.setItem(batchKey(), JSON.stringify({
+        at: new Date().toISOString(), mode: BATCH.mode, team: state.team,
+        items: BATCH.items.map(function(it){
+          return { topic:it.topic, status:it.status, err:it.err || "", projId:it.projId || "", title:it.title || "",
+                   chars:it.chars || 0, voice:it.voice || 0, scenes:it.scenes || 0, dur:it.dur || 0, byAI:!!it.byAI,
+                   sceneList:(it.sceneList || []).map(function(s){ return { sub:s.sub || "" }; }) };
+        })
+      }));
+    } catch (e){}
+  }
+  function batchLoad(){
+    try {
+      var d = JSON.parse(localStorage.getItem(batchKey()) || "null");
+      if (!d || !Array.isArray(d.items) || !d.items.length) return;
+      BATCH.items = d.items.map(function(o){
+        o = o || {};
+        return { topic:String(o.topic || ""), status:(o.status === "ok" || o.status === "fail") ? o.status : "wait",
+                 err:o.err || "", projId:o.projId || "", title:o.title || "", chars:o.chars || 0, voice:o.voice || 0,
+                 scenes:o.scenes || 0, dur:o.dur || 0, byAI:!!o.byAI, sceneList:(o.sceneList || []) };
+      });
+      BATCH.mode = d.mode === "long" ? "long" : "short";
+      batchRender();
+      var bh = $("#batchHubBtn");
+      if (bh) bh.hidden = !batchOkItems().length;
+    } catch (e){}
+  }
+
+  function setBatchProgress(p, label){
+    var bar = $("#batchProg");
+    if (bar){
+      bar.classList.toggle("on", p > 0);
+      var i = bar.querySelector("i");
+      if (i) i.style.width = Math.round(clampNum(p, 0, 1) * 100) + "%";
+      bar.setAttribute("aria-valuenow", String(Math.round(clampNum(p, 0, 1) * 100)));
+    }
+    if (label) setText("batchNote", label);
+  }
+
+  function batchRender(){
+    var host = $("#batchList");
+    if (!host) return;
+    host.innerHTML = "";
+    var okN = 0;
+    BATCH.items.forEach(function(it, i){
+      if (it.status === "ok") okN++;
+      var li = document.createElement("li");
+      li.setAttribute("data-batchrow", String(i));
+      li.className = it.status === "ok" ? "ok" : (it.status === "fail" ? "fail" : (it.status === "run" ? "run" : ""));
+      var stTxt = it.status === "ok" ? "✓ 완성" : (it.status === "fail" ? "✕ 실패" : (it.status === "run" ? "만드는 중…" : "대기"));
+      var meta = (it.scenes || 0) + "장면 · " + Math.round(it.dur || 0) + "초" + (it.chars ? " · 대본 " + it.chars + "자" : "") +
+                 (it.voice ? " · 음성 " + it.voice + "초" : (it.status === "ok" ? " · 음성 대기" : "")) +
+                 (it.byAI ? " · AI 대본" : " · 기본 대본");
+      var html = '<div class="bhead"><span class="bno">' + (i + 1) + '</span><span>' + escHtml(it.topic) + '</span>' +
+                 '<span class="bmeta">' + stTxt + '</span></div><div class="bmeta">' + escHtml(meta) + '</div>';
+      if (it.status === "fail"){
+        html += '<div class="berr">' + (i + 1) + '번 편이 실패했습니다. ' + escHtml(it.err || "") + '</div>' +
+                '<div class="bbtns"><button type="button" class="btn sm gold" data-batchretry="' + i + '">다시 만들기</button></div>';
+      } else if (it.status === "ok"){
+        html += '<div class="bbtns"><button type="button" class="btn sm ghost" data-batchopen="' + escHtml(it.projId) + '">이 편 열기</button></div>';
+      }
+      li.innerHTML = html;
+      host.appendChild(li);
+    });
+    setText("batchBadge", BATCH.items.length ? okN + "/" + BATCH.items.length + "편" : "0편");
+  }
+
+  function batchTopicsRead(){
+    var el = $("#batchTopics");
+    var raw = (el && el.value) || "";
+    var arr = raw.split(/\n+/).map(function(s){ return s.trim(); })
+      .filter(Boolean)
+      .map(function(s){ return s.replace(/^[0-9]+[)\.\]]\s*/, "").replace(/^[-*•·]\s*/, "").trim(); })
+      .filter(Boolean);
+    var seen = {}, out = [];
+    arr.forEach(function(s){ if (!seen[s]){ seen[s] = 1; out.push(s); } });
+    return out;
+  }
+
+  function shortSub(t){
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    var m = t.match(/^.{6,26}?[.!?。？！]/);
+    if (m) return m[0].replace(/[.!?。？！]$/, "").trim().slice(0, 26);
+    if (t.length <= 24) return t;
+    var cut = t.slice(0, 24), sp = cut.lastIndexOf(" ");
+    return (sp > 10 ? cut.slice(0, sp) : cut).trim();
+  }
+  function batchFallback(topic, n){
+    var tpl = (n > 6 ? BATCH_LONG_TPL : BATCH_SHORT_TPL);
+    var scenes = [];
+    for (var i = 0; i < n; i++){
+      var line = tpl[i % tpl.length].replace(/%T/g, topic);
+      scenes.push({ narr:line, sub:shortSub(line), mood:"" });
+    }
+    return { title: String(topic).slice(0, 28), tagline: topic + " 핵심 정리",
+             script: scenes.map(function(s){ return s.narr; }).join("\n"), scenes: scenes, byAI:false };
+  }
+  function batchScriptFromAI(d, n, topic){
+    if (!d || !Array.isArray(d.scenes) || !d.scenes.length) return null;
+    var sc = d.scenes.slice(0, n);
+    var lines = String(d.script || "").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    while (sc.length < n) sc.push({ narr: lines[sc.length] || "", sub:"", mood:"" });
+    var body = sc.map(function(s){
+      var narr = String((s && s.narr) || (s && s.sub) || "").trim();
+      return { narr: narr, sub: shortSub(String((s && s.sub) || narr)), mood: String((s && s.mood) || "") };
+    });
+    if (!body.some(function(b){ return b.narr; })) return null;
+    return { title: String(d.title || topic).trim(), tagline: String(d.tagline || "").trim(),
+             script: String(d.script || body.map(function(b){ return b.narr; }).filter(Boolean).join("\n")).trim(),
+             scenes: body, byAI:true };
+  }
+
+  /* 편 하나 = 프로젝트 하나(대본·장면·이미지 프롬프트·나레이션) */
+  async function batchMakeOne(it, wantVoice, idx){
+    var n = sceneCount(), longMode = state.mode === "long", longRatio = longMode ? "16:9" : "9:16";
+    it.scenes = n; it.dur = n * 10;
+    var d = null;
+    if (lsGet(K_GM)){
+      try { d = await gmGenerate(lsGet(K_GM), gmPromptFor(it.topic, "", "", n, longMode)); }
+      catch (e){ it.aiErr = "제미나이: " + netMsg(e); }
+    }
+    var built = batchScriptFromAI(d, n, it.topic) || batchFallback(it.topic, n);
+    if (!built || !built.scenes.length) throw new Error("대본을 만들지 못했습니다");
+    var pid = it.projId || newProjId();
+    var style = it.topic + " · " + (longMode ? "와이드 16:9" : "세로 9:16") + " 영상 배경";
+    var snap = {
+      projId: pid, app: "v" + VERSION, savedAt: new Date().toISOString(),
+      mode: state.mode, team: state.team, batch: true, batchTopic: it.topic,
+      ratio: longRatio, scene: 0, safe: true, fit: false,
+      text: { topic: it.topic, script: built.script, title: built.title,
+              price: (d && typeof d.price === "string") ? d.price.trim() : "", tagline: built.tagline || "" },
+      cfg: { shape: state.cfg.shape, strength: state.cfg.strength, voice: JSON.parse(JSON.stringify(state.cfg.voice)) },
+      audio: JSON.parse(JSON.stringify(state.audio)),
+      saveQual: "final", upscale: false,
+      aiImg: { style: style, noText: true, consist: true },
+      scenes: built.scenes.map(function(sc, k){
+        var prompt = [style, (longMode ? "wide 16:9" : "vertical 9:16") + " cinematic background",
+          sc.sub ? ("theme: " + String(sc.sub).slice(0, 50)) : "calm minimal mood",
+          "scene " + (k + 1) + " of " + n + ", same color palette and character design as the other scenes in this project",
+          "no text, no letters (이미지 안 한글 글자 넣지 않기 — 왜곡 방지)"].join(", ");
+        return { sub:sc.sub, narr:sc.narr, mood:sc.mood, dur:10, motion: MOTIONS[(idx + k) % 4][0],
+                 seed: (idx + 1) * 17 + k + 1, variant: 0, aiVideo:0, aiVideoStatus:"",
+                 imgName:"", imgPrompt: prompt, hasImg:false };
+      })
+    };
+    try { localStorage.setItem(V2.projPrefix + pid, JSON.stringify(snap)); }
+    catch (e){ throw new Error("이 브라우저 저장 공간이 막혀 프로젝트를 저장하지 못했습니다"); }
+    var list = projList(), hit = -1;
+    for (var i = 0; i < list.length; i++){ if (list[i] && list[i].id === pid){ hit = i; break; } }
+    var meta = {
+      id: pid, name: it.topic + " · " + todayKst(), title: built.title, topic: it.topic,
+      updatedAt: new Date().toISOString(), totalSec: n * 10, ratio: longRatio, scenesTotal: n,
+      team: state.team, mode: state.mode, images: 0, hasVoice: false, hasBgm: false, aiVideo: 0, batch: true
+    };
+    if (hit >= 0) list[hit] = meta; else list.unshift(meta);
+    setProjList(list);
+    it.projId = pid; it.title = built.title; it.byAI = !!built.byAI;
+    it.chars = built.script.replace(/\s/g, "").length;
+    it.sceneList = snap.scenes.map(function(s){ return { sub: s.sub }; });
+    if (wantVoice){
+      var sec = await batchMakeVoice(it, snap);
+      it.voice = sec;
+      var l2 = projList();
+      for (var j = 0; j < l2.length; j++){ if (l2[j] && l2[j].id === pid){ l2[j].hasVoice = true; l2[j].voiceSec = sec; } }
+      setProjList(l2);
+    }
+    return it;
+  }
+
+  /* 편 하나의 나레이션을 실제 성우 음성으로 만들어 그 프로젝트 저장소에 넣는다 */
+  async function batchMakeVoice(it, snap){
+    var v = state.cfg.voice;
+    if (!v.id) throw new Error("목소리를 고르지 않아 음성을 만들지 못했습니다");
+    if (teamOver(state.team)) throw new Error("이번 달 한도를 넘었습니다");
+    if (!API.proxy.connected){ var okp = await proxyHealth({ silent:true }); if (!okp) throw new Error("타입캐스트 서버에 연결하지 못했습니다"); }
+    var c = ensureAudio();
+    if (!c) throw new Error("이 브라우저는 소리 디코딩을 지원하지 않습니다");
+    var parts = [], total = 0;
+    for (var i = 0; i < snap.scenes.length; i++){
+      var t = String(snap.scenes[i].narr || snap.scenes[i].sub || "").trim();
+      if (!t){ parts.push(null); continue; }
+      if (teamUsed(state.team) + t.length > TEAM_LIMIT) throw new Error("이번 달 한도를 넘었습니다");
+      var ab = null, err = null;
+      for (var a = 0; a < 2 && !ab; a++){
+        try { ab = (await proxyTTS(t, v)).buf; }
+        catch (e){ err = e; if (a) break; await sleep(600); }
+      }
+      if (!ab) throw err || new Error("음성을 받지 못했습니다");
+      var buf = await decodeAudio(ab);
+      parts.push(buf);
+      total += buf.duration;
+      setBatchProgress(0.2 + 0.6 * (i + 1) / snap.scenes.length, it.topic + " · 음성 " + (i + 1) + "/" + snap.scenes.length + "장면");
+    }
+    var len = Math.max(1, Math.round(total * c.sampleRate));
+    var out = c.createBuffer(2, len, c.sampleRate);
+    var off = 0;
+    parts.forEach(function(b){
+      if (!b) return;
+      var n = Math.min(b.length, Math.max(0, len - off));
+      for (var ch = 0; ch < 2; ch++){
+        var dst = out.getChannelData(ch);
+        var sd = b.getChannelData(b.numberOfChannels > 1 ? Math.min(ch, b.numberOfChannels - 1) : 0);
+        for (var k = 0; k < n; k++) dst[off + k] = sd[k];
+      }
+      off += b.length;
+    });
+    var blob = wavBlobOf(out);
+    await idbPut(it.projId + "|voice", { blob: blob, name: (v.name || "타입캐스트") + " · 배치", at: Date.now() });
+    return Math.round(total * 10) / 10;
+  }
+
+  async function batchRun(){
+    if (BATCH.running) return { busy:true };
+    var topics = batchTopicsRead();
+    if (topics.length < 3 || topics.length > 5){
+      toast("주제를 3~5개 넣어 주세요 — 지금 " + topics.length + "개입니다 (한 줄에 하나씩).");
+      setText("batchNote", "주제를 한 줄에 하나씩 3~5개 넣어 주세요 — 지금 " + topics.length + "개입니다.");
+      return { ok:0, fail:0, total:0, err:"count" };
+    }
+    var wantVoice = !!($("#swBatchVoice") && $("#swBatchVoice").checked);
+    if (wantVoice && teamOver(state.team)){
+      toast("이번 달 한도를 넘었습니다 — " + TEAMS[state.team] + " 팀은 이번 달 음성을 더 만들 수 없습니다.");
+      syncTeamUsage();
+      return { ok:0, fail:0, total:0, err:"limit" };
+    }
+    if (wantVoice && !state.cfg.voice.id){
+      toast("배치에서 음성까지 만들려면 4단계에서 목소리를 먼저 고르세요.");
+      setText("batchNote", "4단계에서 목소리를 고르거나 ‘성우 음성까지 만들기’를 끄고 다시 눌러 주세요.");
+      return { ok:0, fail:0, total:0, err:"voice" };
+    }
+    BATCH.running = true;
+    BATCH.mode = state.mode;
+    BATCH.items = topics.map(function(t){
+      return { topic:t, status:"wait", err:"", projId:"", title:"", chars:0, voice:0, scenes:sceneCount(), dur:sceneCount() * 10, sceneList:[] };
+    });
+    batchRender();
+    setBatchProgress(0.01, "0/" + topics.length + " 준비…");
+    var okN = 0, failN = 0;
+    for (var i = 0; i < BATCH.items.length; i++){
+      var it = BATCH.items[i];
+      it.status = "run";
+      batchRender();
+      setBatchProgress((i + 0.01) / BATCH.items.length, (i + 1) + "/" + BATCH.items.length + " 만드는 중… 「" + it.topic + "」");
+      try {
+        if (BATCH.failOnce === i){ BATCH.failOnce = -1; throw new Error("검증용 일부러 실패 — 다시 만들기 확인"); }
+        await batchMakeOne(it, wantVoice, i);
+        it.status = "ok"; okN++;
+      } catch (e){
+        it.status = "fail"; it.err = (e && e.message) || "만들지 못했습니다"; failN++;
+      }
+      batchRender();
+      setBatchProgress((i + 1) / BATCH.items.length, (i + 1) + "/" + BATCH.items.length + (it.status === "ok" ? " 완성」 " : " 실패」 ") + it.topic);
+    }
+    BATCH.running = false;
+    batchSave();
+    setBatchProgress(1, okN + "편 완성" + (failN ? " · " + failN + "편 실패 — ‘다시 만들기’를 눌러 주세요" : " · 이제 5호 상황판에 한 번에 기록할 수 있습니다"));
+    var bh = $("#batchHubBtn"); if (bh) bh.hidden = !okN;
+    toast(okN + "편을 만들었습니다" + (failN ? " · " + failN + "편 실패" : "") + " — " + TEAMS[state.team] + " 팀 프로젝트로 저장했습니다.");
+    return { ok:okN, fail:failN, total: BATCH.items.length };
+  }
+
+  async function batchRetry(i){
+    var it = BATCH.items[i];
+    if (!it || BATCH.running) return false;
+    var wantVoice = !!($("#swBatchVoice") && $("#swBatchVoice").checked);
+    BATCH.running = true;
+    it.status = "run"; it.err = "";
+    batchRender();
+    setBatchProgress(0.3, (i + 1) + "/" + BATCH.items.length + " 다시 만드는 중… 「" + it.topic + "」");
+    try {
+      if (BATCH.failOnce === i){ BATCH.failOnce = -1; throw new Error("검증용 일부러 실패 — 다시 만들기 확인"); }
+      await batchMakeOne(it, wantVoice, i);
+      it.status = "ok";
+    } catch (e){
+      it.status = "fail"; it.err = (e && e.message) || "만들지 못했습니다";
+    }
+    BATCH.running = false;
+    batchRender(); batchSave();
+    setBatchProgress(1, it.status === "ok"
+      ? (i + 1) + "번 편을 다시 만들어 완성했습니다"
+      : (i + 1) + "번 편이 실패했습니다. 다시 만들기");
+    var bh = $("#batchHubBtn"); if (bh) bh.hidden = !batchOkItems().length;
+    return it.status === "ok";
+  }
+
+  function batchHubRecord(){
+    var ok = batchOkItems(), longMode = BATCH.mode === "long";
+    var first = ok[0] || {};
+    return {
+      v: VERSION, src: "all.korea24c.com", batch: true, count: ok.length,
+      team: state.team, teamName: TEAMS[state.team],
+      title: (first.title || first.topic || "배치") + (ok.length > 1 ? " 외 " + (ok.length - 1) + "편" : ""),
+      mode: BATCH.mode, at: new Date().toISOString(), dateKst: kstStamp() + " KST",
+      items: ok.map(function(it){
+        return {
+          title: it.title || it.topic, topic: it.topic,
+          duration: Math.round(it.dur || 0), ratio: longMode ? "16:9" : "9:16",
+          scenesTotal: it.scenes || 0, voiceSec: it.voice || 0, chars: it.chars || 0,
+          scenes: (it.sceneList || []).slice(0, 12).map(function(s, k){
+            return { n:k + 1, dur:10, sub:String((s && s.sub) || "").slice(0, 26) };
+          })
+        };
+      })
+    };
+  }
+  function batchHubSend(){
+    var rec = batchHubRecord();
+    if (!rec.count){ toast("기록할 완성 편이 없습니다."); return false; }
+    var packed = b64url(JSON.stringify(rec));
+    if (packed.length > 12000){          /* 너무 길면 장면 요약을 빼고 다시 (URL 잘림 방지) */
+      rec.items.forEach(function(x){ x.scenes = []; });
+      packed = b64url(JSON.stringify(rec));
+    }
+    var url = V2.hubRelay + "#r=" + packed;
+    var w = null;
+    try { w = window.open(url, "_blank"); } catch (e){ w = null; }
+    if (w){ try { w.opener = null; } catch (e){} }
+    var note = $("#batchHubNote");
+    if (note){
+      note.hidden = false;
+      note.innerHTML = w
+        ? (TEAMS[state.team] + " 팀 이름으로 <b>" + rec.count + "편</b>을 한 번에 보냈습니다 — 상황판 실행 감사 로그에 팀별로 쌓입니다.")
+        : ("새 탭이 막혔습니다 — <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">상황판 기록 열기 ↗</a>");
+    }
+    toast(w ? "5호 상황판으로 " + rec.count + "편을 한 번에 보냈습니다." : "새 탭이 막혔습니다 — 안내된 링크를 눌러 주세요.");
+    return !!w;
+  }
+
+  /* ══════════════════════════════════════════════════════════
      11. 시작
      ══════════════════════════════════════════════════════════ */
   var restored = false;
@@ -4967,7 +5653,11 @@
     renderLog();
     /* v2.0 — 2단계: 입력 연결·저장 상태·AI 패널·프로젝트 목록·저장본 복원 */
     bindV2();
+    bindV3();
     syncQual();
+    syncModeUI();
+    syncTeamUsage();
+    batchLoad();
     renderProjList();
     syncAiVideoPanel();
     state.scenes.forEach(function(s, i){ syncAiVideoRow(i); });
@@ -5013,6 +5703,61 @@
     },
     srt: buildSRT,
     hub: hubRecord,
+    /* ── v3.0 3단계 검증용 (읽기·제어) ── */
+    v3: function(){
+      var n = sceneCount();
+      var policy = $("#voicePolicy");
+      var pf = policy ? policy.textContent.replace(/\s+/g, " ").trim() : "";
+      var bt = batchHubRecord();
+      return {
+        version: VERSION, mode: state.mode, modeName: MODE_NAME[state.mode],
+        sceneCount: n, totalSec: totalSec(), targetSec: modeTotal(), ratio: state.ratio,
+        ratioDefault: state.mode === "long" ? "16:9" : "9:16",
+        longSampleChars: LONG_SAMPLE.replace(/\s/g, "").length,
+        longSampleHasChars: String(state.text.script || "") === LONG_SAMPLE,
+        estimate: estimateInfo(),
+        team: state.team, teamName: TEAMS[state.team],
+        teamUsage: {
+          used: teamUsed(state.team), left: teamLeft(state.team), limit: TEAM_LIMIT, over: teamOver(state.team),
+          text: $("#teamUse") ? $("#teamUse").textContent.replace(/\s+/g, " ").trim() : "",
+          limitShown: $("#teamLimit") ? !$("#teamLimit").hidden : false,
+          limitText: $("#teamLimit") ? $("#teamLimit").textContent.trim() : "",
+          tcText: $("#tcTeamUse") ? $("#tcTeamUse").textContent.replace(/\s+/g, " ").trim() : ""
+        },
+        teams: TEAM_ORDER.map(function(t){
+          return { key:t, name:TEAMS[t], used:teamUsed(t), left:teamLeft(t), over:teamOver(t),
+                   projects: projList().filter(function(p){ return ((p && p.team) || "A") === t; }).length };
+        }),
+        projects: projList().map(function(p){ return { id:p.id, name:p.name, team:(p.team || "A"), mode:p.mode || "short", scenes:p.scenesTotal || 0, batch:!!p.batch }; }),
+        currentProject: PROJ.id,
+        batch: {
+          running: BATCH.running, mode: BATCH.mode, count: BATCH.items.length, ok: batchOkItems().length,
+          items: BATCH.items.map(function(it){ return { topic:it.topic, status:it.status, err:it.err || "", projId:it.projId, title:it.title, chars:it.chars, voice:it.voice, scenes:it.scenes }; }),
+          note: $("#batchNote") ? $("#batchNote").textContent : "",
+          badge: $("#batchBadge") ? $("#batchBadge").textContent : "",
+          hubBtnVisible: $("#batchHubBtn") ? !$("#batchHubBtn").hidden : false,
+          retryButtons: $all("[data-batchretry]").length,
+          record: bt
+        },
+        policy: {
+          text: pf, hasAgreeText: pf.indexOf("사투리·복제 목소리는 동의·계약 뒤에 켜집니다") >= 0,
+          dialectDisabled: $("#dialectBtn") ? !!$("#dialectBtn").disabled : false,
+          cloneDisabled: $("#cloneBtn") ? !!$("#cloneBtn").disabled : false,
+          clonedVoiceInUse: false, dialectVoiceInUse: false
+        },
+        settingsBroken: { scenesMatchMode: state.scenes.length === n, nextStepBtn: !!$("#nextStepBtn") }
+      };
+    },
+    v3SetMode: function(m){ setMode(m); return { mode:state.mode, scenes:state.scenes.length, totalSec:totalSec(), ratio:state.ratio }; },
+    v3SetTeam: function(t){ setTeam(t); return t; },
+    v3TeamUsageSet: function(t, n){ lsSet(teamMonthKey(t), String(Math.max(0, Number(n) || 0))); syncTeamUsage(); return { team:t, used:teamUsed(t), over:teamOver(t) }; },
+    v3BatchTopics: function(arr){ var el = $("#batchTopics"); if (el && Array.isArray(arr)) el.value = arr.join("\n"); return batchTopicsRead(); },
+    v3BatchRun: function(){ return batchRun(); },
+    v3BatchRetry: function(i){ return batchRetry(Number(i) || 0); },
+    v3BatchFailNext: function(i){ BATCH.failOnce = Number(i); return BATCH.failOnce; },
+    v3BatchRecord: batchHubRecord,
+    v3BatchHubSend: batchHubSend,
+    v3PolicyText: function(){ var el = $("#voicePolicy"); return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; },
     /* ── v2.0 2단계 검증용 (읽기·제어) ── */
     v2: function(){
       return {
