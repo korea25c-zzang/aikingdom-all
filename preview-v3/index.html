@@ -3852,6 +3852,7 @@
     }
     if (!raw){
       state.text = defaultTextForMode(state.mode);
+      state.ratio = (state.mode === "long") ? "16:9" : "9:16";
       state.scenes = defaultScenes(sceneCount());
       return false;
     }
@@ -3860,6 +3861,7 @@
     if (!d || d.fresh){
       if (d && d.mode === "long") state.mode = "long";
       state.text = defaultTextForMode(state.mode);
+      state.ratio = (state.mode === "long") ? "16:9" : "9:16";
       state.scenes = defaultScenes(sceneCount());
       return false;
     }
