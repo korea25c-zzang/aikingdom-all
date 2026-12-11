@@ -2976,6 +2976,13 @@
     e.status = st;
     return e;
   }
+  /* 화면에는 영어 기술 메시지 대신 한국어 안내를 쓴다 */
+  function netMsg(e){
+    var m = (e && e.message) ? String(e.message) : "";
+    if (/Failed to fetch|NetworkError|Load failed|ERR_FAILED|네트워크/i.test(m)) return "인터넷 연결을 확인해주세요";
+    if (/프록시 응답 (4|5)\d\d/.test(m)) return "서버(프록시)가 응답하지 않습니다. 잠시 뒤 다시 시도해주세요";
+    return m;
+  }
   function b64ToBuf(b64){
     var s = String(b64 || "").replace(/\s+/g, "");
     if (!s) return new ArrayBuffer(0);
@@ -3004,7 +3011,7 @@
     } catch (e){
       API.proxy.connected = false;
       API.proxy.plan = "";
-      API.proxy.err = e.message || "프록시에 연결하지 못했습니다";
+      API.proxy.err = netMsg(e) || "프록시에 연결하지 못했습니다";
       API.proxy.lastMs = 0;
     } finally {
       API.proxy.checking = false;
@@ -3206,7 +3213,7 @@
       if (!o.silent) toast("타입캐스트 보이스 " + API.voices.length + "명을 불러왔습니다.");
     } catch (e){
       API.stateErr = MSG_VOICES_FAIL;
-      API.stateDetail = e.message || "";
+      API.stateDetail = netMsg(e) || "";
       if (!o.silent) toast(MSG_VOICES_FAIL);
     } finally {
       API.voicesLoading = false;
@@ -3364,7 +3371,7 @@
       setTcState("서버 연결됨 · 음성 " + fmtSec(res.voice) + " · " + done + "장면", "ok");
       toast("성우 음성 " + fmtSec(res.voice) + " — 오디오 믹서(성우 트랙)에 넣고 장면 길이·SRT를 음성에 맞췄습니다.");
     } catch (e){
-      failMsg = e.message || "음성을 만들지 못했습니다.";
+      failMsg = netMsg(e) || "음성을 만들지 못했습니다.";
       API.stateErr = MSG_MAKE_FAIL;
       API.stateDetail = failMsg;
       setProgress(0, "");
@@ -3403,7 +3410,7 @@
       return true;
     } catch (e){
       API.stateErr = MSG_SAMPLE_FAIL;
-      API.stateDetail = e.message || "";
+      API.stateDetail = netMsg(e) || "";
       toast(MSG_SAMPLE_FAIL);
       return false;
     } finally {
@@ -3466,8 +3473,8 @@
       return true;
     } catch (e){
       API.stateErr = MSG_MAKE_FAIL;
-      API.stateDetail = e.message || "";
-      toast(MSG_MAKE_FAIL + " — " + (e.message || ""));
+      API.stateDetail = netMsg(e) || "";
+      toast(MSG_MAKE_FAIL + " — " + (netMsg(e) || ""));
       return false;
     } finally {
       API.mp3Busy = false;
