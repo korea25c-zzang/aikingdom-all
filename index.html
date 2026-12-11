@@ -5829,7 +5829,7 @@
     syncAiVideoPanel();
     state.scenes.forEach(function(s, i){ syncAiVideoRow(i); });
     if (restored) setChip("ok"); else setChip("");
-    restoreAssets();
+    /* restoreAssets 는 아래 updateFormatNotice 뒤에서 한 번만 부른다 */
     if (!state.scenes.some(function(s){ return (s.sub || "").trim(); }) && String(state.text.script || "").trim()){
       doSplit(true);
     }
@@ -5839,9 +5839,8 @@
         : "저장해 둔 프로젝트를 그대로 열었습니다 — 사진·성우 음성·BGM까지 이 브라우저에서 되살립니다.";
     }
     updateFormatNotice();
-    /* v3.0.1 — 그 팀에 프로젝트가 없으면 팀별 예시 프로젝트를 하나 만들어 목록에 바로 보이게 한다 */
-    ensureTeamStarterProject();
-    /* v1.3 — 열자마자 서버 프록시 health 확인 → 연결되면 보이스 목록까지 미리 받아 둔다 */
+    /* v3.0.1 — 사진·소리 되살리기가 끝난 뒤, 그 팀에 프로젝트가 없으면 팀별 예시 프로젝트를 하나 만들어 목록에 바로 보이게 한다 */
+    restoreAssets().then(function(){ ensureTeamStarterProject(); });
     proxyHealth({ silent: true });
   }
 
