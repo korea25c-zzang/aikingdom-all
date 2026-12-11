@@ -96,6 +96,9 @@
   .btxt .sub{display:block;font-size:11px;color:var(--muted);letter-spacing:.10em;font-weight:800;line-height:1.3}
   .adv{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(250,204,21,.11);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:11.5px;font-weight:800;white-space:nowrap}
   .ver{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800}
+  /* v3.0.2 — 지금 배정된 팀을 머리 막대에서 바로 보여 준다(꼬리말은 고정) */
+  .assign{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(79,255,208,.13);border:1px solid rgba(79,255,208,.45);color:var(--mint);font-size:11.5px;font-weight:900;white-space:nowrap}
+  .assign b{color:#CFFCF1;letter-spacing:.01em}
   /* v1.3 — 타입캐스트 서버 프록시 연결 상태 (어느 기기에서나 동일) */
   .tcstat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;max-width:100%}
   .tcstat .hdot{width:7px;height:7px;border-radius:50%;background:#64748B;flex:0 0 auto}
@@ -371,6 +374,7 @@
     .btxt b{font-size:15px}
     .btxt .sub{font-size:10px;letter-spacing:.08em}
     .adv{font-size:10.5px;padding:4px 8px;order:1;max-width:100%}
+    .assign{font-size:10.5px;padding:4px 8px;order:1;max-width:100%}
     .ver{display:none}
     .tcstat{font-size:10px;padding:3px 7px;gap:4px}
     .topin{flex-wrap:wrap}
@@ -486,6 +490,7 @@
     .wrap{padding:0 12px}
     .btxt b{font-size:15.5px}
     .adv{font-size:10.5px;padding:4px 9px}
+    .assign{font-size:10.5px;padding:4px 9px}
     .ver{display:none}
     aside.panel{padding:12px}
     .imgcard{grid-template-columns:64px minmax(0,1fr)}
@@ -510,6 +515,7 @@
       </span>
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
+    <span class="assign" id="assignTop" title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">A 총괄</b></span>
     <span class="ver" id="verTag">v3.0</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
@@ -577,7 +583,7 @@
             <button type="button" data-team="C" aria-pressed="false">C 홍보<small>홍보실</small></button>
             <button type="button" data-team="D" aria-pressed="false">D 디자인<small>디자인실</small></button>
           </div>
-          <div class="teamscope" id="teamScope">현재 팀: <b id="teamScopeName">A 총괄</b> · 독립 저장소(<code id="teamScopeStore">team_A</code>) · 프로젝트 <b id="teamScopeCount">0</b>개</div>
+          <div class="teamscope" id="teamScope" aria-live="polite">현재 배정: <b id="teamScopeName">A 총괄</b> · <code id="teamScopeStore">01_A총괄_보관실</code> 연계 · 프로젝트 <b id="teamScopeCount">0</b>개</div>
           <div class="teamstrip" id="teamStrip" role="group" aria-label="팀별 프로젝트 현황">
             <button type="button" data-strip-team="A" class="on" aria-pressed="true" title="A 총괄 · 프로젝트 0개">A 총괄<small data-strip-count="A">0개</small></button>
             <button type="button" data-strip-team="B" aria-pressed="false" title="B 기획 · 프로젝트 0개">B 기획<small data-strip-count="B">0개</small></button>
@@ -870,7 +876,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · <b id="footTeam" style="color:var(--ink-soft)">C.홍보실</b> · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -1247,20 +1253,22 @@
   function teamLeft(t){ return Math.max(0, TEAM_LIMIT - teamUsed(t)); }
   function teamOver(t){ return teamUsed(t) >= TEAM_LIMIT; }
   function teamSpend(t, n){ if (!n) return; lsSet(teamMonthKey(t), String(teamUsed(t) + n)); syncTeamUsage(); }
-  /* v3.0.1 — 지금 팀·독립 저장소·프로젝트 수를 팀 상자·목록·꼬리말에 함께 보여 준다 */
-  var FOOT_TEAM = { A:"A.총괄실", B:"B.기획실", C:"C.홍보실", D:"D.디자인실" };
+  /* v3.0.2 — 지금 배정 팀은 머리 막대·팀 상자에만 보여 준다(꼬리말은 팀과 상관없이 고정) */
+  var FOOT_DRIVE = {
+    A:"01_A총괄_보관실", B:"02_B기획_보관실", C:"03_C홍보_보관실", D:"04_D디자인_보관실"
+  };
   function teamProjCount(t){
     return projList().filter(function(p){ return ((p && p.team) || "A") === t; }).length;
   }
   function syncTeamScope(){
     var t = TEAMS[state.team] ? state.team : "A", cnt = teamProjCount(t);
+    setText("assignTopName", TEAMS[t]);
     setText("teamScopeName", TEAMS[t]);
-    setText("teamScopeStore", "team_" + t);
+    setText("teamScopeStore", FOOT_DRIVE[t] || FOOT_DRIVE.A);
     setText("teamScopeCount", String(cnt));
     setText("projTeamName", TEAMS[t]);
     setText("projTeamStore", "team_" + t);
     setText("projTeamCount", String(cnt));
-    setText("footTeam", FOOT_TEAM[t] || FOOT_TEAM.A);
     $all("#teamStrip button").forEach(function(b){
       var k = b.getAttribute("data-strip-team"), on = k === t, c = teamProjCount(k);
       var sc = b.querySelector("[data-strip-count]");
@@ -5905,7 +5913,8 @@
           listText: $("#projTeamNote") ? $("#projTeamNote").textContent.replace(/\s+/g, " ").trim() : "",
           strip: $all("#teamStrip button").map(function(b){ return { team: b.getAttribute("data-strip-team"), text: b.textContent.replace(/\s+/g, " ").trim(), on: b.classList.contains("on") }; })
         },
-        footerTeam: $("#footTeam") ? $("#footTeam").textContent.trim() : "",
+        footerTeam: "",
+        assignTop: $("#assignTop") ? $("#assignTop").textContent.replace(/\s+/g, " ").trim() : "",
         footerText: $("footer.foot") ? $("footer.foot").querySelector("span").textContent.replace(/\s+/g, " ").trim() : "",
         tcHead: $("#tcHead") ? { text: $("#tcHeadText").textContent.trim(), cls: $("#tcHead").className, badge: $("#tcBadge") ? $("#tcBadge").textContent.trim() : "" } : null,
         proxy: { connected: !!API.proxy.connected, checking: !!API.proxy.checking, checked: !!API.proxy.checked, pending: !!API.proxy.pending },
