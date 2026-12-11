@@ -5125,7 +5125,7 @@
       syncApiUI();
       playSampleAudio(cached.url);
       API.sampleKey = key;
-      setTcState("샘플 캐시 재생 · " + (v.name || "") + " — 크레딧 0자", "ok");
+      setTcState("샘플 캐시 재생 · 크레딧 0자", "ok");
       toast("이미 만든 샘플을 다시 재생했습니다 — 크레딧을 쓰지 않습니다.");
       return true;
     }
@@ -5143,7 +5143,7 @@
       sampleCachePut(key, url, got.mime || "audio/wav");
       playSampleAudio(url);
       API.sampleKey = key;
-      okMsg = "샘플 준비 · " + (v.name || "") + " — ▶ 를 다시 누르면 캐시로 바로 재생(크레딧 0)";
+      okMsg = "샘플 준비 · " + (v.name || "") + " — 다시 누르면 크레딧 0";
       setTcState(okMsg, "ok");
       toast("샘플을 만들었습니다 — " + (v.name || "선택한 목소리") + " (약 " + sampleSpentChars() + "크레딧, 다시 들을 때는 0)");
       return true;
