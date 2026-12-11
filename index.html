@@ -546,6 +546,7 @@
             <audio id="tcPlayer" controls preload="none"></audio>
             <div class="pm"><span id="tcPlayerMeta"></span><a class="btn sm ghost" id="tcWavDl" download="aikingdom_voice.wav" href="#">WAV 내려받기</a></div>
           </div>
+          <p class="hint" id="tcLenNote" hidden></p>
           <p class="hint" id="tcNote"><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 플랜 기준(글자당 1크레딧).
           장면마다 나레이션을 실제 성우 음성으로 만들어 <b>오디오 믹서(성우 트랙)</b>에 넣고,
           <b>장면 길이와 SRT 자막</b>을 실제 음성 길이에 맞춰 다시 배분합니다.
@@ -3087,6 +3088,13 @@
       if (box) box.classList.add("on");
       setText("tcPlayerMeta", nm + " · 성우 " + fmtSec(vsum) + " · 트랙 " + fmtSec(out.duration) + " · " + (blob.size / 1048576).toFixed(1) + "MB WAV");
     } catch (e){ /* 미리듣기 파일은 부가 기능 — 실패해도 트랙은 살아 있다 */ }
+    var ln = $("#tcLenNote");
+    if (ln){
+      ln.hidden = false;
+      if (vsum < 32) ln.textContent = "음성 " + fmtSec(vsum) + " — 40~60초보다 짧습니다. 나레이션을 조금 더 쓰거나 속도를 0.9배로 낮춰 다시 만들어 보세요.";
+      else if (vsum > 62) ln.textContent = "음성 " + fmtSec(vsum) + " — 60초를 넘습니다. 나레이션을 줄이거나 속도를 1.1배로 올려 보세요.";
+      else ln.textContent = "음성 " + fmtSec(vsum) + " — 5장면 길이와 SRT 자막을 이 길이에 맞췄습니다.";
+    }
     return { voice: vsum, track: out.duration };
   }
 
@@ -3166,8 +3174,8 @@
     L.push("너는 한국어 숏폼(쇼츠·릴스) 영상 대본 작가다. 아래 조건으로 5장면 대본을 만든다.");
     L.push("");
     L.push("[조건]");
-    L.push("1. 전체 길이 40~60초. 나레이션 5장면 합계가 공백 포함 220~300자가 되게 쓴다. 5장면이 하나의 이야기로 자연스럽게 이어진다.");
-    L.push("2. 각 장면 narr: 성우가 읽을 말. 45~58자(공백 포함). 입에 붙는 구어체 존댓말. 한두 문장, 마침표로 끝난다. 너무 짧으면 영상이 늘어지고 너무 길면 넘친다.");
+    L.push("1. 전체 길이 40~60초. 나레이션 5장면 합계가 공백 포함 320~400자가 되게 쓴다(한국어 성우는 1초에 약 8자를 읽는다). 5장면이 하나의 이야기로 자연스럽게 이어진다.");
+    L.push("2. 각 장면 narr: 성우가 읽을 말. 62~80자(공백 포함). 입에 붙는 구어체 존댓말. 두 문장까지, 마침표로 끝난다. 너무 짧으면 영상이 비고 너무 길면 넘친다.");
     L.push("3. 각 장면 sub: 화면 자막. 12~22자. narr을 줄인 말. 따옴표·이모지·해시태그 없이.");
     L.push("4. 각 장면 mood: 그 장면의 분위기를 한 구절로. 예) 촛불의 따뜻한 주황빛, 겨울 바다의 푸른 새벽");
     L.push("5. 마지막 장면은 행동을 부르는 한마디로 끝난다.");
