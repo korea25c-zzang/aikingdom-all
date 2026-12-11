@@ -4060,6 +4060,7 @@
       setText("tcSpeedOut", Number(this.value).toFixed(2) + "배");
       state.cfg.voice.speed = Number(this.value);
       saveState();
+      syncApiUI();   /* v3.0.6 — 속도가 바뀌면 샘플 버튼 이름(캐시 여부)도 바로 맞춘다 */
     });
 
     /* 글자 모양 · 저장 */
@@ -5447,9 +5448,10 @@
       state.cfg.voice.model = mdl.value;
       updateEmotionOptions();
       saveState();
+      syncApiUI();
     });
     var emo = $("#tcEmotion");
-    if (emo) emo.addEventListener("change", function(){ state.cfg.voice.emotion = emo.value; saveState(); });
+    if (emo) emo.addEventListener("change", function(){ state.cfg.voice.emotion = emo.value; saveState(); syncApiUI(); });
     var smp = $("#tcSample");
     if (smp) smp.addEventListener("click", playSample);
     var mp3b = $("#tcMp3Btn");
