@@ -17,14 +17,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.2 (2026-12-11)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.3 (2026-12-11)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
-   - 외부 라이브러리 0개 · 키가 없으면 외부 통신 0건인 정적 페이지
+   - 외부 라이브러리 0개. 외부 통신은 ① 페이지를 열 때 프록시 health 1회 ② 보이스 목록·음성·
+     제미나이를 쓸 때 ③ 드라이브 버튼을 누를 때 뿐이다.
    - v1.1: 타입캐스트 성우 API · 제미나이 2.5 Flash 를 브라우저에서 직접 호출(CORS 공식 허용)
-     키는 사용자가 [🔑 API 키]에서 넣은 값만 이 기기의 localStorage(typecast_api_key / gemini_api_key)에
+     키는 사용자가 [🔑 API 키]에서 넣은 값만 이 기기의 localStorage(gemini_api_key)에
      저장된다. 이 소스 파일에는 키가 0바이트도 들어가지 않는다.
+   - v1.3: 타입캐스트는 브라우저가 아니라 **Google Apps Script 서버 프록시**로만 부른다.
+     타입캐스트 키(스크립트의 비밀 속성)는 서버에만 있고, 이 소스·브라우저·localStorage 에는 0.
+     그래서 어느 기기·시크릿 창에서 열어도 키 입력 없이 '타입캐스트 연결됨'으로 시작한다.
+     (프록시: script.google.com/macros/s/…/exec — GET ?action=health · ?action=voices, POST action:"tts")
    - v1.2: 2단계 이미지에 Google 드라이브(Picker) 사진 가져오기. OAuth CLIENT_ID·APP_ID 는 공개 식별자로 상수,
      Client Secret·API 키는 소스에 0. access_token 은 화면 메모리(DRIVE.token)에만 두고 localStorage/sessionStorage 에
      저장하지 않는다. 범위는 drive.readonly · drive.file 두 개만. Picker 개발자 키는 선택 입력(localStorage.google_picker_api_key).
@@ -72,6 +77,15 @@
   .btxt .sub{display:block;font-size:11px;color:var(--muted);letter-spacing:.10em;font-weight:800;line-height:1.3}
   .adv{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(250,204,21,.11);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:11.5px;font-weight:800;white-space:nowrap}
   .ver{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800}
+  /* v1.3 — 타입캐스트 서버 프록시 연결 상태 (어느 기기에서나 동일) */
+  .tcstat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;max-width:100%}
+  .tcstat .hdot{width:7px;height:7px;border-radius:50%;background:#64748B;flex:0 0 auto}
+  .tcstat.on{background:rgba(79,255,208,.13);border-color:rgba(79,255,208,.4);color:var(--mint)}
+  .tcstat.on .hdot{background:var(--mint);box-shadow:0 0 0 3px rgba(79,255,208,.16)}
+  .tcstat.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.42);color:#FCA5A5}
+  .tcstat.err .hdot{background:#F87171}
+  .tcstat.wait{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.38);color:var(--gold)}
+  .tcstat.wait .hdot{background:var(--gold)}
   .topnav{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .lnk{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);text-decoration:none;font-size:13.5px;font-weight:700}
   .lnk:hover{border-color:var(--line-2);color:var(--ink)}
@@ -332,6 +346,8 @@
     .btxt .sub{font-size:10px;letter-spacing:.08em}
     .adv{font-size:10.5px;padding:4px 8px;order:1;max-width:100%}
     .ver{display:none}
+    .tcstat{font-size:10px;padding:3px 7px;gap:4px}
+    .topin{flex-wrap:wrap}
     .topnav{order:2;width:100%;margin-left:0;gap:6px}
     .topnav .lnk{flex:1 1 0;justify-content:center;min-height:48px;font-size:12.5px;padding:0 8px}
     .app{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}
@@ -379,7 +395,8 @@
       </span>
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 몽실이"'>수석자문 : <b>"Muse AI 몽실이"</b></span>
-    <span class="ver" id="verTag">v1.2</span>
+    <span class="ver" id="verTag">v1.3</span>
+    <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
       <button type="button" class="lnk key" id="apiBtn" aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
       <a class="lnk" href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
@@ -522,10 +539,10 @@
           </div>
         </div>
         <div class="atbox">
-          <div class="at-head"><b>🗣️ 타입캐스트 성우 (실제 음성)</b><span class="at-meta" id="tcState">키 미연결</span></div>
+          <div class="at-head"><b>🗣️ 타입캐스트 성우 (실제 음성)</b><span class="at-meta" id="tcState">서버 연결 확인 중…</span></div>
           <div class="row">
             <button type="button" class="btn sm" id="tcLoadBtn">보이스 목록 불러오기</button>
-            <button type="button" class="btn sm ghost" id="tcKeyBtn">🔑 키 설정</button>
+            <button type="button" class="btn sm ghost" id="tcKeyBtn">🔌 서버 연결 확인</button>
           </div>
           <div class="chips" id="tcFilter" role="group" aria-label="보이스 용도 필터" style="margin-top:8px">
             <button type="button" class="chip on" data-vf="all" aria-pressed="true">전체</button>
@@ -541,7 +558,7 @@
             </select>
           </div>
           <label class="fl" for="tcVoice">목소리 <span class="cnt" id="tcVoiceCnt">목록 대기</span></label>
-          <select class="inp" id="tcVoice"><option value="">‘보이스 목록 불러오기’를 먼저 누르세요</option></select>
+          <select class="inp" id="tcVoice"><option value="">목록을 불러오면 여기에 보이스가 나옵니다</option></select>
           <p class="vmeta" id="tcVoiceMeta">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
           <div class="vrow"><button type="button" class="btn sm ghost" id="tcSample" disabled>▶ 샘플 듣기</button></div>
           <div class="row">
@@ -566,17 +583,21 @@
           <label class="fl" for="tcSpeed">속도 <span class="cnt" id="tcSpeedOut">1.00배</span></label>
           <input id="tcSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1">
           <div class="credit"><span>예상 크레딧</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
+          <div class="credit"><span>남은 크레딧</span><b id="tcRemain">불러오는 중…</b><span id="tcRemainNote">이 기기에서 보낸 글자 기준 · 서버 Lite 월 200,000 크레딧</span></div>
           <div class="row"><button type="button" class="btn primary" id="tcMakeBtn" disabled>🎙️ 성우 음성 만들기</button></div>
+          <div class="row"><button type="button" class="btn sm ghost" id="tcMp3Btn" disabled>⬇ MP3로 받기 (나레이션 한 파일)</button></div>
           <div class="prog" id="tcProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
           <div class="plr" id="tcPlayerBox">
             <audio id="tcPlayer" controls preload="none"></audio>
             <div class="pm"><span id="tcPlayerMeta"></span><a class="btn sm ghost" id="tcWavDl" download="aikingdom_voice.wav" href="#">WAV 내려받기</a></div>
           </div>
           <p class="hint" id="tcLenNote" hidden></p>
-          <p class="hint" id="tcNote"><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 플랜 기준(글자당 1크레딧).
+          <p class="hint" id="tcNote"><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 범위 기준(글자당 1크레딧).
+          키는 <b>서버(Google Apps Script)에만</b> 있어 기기마다 키를 넣을 필요가 없습니다.
+          이 화면은 서버의 <b>Lite 구독(월 200,000 크레딧)</b>으로 동작하며, 만든 글자 수만큼 크레딧이 차감됩니다.
           장면마다 나레이션을 실제 성우 음성으로 만들어 <b>오디오 믹서(성우 트랙)</b>에 넣고,
           <b>장면 길이와 SRT 자막</b>을 실제 음성 길이에 맞춰 다시 배분합니다.
-          다만 무료 플랜으로 만든 음성은 <b>출처 표기가 필요하고 상업적 이용이 제한</b>됩니다(유료 플랜은 자유).</p>
+          Lite(유료) 구독 음성이라 <b>상업적 이용이 가능</b>합니다(무료 범위 음성은 출처 표기가 필요합니다).</p>
         </div>
       </section>
 
@@ -638,7 +659,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.2 · B.기획실 · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.3 · B.기획실 · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 몽실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -655,19 +676,19 @@
 <div class="modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiTitle" hidden>
   <div class="dialog">
     <h3 id="apiTitle">🔑 API 키 연결 설정</h3>
-    <p class="dsub">키는 <b>이 기기의 브라우저(localStorage)</b>에만 저장되고 서버·로그·GitHub 소스로 가지 않습니다.
+    <p class="dsub">제미나이 키는 <b>이 기기의 브라우저(localStorage)</b>에만 저장되고 서버·로그·GitHub 소스로 가지 않습니다.
+      <b>타입캐스트는 키 없이 서버 연결</b>입니다 — 아래에서 상태만 확인하면 됩니다.
       공용 PC에서는 쓰신 뒤 <b>삭제</b>를 눌러 주세요. 브라우저 확장 프로그램이 많은 환경이라면 키 전용 브라우저 사용을 권합니다.</p>
 
     <div class="keyrow">
-      <div class="kh"><b>타입캐스트 (성우 음성)</b><span class="badge2" id="tcBadge">미연결</span></div>
-      <input class="inp" id="tcKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="X-API-KEY 값을 붙여 넣으세요">
-      <div class="kmask" id="tcKeyMask">저장된 키 없음</div>
+      <div class="kh"><b>타입캐스트 (성우 음성)</b><span class="badge2" id="tcBadge">확인 중</span></div>
+      <div class="kmask" id="tcKeyMask">서버 연결 확인 중…</div>
       <div class="krow">
-        <button type="button" class="btn sm" id="tcKeySave">저장</button>
         <button type="button" class="btn sm" id="tcKeyTest">연결 확인</button>
-        <button type="button" class="btn sm ghost" id="tcKeyDel">삭제</button>
       </div>
-      <p class="vmeta">발급: 타입캐스트 콘솔 → API 키. 요금은 키가 아니라 타입캐스트 계정에서 결제됩니다. 무료 플랜 기준 월 15,000 크레딧(글자당 1).</p>
+      <p class="vmeta">API 키는 <b>Google Apps Script 서버의 비밀 속성(스크립트 속성)</b>에만 있습니다.
+        이 페이지 소스·브라우저·localStorage 에는 <b>없습니다</b>. 그래서 어느 기기·시크릿 창에서도 키 입력 없이 연결됩니다.
+        요금은 타입캐스트 계정(서버 계정)에서 결제됩니다.</p>
     </div>
 
     <div class="keyrow">
@@ -696,9 +717,10 @@
     </div>
 
     <div class="notebox gray" style="margin-top:2px">
-      <b>왜 브라우저에 두나요?</b><br>
-      두 API 모두 <code>all.korea24c.com</code>에서 브라우저가 직접 부르는 것을 공식 허용합니다(CORS). 그래서 서버 없이,
-      <b>키가 소스에 한 글자도 들어가지 않는</b> 방식으로 연결합니다. 키가 없으면 기존 <b>내 사진·내 성우 파일 올리기</b>는 그대로 동작합니다.
+      <b>키를 어디에 두나요?</b><br>
+      타입캐스트 키는 <b>서버(Google Apps Script 비밀 속성)</b>에만 있고 브라우저는 프록시 URL만 부릅니다 —
+      소스·localStorage·로그에 키가 한 글자도 들어가지 않습니다. 제미나이는 구글 AI Studio가 브라우저 직접 호출(CORS)을 허용해
+      <b>이 기기의 키</b>로 연결합니다. 둘 다 없으면 기존 <b>내 사진·내 성우 파일 올리기</b>는 그대로 동작합니다.
       드라이브 사진은 <b>로그인한 본인 계정의 권한</b>으로만 가져오며, OAuth 토큰은 저장하지 않습니다.
     </div>
     <div class="dlgfoot">
@@ -717,7 +739,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "1.2";
+  var VERSION = "1.3";
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -2722,13 +2744,23 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     10. API 연결 — 타입캐스트 성우 · 제미나이 대본 (v1.1)
-     · 키는 이 브라우저의 localStorage 에만 (소스·서버·로그 0)
-     · 키가 없으면 기존 수동 업로드 경로만 그대로 동작한다
+     10. API 연결 — 타입캐스트 성우(서버 프록시) · 제미나이 대본 (v1.3)
+     · 타입캐스트 키는 서버(Google Apps Script 비밀 속성)에만. 브라우저는 프록시 URL 만 부른다.
+     · 제미나이 키만 이 브라우저의 localStorage (소스·서버·로그 0)
+     · 연결이 없어도 기존 수동 업로드 경로는 그대로 동작한다
      ══════════════════════════════════════════════════════════ */
-  var K_TC = "typecast_api_key", K_GM = "gemini_api_key";
-  var TC_VOICES_URL = "https://api.typecast.ai/v3/voices";
-  var TC_TTS_URL = "https://api.typecast.ai/v1/text-to-speech";
+  var K_GM = "gemini_api_key";
+  /* v1.3 — 타입캐스트 서버 프록시 (키는 이 스크립트가 아니라 서버 비밀 속성에만 있음) */
+  var TC_PROXY_URL = "https://script.google.com/macros/s/AKfycbwq-qjsRSN9diVkEdPDOKK9RzVIkvDk4Nh6wy3E2EJQjSXcytsnpt-NJd8C24dYpTi7/exec";
+  var TC_PROXY_HEALTH = TC_PROXY_URL + "?action=health";
+  var TC_PROXY_VOICES = TC_PROXY_URL + "?action=voices";
+  var TC_SAMPLE_TEXT = "안녕하세요. 지금 고르신 목소리는 이렇게 들립니다. 짧게 미리 들어 보세요.";
+  var TC_MONTH_CREDITS = 200000;                 /* 서버 계정 Lite 플랜 기준 월 크레딧 */
+  var TC_FREE_CHARS = 15000;                     /* 체험(무료) 범위 — 월 15,000자 */
+  var K_TC_USE = "typecast_used_chars";          /* 이 기기에서 보낸 글자 수(월별) */
+  var MSG_VOICES_FAIL = "보이스 목록을 불러오지 못했습니다. 다시 눌러주세요";
+  var MSG_SAMPLE_FAIL = "미리듣기에 실패했습니다. 다시 눌러주세요";
+  var MSG_MAKE_FAIL = "음성 만들기에 실패했습니다. 다시 눌러주세요";
   /* 2026-12 실측: 2.5 계열은 "신규 사용자에게 더 이상 제공되지 않음(404)" —
      쓸 수 있는 Flash 를 순서대로 시도한다. 성공한 모델은 이 브라우저에 기억한다. */
   var GM_CANDIDATES = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];
@@ -2741,7 +2773,9 @@
 
   var API = {
     voices:null, voicesLoading:false, busy:false, gmBusy:false,
-    lastSec:0, sampleUrl:"", wavUrl:"", stateErr:"", filter:"all", stale:false
+    lastSec:0, sampleUrl:"", wavUrl:"", stateErr:"", stateDetail:"", filter:"all", stale:false,
+    sampleBusy:false, sampleBlob:"", mp3Busy:false, mp3Url:"", srt:"",
+    proxy:{ connected:false, checking:false, checked:false, plan:"", err:"", lastMs:0 }
   };
 
   function lsGet(k){ try { return localStorage.getItem(k) || ""; } catch (e){ return ""; } }
@@ -2764,9 +2798,37 @@
   }
   function syncCredit(){
     var n = voiceChars(), el = $("#tcCredit");
+    if (el) el.textContent = n.toLocaleString("ko-KR") + "자 ≈ 최대 " + n.toLocaleString("ko-KR") + " 크레딧";
+    setText("tcCreditNote", n ? "공백 포함 글자 수 · 글자당 1크레딧 (체험 월 " + TC_FREE_CHARS.toLocaleString("ko-KR") + "자 무료)" : "장면 나레이션 글자 수 기준");
+    var used = tcUsed(), left = Math.max(0, TC_MONTH_CREDITS - used);
+    var rel = $("#tcRemain");
+    if (rel) rel.textContent = "이번 달 " + used.toLocaleString("ko-KR") + " 사용 · 남은 약 " + left.toLocaleString("ko-KR") + " 크레딧";
+    setText("tcRemainNote", "이 기기에서 보낸 글자 기준 추정 · 서버 Lite 월 " + TC_MONTH_CREDITS.toLocaleString("ko-KR") + " 크레딧");
+  }
+  /* 이 기기에서 이번 달 보낸 글자 수 — 남은 크레딧 추정용 (서버는 잔액 API 를 주지 않는다) */
+  function tcMonthKey(){
+    var d = new Date();
+    return K_TC_USE + "_" + d.getFullYear() + "_" + (d.getMonth() + 1);
+  }
+  function tcUsed(){
+    var n = parseInt(lsGet(tcMonthKey()), 10);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function tcSpend(n){
+    if (!n) return;
+    lsSet(tcMonthKey(), String(tcUsed() + n));
+    syncCredit();
+  }
+  function setHead(txt, kind){
+    var el = $("#tcHead");
     if (!el) return;
-    el.textContent = n.toLocaleString("ko-KR") + "자 ≈ 최대 " + n.toLocaleString("ko-KR") + " 크레딧";
-    setText("tcCreditNote", n ? "공백 포함 글자 수 · 글자당 1크레딧(무료 15,000/월)" : "장면 나레이션 글자 수 기준");
+    el.className = "tcstat" + (kind ? " " + kind : "");
+    setText("tcHeadText", txt);
+    el.setAttribute("title", txt + " — 타입캐스트 서버 프록시 연결 상태");
+  }
+  function proxyPlanText(){
+    var p = API.proxy.plan || "Lite";
+    return "서버 연결됨 (" + p + " · 월 " + TC_MONTH_CREDITS.toLocaleString("ko-KR") + " 크레딧)";
   }
   function setTcState(txt, kind){
     var el = $("#tcState");
@@ -2774,6 +2836,7 @@
     el.textContent = txt;
     el.classList.toggle("has", kind === "ok");
     el.style.color = kind === "err" ? "#FCA5A5" : (kind === "warn" ? "#FBBF24" : "");
+    el.title = API.stateDetail || "";
   }
   function setBadge(id, txt, kind){
     var el = $("#" + id);
@@ -2782,7 +2845,7 @@
     el.className = "badge2" + (kind ? " " + kind : "");
   }
 
-  function apiStatus(){ return { typecast: !!lsGet(K_TC), gemini: !!lsGet(K_GM) }; }
+  function apiStatus(){ return { typecast: !!API.proxy.connected, gemini: !!lsGet(K_GM) }; }
 
   function syncApiUI(){
     var st = apiStatus(), n = (st.typecast ? 1 : 0) + (st.gemini ? 1 : 0);
@@ -2790,11 +2853,13 @@
     var dot = $("#apiDot");
     if (dot) dot.className = "kdot" + (n === 2 ? " two" : (n ? " one" : ""));
     var ab = $("#apiBtn");
-    if (ab) ab.setAttribute("aria-label", "API 키 연결 설정 — " + (st.typecast ? "타입캐스트 연결됨" : "타입캐스트 미연결") + ", " + (st.gemini ? "제미나이 연결됨" : "제미나이 미연결"));
+    if (ab) ab.setAttribute("aria-label", "API 연결 설정 — " + (st.typecast ? "타입캐스트 서버 연결됨" : "타입캐스트 서버 미연결") + ", " + (st.gemini ? "제미나이 연결됨" : "제미나이 미연결"));
 
-    setText("tcKeyMask", st.typecast ? "저장됨 · " + maskKey(lsGet(K_TC)) + " (" + lsGet(K_TC).length + "자)" : "저장된 키 없음");
+    setText("tcKeyMask", st.typecast
+      ? "서버 연결됨 · " + (API.proxy.plan || "Lite") + " · 응답 " + (API.proxy.lastMs ? API.proxy.lastMs + "ms" : "정상")
+      : (API.proxy.checking ? "서버 연결 확인 중…" : "서버에 연결하지 못했습니다 — ‘연결 확인’을 눌러 주세요"));
     setText("gmKeyMask", st.gemini ? "저장됨 · " + maskKey(lsGet(K_GM)) + " (" + lsGet(K_GM).length + "자)" : "저장된 키 없음");
-    if (!API.tcTesting) setBadge("tcBadge", st.typecast ? "키 저장됨" : "미연결", st.typecast ? "ok" : "");
+    if (!API.proxy.checking) setBadge("tcBadge", st.typecast ? "서버 연결됨" : "미연결", st.typecast ? "ok" : (API.proxy.checked ? "err" : "wait"));
     if (!API.gmTesting) setBadge("gmBadge", st.gemini ? "키 저장됨" : "미연결", st.gemini ? "ok" : "");
 
     /* v1.2 — Google Picker 개발자 키(선택) */
@@ -2812,20 +2877,28 @@
     var mk = $("#tcMakeBtn");
     if (mk){
       mk.disabled = !st.typecast || !state.cfg.voice.id || API.busy;
-      mk.innerHTML = API.busy ? '<span class="spin"></span> 만드는 중…' : "🎙️ 성우 음성 만들기";
+      mk.innerHTML = API.busy ? '<span class="spin"></span> 음성 만드는 중…' : "🎙️ 성우 음성 만들기";
     }
+    var mp3 = $("#tcMp3Btn");
+    if (mp3){
+      mp3.disabled = !st.typecast || !API.lastSec || API.mp3Busy || API.busy;
+      mp3.textContent = API.mp3Busy ? "MP3 만드는 중…" : "⬇ MP3로 받기 (나레이션 한 파일)";
+    }
+    /* v1.3 — 목록 버튼은 기본 활성화(실패해도 다시 누를 수 있다) */
     var lb = $("#tcLoadBtn");
-    if (lb){ lb.disabled = !st.typecast || API.voicesLoading; lb.textContent = API.voicesLoading ? "불러오는 중…" : "보이스 목록 불러오기"; }
+    if (lb){ lb.disabled = API.voicesLoading; lb.textContent = API.voicesLoading ? "불러오는 중…" : "보이스 목록 불러오기"; }
     var sb = $("#tcSample");
-    if (sb) sb.disabled = !st.typecast || !API.sampleUrl;
+    if (sb) sb.disabled = !st.typecast || !state.cfg.voice.id || API.sampleBusy || API.busy;
 
-    if (!API.busy && !API.voicesLoading && !API.tcTesting){
-      if (API.stateErr) setTcState("오류 · " + API.stateErr, "err");
-      else if (API.stale && API.lastSec) setTcState("연결됨 · 대본이 바뀌었습니다 — 성우 음성 다시 만들기", "warn");
-      else if (!st.typecast) setTcState("키 미연결");
-      else if (API.lastSec) setTcState("연결됨 · 음성 " + fmtSec(API.lastSec), "ok");
-      else if (API.voices) setTcState("연결됨 · 보이스 " + API.voices.length + "명", "ok");
-      else setTcState("키 연결됨 · 목록 대기", "ok");
+    if (!API.proxy.checking) setHead(st.typecast ? "타입캐스트 연결됨" : "타입캐스트 미연결", st.typecast ? "on" : (API.proxy.checked ? "err" : "wait"));
+
+    if (!API.busy && !API.voicesLoading && !API.sampleBusy && !API.proxy.checking){
+      if (API.stateErr) setTcState(API.stateErr, "err");
+      else if (!st.typecast) setTcState(API.proxy.checked ? "서버 연결 실패 · ‘🔌 서버 연결 확인’을 눌러 주세요" : "서버 연결 확인 중…", API.proxy.checked ? "err" : "");
+      else if (API.stale && API.lastSec) setTcState("서버 연결됨 · 대본이 바뀌었습니다 — 성우 음성 다시 만들기", "warn");
+      else if (API.lastSec) setTcState("서버 연결됨 · 음성 " + fmtSec(API.lastSec), "ok");
+      else if (API.voices && API.voices.length) setTcState("서버 연결됨 · 보이스 " + API.voices.length + "명", "ok");
+      else setTcState(proxyPlanText(), "ok");
     }
     syncCredit();
   }
@@ -2838,7 +2911,7 @@
     m.classList.add("on");
     document.body.style.overflow = "hidden";
     syncApiUI();
-    setTimeout(function(){ var i = $("#tcKeyInput"); if (i && !lsGet(K_TC)) i.focus(); }, 60);
+    setTimeout(function(){ var i = $("#gmKeyInput"); if (i && !lsGet(K_GM)) i.focus(); }, 60);
   }
   function closeApiModal(){
     var m = $("#apiModal");
@@ -2848,95 +2921,153 @@
     document.body.style.overflow = "";
     syncApiUI();
   }
-  function saveKey(which){
-    var isTC = which === "tc";
-    var inp = $("#" + (isTC ? "tc" : "gm") + "KeyInput");
+  function saveKey(){
+    var inp = $("#gmKeyInput");
     var v = (inp && inp.value || "").trim();
     if (!v){ toast("키 값을 먼저 붙여 넣어 주세요."); if (inp) inp.focus(); return; }
     if (/\s/.test(v)){ toast("키에 공백이 있습니다. 복사한 값을 다시 확인해 주세요."); return; }
-    if (!lsSet(isTC ? K_TC : K_GM, v)){ toast("이 브라우저에 저장하지 못했습니다(저장 공간 차단)."); return; }
+    if (!lsSet(K_GM, v)){ toast("이 브라우저에 저장하지 못했습니다(저장 공간 차단)."); return; }
     if (inp) inp.value = "";
     API.stateErr = "";
-    toast(isTC ? "타입캐스트 키를 이 브라우저에 저장했습니다." : "제미나이 키를 이 브라우저에 저장했습니다.");
+    toast("제미나이 키를 이 브라우저에 저장했습니다.");
     syncApiUI();
-    testKey(which);
+    testKey();
   }
-  function deleteKey(which){
-    var isTC = which === "tc";
-    var name = isTC ? "타입캐스트" : "제미나이";
-    if (!window.confirm("이 브라우저에서 " + name + " 키를 지울까요?\n(지우면 다시 넣어야 합니다)")) return;
-    lsDel(isTC ? K_TC : K_GM);
-    API.stateErr = "";
-    API.lastSec = 0;
-    if (isTC){ API.voices = null; API.sampleUrl = ""; }
-    setBadge(isTC ? "tcBadge" : "gmBadge", "미연결", "");
-    toast(name + " 키를 지웠습니다.");
+  function deleteKey(){
+    if (!window.confirm("이 브라우저에서 제미나이 키를 지울까요?\n(지우면 다시 넣어야 합니다)")) return;
+    lsDel(K_GM);
+    setBadge("gmBadge", "미연결", "");
+    toast("제미나이 키를 지웠습니다.");
     syncApiUI();
   }
 
   function tcErrText(code){
     if (code === 400) return "요청 값이 올바르지 않습니다 (400)";
-    if (code === 401) return "키가 올바르지 않습니다 (401)";
+    if (code === 401 || code === 403) return "서버의 타입캐스트 키가 올바르지 않습니다 (" + code + ")";
     if (code === 402) return "크레딧이 부족합니다 (402)";
     if (code === 404) return "보이스를 찾지 못했습니다 (404)";
     if (code === 422) return "요청 값을 확인해 주세요 (422)";
     if (code === 429) return "요청이 너무 잦습니다. 잠시 뒤 다시 (429)";
-    if (code >= 500) return "타입캐스트 서버 오류 (" + code + ")";
+    if (code >= 500) return "타입캐스트(또는 프록시) 서버 오류 (" + code + ")";
     return "타입캐스트 오류 (" + code + ")";
   }
-  function tcFetchVoices(key){
-    return fetch(TC_VOICES_URL, { headers:{ "X-API-KEY": key } }).then(function(r){
-      if (!r.ok){ var e = new Error(tcErrText(r.status)); e.status = r.status; throw e; }
-      return r.json();
-    });
+
+  /* ══ v1.3 — 타입캐스트 호출은 모두 이 서버 프록시로만 나간다 ══
+     GET  /exec?action=health  → { ok, connected, plan }
+     GET  /exec?action=voices  → /v3/voices 배열 그대로
+     POST /exec  (Content-Type: text/plain;charset=utf-8, JSON 문자열)
+       body { action:"tts", payload:{ text, voice_id, model, prompt, output } }
+       → { ok:true, status:200, mime:"audio/wav", audio_base64:"…" } | { ok:false, status, error } */
+  function proxySignal(ms){
+    if (window.AbortSignal && AbortSignal.timeout) return AbortSignal.timeout(ms || 60000);
+    return undefined;
   }
-  function tcTTS(key, text, v){
-    var body = {
-      voice_id: v.id, text: text, model: v.model || "ssfm-v30", language: "kor",
-      output: { audio_format: "wav", audio_tempo: Number(v.speed) || 1, volume: 100 }
-    };
-    if ((v.model || "") === "ssfm-v21"){
-      body.prompt = { emotion_preset: V21_EMO.indexOf(v.emotion) >= 0 ? v.emotion : "normal", emotion_intensity: 1 };
-    } else {
-      body.prompt = { emotion_type: "preset", emotion_preset: v.emotion || "normal" };
-    }
-    return fetch(TC_TTS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-API-KEY": key },
-      body: JSON.stringify(body)
-    }).then(function(r){
-      if (!r.ok){ var e = new Error(tcErrText(r.status)); e.status = r.status; throw e; }
-      return r.arrayBuffer();
-    });
+  async function proxyGetJSON(url, timeout){
+    var r = await fetch(url, { cache: "no-store", signal: proxySignal(timeout || 30000) });
+    if (!r.ok) throw new Error("프록시 응답 " + r.status);
+    return await r.json();
+  }
+  function proxyErr(d){
+    var st = Number((d && (d.status || d.code))) || 0;
+    var msg = (d && d.error) ? String(d.error).slice(0, 160) : "";
+    var txt = st ? tcErrText(st) : "음성을 받지 못했습니다";
+    if (msg) txt += " · " + msg;
+    var e = new Error(txt);
+    e.status = st;
+    return e;
+  }
+  function b64ToBuf(b64){
+    var s = String(b64 || "").replace(/\s+/g, "");
+    if (!s) return new ArrayBuffer(0);
+    var bin = atob(s), n = bin.length, u8 = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    return u8.buffer;
   }
 
-  async function testKey(which){
-    var isTC = which === "tc";
-    var key = lsGet(isTC ? K_TC : K_GM);
-    var badge = isTC ? "tcBadge" : "gmBadge";
-    if (!key){ setBadge(badge, "미연결", ""); return; }
-    if (isTC){ API.tcTesting = true; } else { API.gmTesting = true; }
-    setBadge(badge, "확인 중…", "wait");
+  async function proxyHealth(opt){
+    var o = opt || {};
+    if (API.proxy.checking) return API.proxy.connected;
+    API.proxy.checking = true;
+    if (!o.silent){ setBadge("tcBadge", "확인 중…", "wait"); setHead("타입캐스트 확인 중…", "wait"); setTcState("서버 연결 확인 중…"); }
+    var ok = false, t0 = Date.now();
     try {
-      if (isTC){
-        var list = await tcFetchVoices(key);
-        API.voices = Array.isArray(list) ? list : [];
-        renderVoices();
-        setBadge(badge, "연결됨 · 보이스 " + API.voices.length + "명", "ok");
-        API.stateErr = "";
-      } else {
-        var r = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers:{ "x-goog-api-key": key } });
-        if (!r.ok){ var e = new Error(gmErrText(r.status, "")); e.status = r.status; throw e; }
-        var j = await r.json();
-        var m0 = lsGet("gemini_model");
-        setBadge(badge, "연결됨" + (m0 ? " · " + m0 : ""), "ok");
-        API.stateErr = "";
-      }
+      var d = await proxyGetJSON(TC_PROXY_HEALTH + "&t=" + t0, 20000);
+      if (!d || d.ok !== true || d.connected !== true) throw new Error((d && d.error) || "서버가 타입캐스트에 연결되지 않았습니다");
+      API.proxy.connected = true;
+      API.proxy.plan = d.plan || "Lite";
+      API.proxy.err = "";
+      API.proxy.lastMs = Date.now() - t0;
+      ok = true;
     } catch (e){
-      setBadge(badge, e.message, "err");
-      API.stateErr = e.message;
+      API.proxy.connected = false;
+      API.proxy.plan = "";
+      API.proxy.err = e.message || "프록시에 연결하지 못했습니다";
+      API.proxy.lastMs = 0;
     } finally {
-      if (isTC){ API.tcTesting = false; } else { API.gmTesting = false; }
+      API.proxy.checking = false;
+      API.proxy.checked = true;
+      syncApiUI();
+    }
+    if (ok){
+      if (API.stateErr === MSG_VOICES_FAIL) API.stateErr = "";
+      if (!API.voices || !API.voices.length) await loadVoices({ silent: true });
+    } else if (!o.silent){
+      toast("서버 연결을 확인하지 못했습니다 — " + API.proxy.err);
+    }
+    return ok;
+  }
+
+  async function proxyVoices(){
+    var d = await proxyGetJSON(TC_PROXY_VOICES + "&t=" + Date.now(), 60000);
+    var list = Array.isArray(d) ? d : (d && Array.isArray(d.voices) ? d.voices : null);
+    if (!list) throw proxyErr((d && d.ok === false) ? d : { error: "보이스 목록 형식이 올바르지 않습니다" });
+    if (!list.length) throw new Error("보이스 목록이 비었습니다");
+    return list;
+  }
+
+  async function proxyTTS(text, v){
+    var body = {
+      action: "tts",
+      payload: {
+        text: text,
+        voice_id: v.id,
+        model: v.model || "ssfm-v30",
+        prompt: ((v.model || "") === "ssfm-v21")
+          ? { emotion_preset: V21_EMO.indexOf(v.emotion) >= 0 ? v.emotion : "normal", emotion_intensity: 1 }
+          : { emotion_type: "preset", emotion_preset: v.emotion || "normal" },
+        output: { audio_format: "wav", audio_tempo: Number(v.speed) || 1, volume: 100 }
+      }
+    };
+    var r = await fetch(TC_PROXY_URL, {
+      method: "POST",
+      /* CORS preflight 를 피하려고 text/plain 으로 JSON 문자열을 보낸다 (프록시 규약) */
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body),
+      signal: proxySignal(120000)
+    });
+    if (!r.ok) throw new Error("프록시 응답 " + r.status);
+    var d = await r.json();
+    if (!d || d.ok !== true) throw proxyErr(d || {});
+    if (!d.audio_base64) throw new Error("음성 데이터가 비었습니다");
+    tcSpend(text.length);
+    return { buf: b64ToBuf(d.audio_base64), mime: d.mime || "audio/wav" };
+  }
+
+  async function testKey(){
+    var key = lsGet(K_GM);
+    if (!key){ setBadge("gmBadge", "미연결", ""); return; }
+    API.gmTesting = true;
+    setBadge("gmBadge", "확인 중…", "wait");
+    try {
+      var r = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers:{ "x-goog-api-key": key } });
+      if (!r.ok){ var e = new Error(gmErrText(r.status, "")); e.status = r.status; throw e; }
+      var m0 = lsGet("gemini_model");
+      setBadge("gmBadge", "연결됨" + (m0 ? " · " + m0 : ""), "ok");
+      API.stateErr = "";
+    } catch (e){
+      setBadge("gmBadge", e.message, "err");
+    } finally {
+      API.gmTesting = false;
       syncApiUI();
     }
   }
@@ -3020,7 +3151,7 @@
     if (vo.gender) meta.push(vo.gender === "female" ? "여성" : "남성");
     if (AGE_KO[vo.age]) meta.push(AGE_KO[vo.age]);
     if (vo.uses.length) meta.push(vo.uses.map(function(u){ return USE_KO[u] || u; }).join("·"));
-    setText("tcVoiceMeta", vo.name + (vo.eng ? " (" + vo.eng + ")" : "") + (meta.length ? " — " + meta.join(" · ") : "") + (API.sampleUrl ? " · 샘플 있음" : ""));
+    setText("tcVoiceMeta", vo.name + (vo.eng ? " (" + vo.eng + ")" : "") + (meta.length ? " — " + meta.join(" · ") : "") + " · 샘플 들을 수 있음");
     syncApiUI();
     saveState();
     if (!silent) toast("목소리 — " + vo.name);
@@ -3050,25 +3181,36 @@
     sel.value = v.emotion;
   }
 
-  async function loadVoices(){
-    var key = lsGet(K_TC);
-    if (!key){ openApiModal(); toast("타입캐스트 키를 먼저 연결해 주세요."); return; }
-    if (API.voicesLoading) return;
-    API.voicesLoading = true; API.stateErr = "";
+  async function loadVoices(opt){
+    var o = opt || {};
+    if (API.voicesLoading) return false;
+    if (!API.proxy.connected){
+      var okh = await proxyHealth({ silent: true });
+      if (!okh){
+        API.stateErr = MSG_VOICES_FAIL;
+        API.stateDetail = API.proxy.err || "";
+        syncApiUI();
+        if (!o.silent) toast(MSG_VOICES_FAIL);
+        return false;
+      }
+    }
+    API.voicesLoading = true; API.stateErr = ""; API.stateDetail = "";
     syncApiUI();
     setTcState("보이스 목록 불러오는 중…");
     try {
-      var list = await tcFetchVoices(key);
-      API.voices = Array.isArray(list) ? list : [];
+      var list = await proxyVoices();
+      API.voices = list;
       renderVoices();
-      toast("타입캐스트 보이스 " + API.voices.length + "명을 불러왔습니다.");
+      if (!o.silent) toast("타입캐스트 보이스 " + API.voices.length + "명을 불러왔습니다.");
     } catch (e){
-      API.stateErr = e.message;
-      toast("보이스 목록을 불러오지 못했습니다 — " + e.message);
+      API.stateErr = MSG_VOICES_FAIL;
+      API.stateDetail = e.message || "";
+      if (!o.silent) toast(MSG_VOICES_FAIL);
     } finally {
       API.voicesLoading = false;
       syncApiUI();
     }
+    return !API.stateErr;
   }
 
   /* ── 실제 성우 음성 생성 ── */
@@ -3172,31 +3314,33 @@
   }
 
   async function makeVoice(){
-    var key = lsGet(K_TC);
-    if (!key){ openApiModal(); toast("타입캐스트 키를 먼저 연결해 주세요."); return; }
     if (API.busy) return;
     var v = state.cfg.voice;
     if (!v.id){ toast("목소리를 먼저 고르세요."); return; }
     var texts = state.scenes.map(sceneText);
     if (!texts.some(function(t){ return t; })){ toast("장면 나레이션이 비어 있습니다. 1단계에서 대본을 나누거나 AI로 만드세요."); return; }
-    var chars = voiceChars();
-    if (chars > 15000){
-      if (!window.confirm("모두 " + chars.toLocaleString("ko-KR") + "자입니다. 무료 플랜 월 15,000자를 넘을 수 있습니다. 계속할까요?")) return;
+    if (!API.proxy.connected){
+      var okp = await proxyHealth({ silent: false });
+      if (!okp){ toast(MSG_MAKE_FAIL); return; }
     }
-    API.busy = true; API.stateErr = "";
+    var chars = voiceChars();
+    if (chars > TC_FREE_CHARS){
+      if (!window.confirm("모두 " + chars.toLocaleString("ko-KR") + "자입니다. 체험 범위(월 " + TC_FREE_CHARS.toLocaleString("ko-KR") + "자)를 넘을 수 있습니다. 계속할까요?")) return;
+    }
+    API.busy = true; API.stateErr = ""; API.stateDetail = "";
     syncApiUI();
     var parts = [], done = 0, spent = 0, failMsg = "";
     try {
       for (var i = 0; i < state.scenes.length; i++){
         var t = texts[i];
         if (!t){ parts.push(null); continue; }
-        setProgress(i / state.scenes.length, (i + 1) + "/" + state.scenes.length + "장면 · " + t.slice(0, 16) + (t.length > 16 ? "…" : ""));
+        setProgress(i / state.scenes.length, "음성 만드는 중… " + (i + 1) + "/" + state.scenes.length + "장면 · " + t.slice(0, 16) + (t.length > 16 ? "…" : ""));
         var ab = null, lastErr = null;
         for (var attempt = 0; attempt < 2 && !ab; attempt++){
-          try { ab = await tcTTS(key, t, v); }
+          try { ab = (await proxyTTS(t, v)).buf; }
           catch (e){
             lastErr = e;
-            if (e.status === 401 || e.status === 402 || e.status === 422 || e.status === 404) break;
+            if (e.status === 401 || e.status === 402 || e.status === 403 || e.status === 422 || e.status === 404) break;
             await sleep(700);
           }
         }
@@ -3208,18 +3352,125 @@
       setProgress(0.99, "성우 트랙에 붙이는 중…");
       var res = applyVoiceParts(parts);
       setProgress(0, "");
-      setTcState("연결됨 · 음성 " + fmtSec(res.voice) + " · " + done + "장면", "ok");
+      /* SRT 자막을 실제 음성 길이 기준으로 만들고, 바로 내려받을 수 있게 준비한다 */
+      var srtTxt = buildSRT();
+      API.srt = srtTxt || "";
+      if (srtTxt){
+        var cues = srtTxt.split(/\n\n+/).filter(function(b){ return b.trim(); }).length;
+        setText("srtMeta", "성우 " + fmtSec(res.voice) + " 기준 자막 " + cues + "개 준비 · ‘SRT 받기’로 내려받으세요");
+      }
+      setTcState("서버 연결됨 · 음성 " + fmtSec(res.voice) + " · " + done + "장면", "ok");
       toast("성우 음성 " + fmtSec(res.voice) + " — 오디오 믹서(성우 트랙)에 넣고 장면 길이·SRT를 음성에 맞췄습니다.");
     } catch (e){
       failMsg = e.message || "음성을 만들지 못했습니다.";
-      API.stateErr = failMsg;
+      API.stateErr = MSG_MAKE_FAIL;
+      API.stateDetail = failMsg;
       setProgress(0, "");
-      toast("음성 생성이 멈췄습니다 — " + failMsg + (done ? " (" + done + "장면까지 만들어 약 " + spent + "크레딧 사용 · 트랙에는 넣지 않았습니다)" : ""));
+      toast(MSG_MAKE_FAIL + " — " + failMsg + (done ? " (" + done + "장면까지 생성 · 약 " + spent + "크레딧 사용, 트랙에는 넣지 않았습니다)" : ""));
     } finally {
       API.busy = false;
       syncApiUI();
+      if (failMsg) setTcState(MSG_MAKE_FAIL, "err");
     }
     return { ok: !failMsg, scenes: done, spent: spent, sec: failMsg ? 0 : API.lastSec };
+  }
+
+  /* 샘플 듣기 — 서버 프록시로 짧은 문장을 실제로 만 들어 본다 */
+  async function playSample(){
+    var v = state.cfg.voice;
+    if (!v.id){ toast("목소리를 먼저 고르세요."); return false; }
+    if (API.sampleBusy || API.busy) return false;
+    if (!API.proxy.connected){
+      var okp = await proxyHealth({ silent: false });
+      if (!okp){ toast(MSG_SAMPLE_FAIL); return false; }
+    }
+    API.sampleBusy = true; API.stateErr = ""; API.stateDetail = "";
+    syncApiUI();
+    setTcState("미리듣는 중…");
+    try {
+      var got = await proxyTTS(TC_SAMPLE_TEXT, v);
+      if (API.sampleBlob) URL.revokeObjectURL(API.sampleBlob);
+      API.sampleBlob = URL.createObjectURL(new Blob([got.buf], { type: got.mime || "audio/wav" }));
+      var a = new Audio();
+      a.preload = "auto";
+      a.src = API.sampleBlob;
+      API.sampleAudio = a;
+      try { await a.play(); } catch (e){ /* 브라우저가 소리를 막아도 파일은 만들어졌다 */ }
+      setTcState("샘플 준비 · " + (v.name || "") + " — ▶ 를 다시 누르면 재생", "ok");
+      toast("샘플을 만들었습니다 — " + (v.name || "선택한 목소리"));
+      return true;
+    } catch (e){
+      API.stateErr = MSG_SAMPLE_FAIL;
+      API.stateDetail = e.message || "";
+      toast(MSG_SAMPLE_FAIL);
+      return false;
+    } finally {
+      API.sampleBusy = false;
+      syncApiUI();
+      if (API.stateErr === MSG_SAMPLE_FAIL) setTcState(MSG_SAMPLE_FAIL, "err");
+    }
+  }
+
+  /* MP3 내려받기 — 나레이션 전체를 한 번에 MP3 로 만든다(크레딧을 한 번 더 쓴다) */
+  async function makeMp3(){
+    if (API.mp3Busy) return false;
+    var v = state.cfg.voice;
+    var texts = state.scenes.map(sceneText).filter(function(t){ return t; });
+    if (!v.id || !texts.length){ toast("먼저 성우 음성을 만들어 주세요."); return false; }
+    if (!API.proxy.connected){
+      var okp = await proxyHealth({ silent: false });
+      if (!okp){ toast(MSG_MAKE_FAIL); return false; }
+    }
+    var all = texts.join(" ");
+    if (!window.confirm("MP3는 나레이션 " + all.length + "자를 한 번 더 만들어 약 " + all.length + "크레딧을 더 씁니다. 계속할까요?")) return false;
+    API.mp3Busy = true;
+    syncApiUI();
+    setTcState("MP3 만드는 중…");
+    try {
+      var body = {
+        action: "tts",
+        payload: {
+          text: all,
+          voice_id: v.id,
+          model: v.model || "ssfm-v30",
+          prompt: ((v.model || "") === "ssfm-v21")
+            ? { emotion_preset: V21_EMO.indexOf(v.emotion) >= 0 ? v.emotion : "normal", emotion_intensity: 1 }
+            : { emotion_type: "preset", emotion_preset: v.emotion || "normal" },
+          output: { audio_format: "mp3", audio_tempo: Number(v.speed) || 1, volume: 100 }
+        }
+      };
+      var r = await fetch(TC_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body),
+        signal: proxySignal(120000)
+      });
+      if (!r.ok) throw new Error("프록시 응답 " + r.status);
+      var d = await r.json();
+      if (!d || d.ok !== true) throw proxyErr(d || {});
+      if (!d.audio_base64) throw new Error("음성 데이터가 비었습니다");
+      tcSpend(all.length);
+      var blob = new Blob([b64ToBuf(d.audio_base64)], { type: d.mime || "audio/mpeg" });
+      if (API.mp3Url) URL.revokeObjectURL(API.mp3Url);
+      API.mp3Url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = API.mp3Url;
+      link.download = "aikingdom_" + RATIOS[state.ratio].file + "_voice_" + stamp() + ".mp3";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTcState("MP3 저장 · " + (blob.size / 1024).toFixed(0) + "KB", "ok");
+      toast("MP3를 내려받았습니다 (" + (blob.size / 1024).toFixed(0) + "KB)");
+      return true;
+    } catch (e){
+      API.stateErr = MSG_MAKE_FAIL;
+      API.stateDetail = e.message || "";
+      toast(MSG_MAKE_FAIL + " — " + (e.message || ""));
+      return false;
+    } finally {
+      API.mp3Busy = false;
+      syncApiUI();
+    }
   }
 
   /* ── 제미나이 대본·5장면 ── */
@@ -3390,24 +3641,25 @@
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape" && md && !md.hidden) closeApiModal();
     });
-    ["tc", "gm"].forEach(function(w){
-      var cap = w === "tc" ? "tc" : "gm";
-      var save = $("#" + cap + "KeySave");
-      if (save) save.addEventListener("click", function(){ saveKey(w); });
-      var test = $("#" + cap + "KeyTest");
-      if (test) test.addEventListener("click", function(){ testKey(w); });
-      var del = $("#" + cap + "KeyDel");
-      if (del) del.addEventListener("click", function(){ deleteKey(w); });
-      var inp = $("#" + cap + "KeyInput");
-      if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); saveKey(w); } });
+    var gt = $("#gmKeyTest");
+    if (gt) gt.addEventListener("click", function(){ testKey(); });
+    var td = $("#tcKeyTest");
+    if (td) td.addEventListener("click", function(){ proxyHealth({ silent: false }); });
+    ["gm"].forEach(function(w){
+      var save = $("#gmKeySave");
+      if (save) save.addEventListener("click", function(){ saveKey(); });
+      var del = $("#gmKeyDel");
+      if (del) del.addEventListener("click", function(){ deleteKey(); });
+      var inp = $("#gmKeyInput");
+      if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); saveKey(); } });
     });
 
     var aiBtn = $("#aiMakeBtn");
     if (aiBtn) aiBtn.addEventListener("click", makeAIScript);
     var lb = $("#tcLoadBtn");
-    if (lb) lb.addEventListener("click", loadVoices);
+    if (lb) lb.addEventListener("click", function(){ loadVoices(); });
     var kb = $("#tcKeyBtn");
-    if (kb) kb.addEventListener("click", openApiModal);
+    if (kb) kb.addEventListener("click", function(){ proxyHealth({ silent: false }).then(function(ok){ if (ok) toast("타입캐스트 서버 연결됨 (" + (API.proxy.plan || "Lite") + ")"); }); });
     $all("#tcFilter .chip").forEach(function(b){
       b.addEventListener("click", function(){
         API.filter = b.getAttribute("data-vf");
@@ -3434,13 +3686,9 @@
     var emo = $("#tcEmotion");
     if (emo) emo.addEventListener("change", function(){ state.cfg.voice.emotion = emo.value; saveState(); });
     var smp = $("#tcSample");
-    if (smp) smp.addEventListener("click", function(){
-      if (!API.sampleUrl){ toast("이 보이스는 샘플이 없습니다. 성우 음성을 만들어 들어 보세요."); return; }
-      try {
-        var a = new Audio(API.sampleUrl);
-        a.play().catch(function(){ toast("샘플을 재생하지 못했습니다. 브라우저가 소리를 막았을 수 있습니다."); });
-      } catch (e){ toast("샘플을 재생하지 못했습니다."); }
-    });
+    if (smp) smp.addEventListener("click", playSample);
+    var mp3b = $("#tcMp3Btn");
+    if (mp3b) mp3b.addEventListener("click", makeMp3);
     var mk = $("#tcMakeBtn");
     if (mk) mk.addEventListener("click", makeVoice);
   }
@@ -3799,6 +4047,8 @@
     }
     if (restored) $("#splitNote").textContent = "이 기기에 저장해 둔 입력값을 이어서 열었습니다. 올린 사진·소리 파일은 저장하지 않습니다.";
     updateFormatNotice();
+    /* v1.3 — 열자마자 서버 프록시 health 확인 → 연결되면 보이스 목록까지 미리 받아 둔다 */
+    proxyHealth({ silent: true });
   }
 
   /* 검증·외부 확인용 요약 API (읽기 중심) */
@@ -3830,7 +4080,8 @@
     api: function(){
       var pl = $("#tcPlayer");
       return {
-        typecast: !!lsGet(K_TC), gemini: !!lsGet(K_GM),
+        typecast: !!API.proxy.connected, typecastPlan: API.proxy.plan, proxyUrl: TC_PROXY_URL,
+        proxyErr: API.proxy.err, proxyChecked: API.proxy.checked, gemini: !!lsGet(K_GM),
         voices: API.voices ? API.voices.length : 0,
         voice: { id: state.cfg.voice.id, name: state.cfg.voice.name, model: state.cfg.voice.model, emotion: state.cfg.voice.emotion, speed: state.cfg.voice.speed, gender: state.cfg.voice.gender, age: state.cfg.voice.age },
         lastSec: API.lastSec,
@@ -3838,6 +4089,8 @@
         hasWav: !!API.wavUrl,
         busy: API.busy, gmBusy: API.gmBusy, gmModel: API.gmModel || lsGet("gemini_model") || "",
         chars: voiceChars(), filter: API.filter,
+        remain: $("#tcRemain") ? $("#tcRemain").textContent : "",
+        usedChars: tcUsed(), hasSample: !!API.sampleBlob, hasMp3: !!API.mp3Url, srt: (API.srt || "").length,
         state: $("#tcState") ? $("#tcState").textContent : "",
         credit: $("#tcCredit") ? $("#tcCredit").textContent : "",
         playerMeta: $("#tcPlayerMeta") ? $("#tcPlayerMeta").textContent : ""
@@ -3845,6 +4098,9 @@
     },
     aiMake: makeAIScript,
     voiceMake: makeVoice,
+    playSample: playSample,
+    makeMp3: makeMp3,
+    proxyHealth: proxyHealth,
     loadVoices: loadVoices,
     drive: function(){
       return {
