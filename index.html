@@ -464,6 +464,8 @@
   .teamscope{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#0B111B;border:1px solid var(--line-2);font-size:11.5px;font-weight:800;color:var(--ink-soft);line-height:1.55}
   .teamscope b{color:var(--gold)}
   .teamscope code{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.3);color:var(--gold);font-size:.96em}
+  /* v3.0.3 — 최종 보관(팀별 Google 드라이브 폴더)과 이 브라우저 작업 공간을 구분해 보여 준다 */
+  .teamstore{margin:7px 0 0;padding:8px 10px;border-radius:9px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.34);font-size:11.5px;font-weight:800;color:#D1FAE5;line-height:1.6}
   .teamstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
   .teamstrip button{display:flex;flex-direction:column;gap:1px;align-items:center;padding:5px 2px;border-radius:8px;border:1px solid var(--line);background:#0E141E;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer;line-height:1.25;text-align:center}
   .teamstrip button small{font-size:10px;font-weight:900;color:var(--ink-soft)}
@@ -593,6 +595,7 @@
           <div class="teamuse" id="teamUse">이번 달 타입캐스트 <b>0자</b> 사용 · 남은 약 <b>50,000</b> 크레딧</div>
           <p class="teamlimit" id="teamLimit" role="status" aria-live="polite" hidden>이번 달 한도를 넘었습니다</p>
           <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 예시 대본도 팀마다 다르고, 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
+          <p class="teamstore" id="teamStoreNote">각 팀 저장소는 Google 드라이브 각자 폴더(01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실)입니다. 이 브라우저(localStorage + IndexedDB)는 팀별 작업 공간입니다.</p>
         </div>
 
         <label class="fl">영상 길이 <span class="cnt" id="modeCnt">숏폼 50초</span></label>
@@ -863,6 +866,7 @@
           <h3>프로젝트 자동 저장 <span class="badge2" id="projBadge">저장 준비</span></h3>
           <p class="teamscope" id="projTeamNote">현재 팀: <b id="projTeamName">A 총괄</b> · 독립 저장소(<code id="projTeamStore">team_A</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
           <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 이 브라우저(localStorage + IndexedDB)에 자동 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
+          <p class="teamstore" id="projStoreNote">각 팀 저장소는 Google 드라이브 각자 폴더(01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실)입니다. 이 브라우저(localStorage + IndexedDB)는 팀별 작업 공간입니다.</p>
           <ul class="projlist" id="projList"></ul>
           <div class="row">
             <button type="button" class="btn sm ghost" id="projSaveNowBtn">지금 저장</button>
@@ -1151,6 +1155,19 @@
     aiImg: { style:"", noText:true, consist:true },   /* v2.0 — AI 이미지 프롬프트 옵션 */
     scene: 0
   };
+
+  /* ══════════════════════════════════════════════════════════
+     v3.0.3 — 기본 성우는 ★ 오미자(고정). 새 프로젝트·팀 예시 프로젝트도 이 목소리로 시작한다.
+     · v3.0.2까지는 보이스 목록의 정렬 첫 줄에 기대어 기본값이 정해져, 저장본에 남은 옛 목소리
+       (예: 강일)가 그대로 '선택된 목소리'로 열렸다. 이제 기본값을 코드에 못 박는다.
+     ══════════════════════════════════════════════════════════ */
+  var PINNED_VOICE = "tc_6059db64e2d12a32cce1b0c7";   /* 오미자 — 우리가 자주 쓰는 성우 */
+  function defaultVoice(){
+    return { id: PINNED_VOICE, eng: "Mija", name: "오미자", model: "ssfm-v30", emotion: "normal", speed: 1,
+             gender: "female", age: "middle_age", uses: [] };
+  }
+  state.cfg.voice = defaultVoice();
+  var VOICE_RESET = false;      /* v3.0.3 — 예시 프로젝트의 옛 목소리를 기본 성우로 되돌렸는지 */
 
   function sceneCount(){ return state.mode === "long" ? SCENES_LONG : SCENES_SHORT; }
   function defaultScenes(n){
@@ -4063,6 +4080,13 @@
         gender: String(dv.gender || ""), age: String(dv.age || ""), uses: Array.isArray(dv.uses) ? dv.uses.slice(0,4) : []
       };
     }
+    /* v3.0.3 — 기본 성우 보정: 대본이 아직 예시(견본) 그대로인 프로젝트에 남아 있던 옛 목소리는
+       한 번 기본 성우(★ 오미자)로 되돌린다. 직접 고른 목소리와 직접 쓴 대본은 건드리지 않는다. */
+    if (state.cfg.voice.id !== PINNED_VOICE &&
+        sampleScriptMap()[String(state.text.script || "").trim()]){
+      state.cfg.voice = defaultVoice();
+      VOICE_RESET = true;
+    }
     state.safe = d.safe !== false;
     state.fit = d.fit === true;                 /* v1.4 — 기본 꺼짐(정한 장면 길이 유지) */
     if (d.audio){
@@ -4127,7 +4151,7 @@
      쓸 수 있는 Flash 를 순서대로 시도한다. 성공한 모델은 이 브라우저에 기억한다. */
   var GM_CANDIDATES = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];
   var GM_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
-  var PINNED_VOICE = "tc_6059db64e2d12a32cce1b0c7";   /* 오미자 — 우리가 자주 쓰는 성우 */
+  /* PINNED_VOICE(★ 오미자)는 위 state 초기화 자리에서 정의한다 — 기본 성우가 곧 이 목소리다 */
   var AGE_KO = { child:"아동", teenager:"청소년", young_adult:"청년", middle_age:"중년", elder:"노년" };
   var USE_KO = { "Conversational":"대화", "TikTok/Reels/Shorts":"쇼츠", "Ads/Promotion":"광고", "Documentary":"다큐", "Audiobook/Storytelling":"오디오북", "Audiobook":"오디오북", "Storytelling":"스토리", "Game":"게임", "Anime":"애니", "E-learning/Explainer":"설명", "Radio/Podcast":"라디오", "Voicemail/Voice Assistant":"안내" };
   var EMO_KO = { normal:"기본", happy:"밝게", sad:"슬프게", angry:"화나게", whisper:"속삭임", toneup:"힘있게", tonedown:"차분하게" };
@@ -4476,7 +4500,8 @@
     }
     return true;
   }
-  function renderVoices(){
+  function renderVoices(opt){
+    var o = opt || {};
     var sel = $("#tcVoice");
     if (!sel) return;
     if (!API.voices || !API.voices.length){
@@ -4492,6 +4517,15 @@
       var bn = (b.voice_name && b.voice_name.kor) || "";
       return an.localeCompare(bn, "ko");
     });
+    /* v3.0.3 — 이름 검색·성별·용도 필터로 목록을 좁힐 때는 고른 목소리를 바꾸지 않는다.
+       (v3.0.2까지는 좁힌 목록의 첫 줄이 곧 '선택'이 되어 저장본의 목소리가 딴 사람으로 바뀌었다 — 예: 검색창에 '강일') */
+    var cur = state.cfg.voice.id;
+    var curV = cur ? (API.voices.filter(function(v){ return v.voice_id === cur; })[0] || null) : null;
+    var curKept = false;
+    if (o.keep && curV && !list.some(function(v){ return v.voice_id === cur; })){
+      list.unshift(curV);
+      curKept = true;
+    }
     sel.innerHTML = "";
     if (!list.length){
       sel.innerHTML = '<option value="">조건에 맞는 보이스가 없습니다</option>';
@@ -4499,14 +4533,16 @@
       return;
     }
     list.forEach(function(v){
-      var o = document.createElement("option");
-      o.value = v.voice_id;
-      o.textContent = voiceLabel(v);
-      sel.appendChild(o);
+      var op = document.createElement("option");
+      op.value = v.voice_id;
+      op.textContent = voiceLabel(v);
+      sel.appendChild(op);
     });
     setText("tcVoiceCnt", list.length + "명");
-    var cur = state.cfg.voice.id;
-    if (cur && list.some(function(v){ return v.voice_id === cur; })) sel.value = cur;
+    /* v3.0.3 — 기본은 ★ 오미자. 저장된 목소리가 목록에 있으면 그것을, 없으면 ★ 오미자, 마지막에 목록 첫 줄 */
+    var has = function(id){ return !!id && list.some(function(v){ return v.voice_id === id; }); };
+    if (has(cur)) sel.value = cur;
+    else if (!curKept && has(PINNED_VOICE)) sel.value = PINNED_VOICE;
     else sel.value = list[0].voice_id;
     pickVoice(sel.value, true);
   }
@@ -5089,13 +5125,13 @@
           o.classList.toggle("on", on);
           o.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        if (API.voices) renderVoices();
+        if (API.voices) renderVoices({ keep:true });
       });
     });
     var srch = $("#tcSearch");
-    if (srch) srch.addEventListener("input", function(){ if (API.voices) renderVoices(); });
+    if (srch) srch.addEventListener("input", function(){ if (API.voices) renderVoices({ keep:true }); });
     var gen = $("#tcGender");
-    if (gen) gen.addEventListener("change", function(){ if (API.voices) renderVoices(); });
+    if (gen) gen.addEventListener("change", function(){ if (API.voices) renderVoices({ keep:true }); });
     var vs = $("#tcVoice");
     if (vs) vs.addEventListener("change", function(){ pickVoice(vs.value); });
     var mdl = $("#tcModel");
@@ -5816,8 +5852,14 @@
       var vbits = [];
       if (vo.gender) vbits.push(vo.gender === "female" ? "여성" : "남성");
       if (AGE_KO[vo.age]) vbits.push(AGE_KO[vo.age]);
-      setText("tcVoiceMeta", "저장된 목소리 — " + (vo.name || vo.eng || vo.id) + (vbits.length ? " · " + vbits.join(" · ") : "") + " · 목록을 불러오면 샘플과 감정이 열립니다.");
+      setText("tcVoiceMeta", (VOICE_RESET || !restored ? "기본 목소리 — " : "저장된 목소리 — ") + (vo.name || vo.eng || vo.id) + (vbits.length ? " · " + vbits.join(" · ") : "") + " · 목록을 불러오면 샘플과 감정이 열립니다.");
+      /* v3.0.3 — 보이스 목록이 아직 안 와도 기본 성우(★ 오미자)를 선택된 것으로 바로 보여 준다 */
+      var vsel0 = $("#tcVoice");
+      if (vsel0 && (!API.voices || !API.voices.length)){
+        vsel0.innerHTML = '<option value="' + escHtml(vo.id) + '" selected>' + (vo.id === PINNED_VOICE ? "★ " : "") + escHtml(vo.name || vo.eng || "선택한 목소리") + '</option>';
+      }
     }
+    if (VOICE_RESET) saveState();   /* v3.0.3 — 되돌린 기본 성우(★ 오미자)를 저장본에도 반영 */
     syncApiUI();
     syncCredit();
     applyCanvasSize();
@@ -6037,6 +6079,21 @@
         state: $("#tcState") ? $("#tcState").textContent : "",
         credit: $("#tcCredit") ? $("#tcCredit").textContent : "",
         playerMeta: $("#tcPlayerMeta") ? $("#tcPlayerMeta").textContent : ""
+      };
+    },
+    /* v3.0.3 — 검증용: 팀별 Google 드라이브 보관 안내와 지금 선택된 성우 */
+    storeNote: function(){
+      var vs = $("#tcVoice"), opt = vs && vs.selectedOptions && vs.selectedOptions[0];
+      var norm = function(el){ return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+      return {
+        team: state.team, teamName: TEAMS[state.team],
+        teamStore: FOOT_DRIVE[state.team] || "",
+        teamNote: norm($("#teamStoreNote")),
+        projNote: norm($("#projStoreNote")),
+        voice: { id: state.cfg.voice.id, name: state.cfg.voice.name },
+        voiceDefaultId: PINNED_VOICE,
+        voiceSelect: vs ? vs.value : "", voiceSelectLabel: opt ? opt.textContent : "",
+        voiceMeta: norm($("#tcVoiceMeta")), voiceReset: VOICE_RESET, restored: !!restored
       };
     },
     aiMake: makeAIScript,
