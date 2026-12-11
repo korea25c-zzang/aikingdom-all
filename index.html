@@ -426,7 +426,7 @@
   .imgcard .aiimgstat{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--gold);line-height:1.5}
   .imgcard textarea.pr{width:100%;resize:vertical;min-height:70px;margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
   .prow{display:flex;justify-content:flex-end;margin-top:5px}
-  .prow .btn{min-height:28px;font-size:11px}
+  .prow .btn{min-height:44px;font-size:12px}   /* v3.0.6 — 터치 높이 28 → 44px(권장 최소) */
   .btn.sm.aiimg{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.42);color:#BFDBFE}
   .aivrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;padding:7px 8px;border-radius:10px;background:#101722;border:1px dashed var(--line-2)}
   .aivrow .sn2{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;background:#1B2434;border:1px solid var(--line);color:var(--blue)}
@@ -6310,10 +6310,11 @@
     /* ── v3.0.6 검증용 (읽기·제어) — P2 보완 3건 ── */
     v306: function(){
       var off = $("#aiVidOff");
-      var sm = document.querySelector(".btn.sm");
+      var sm = $all(".btn.sm").filter(function(b){ return b.getBoundingClientRect().height > 0; })[0] || document.querySelector(".btn.sm");
       var cs = sm ? getComputedStyle(sm) : null;
       var d = document.documentElement;
       var r = sm ? sm.getBoundingClientRect() : null;
+      var vis = $all(".btn.sm").filter(function(b){ return b.getBoundingClientRect().height > 0; });
       return {
         patch: "3.0.6",
         aiVideo: {
@@ -6330,8 +6331,10 @@
         btnSm: {
           minHeight: cs ? cs.minHeight : "", padding: cs ? cs.padding : "", fontSize: cs ? cs.fontSize : "",
           rectHeight: r ? Math.round(r.height * 10) / 10 : 0,
-          count: $all(".btn.sm").length,
-          under44: $all(".btn.sm").filter(function(b){ return b.getBoundingClientRect().height < 44; }).length,
+          count: $all(".btn.sm").length, visible: vis.length,
+          under44: vis.filter(function(b){ return b.getBoundingClientRect().height < 44; }).length,
+          minVisible: vis.length ? Math.round(Math.min.apply(null, vis.map(function(b){ return b.getBoundingClientRect().height; })) * 10) / 10 : 0,
+          wrapped: vis.filter(function(b){ return b.scrollWidth > b.clientWidth + 1; }).map(function(b){ return b.textContent.trim().slice(0, 20); }),
           overflowX: Math.max(0, d.scrollWidth - d.clientWidth)
         },
         sample: {
