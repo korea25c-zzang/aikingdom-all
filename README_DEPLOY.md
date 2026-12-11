@@ -2,7 +2,7 @@
 
 - 사이트: **https://all.korea24c.com/** (임시 주소 https://korea25c-zzang.github.io/aikingdom-all/)
 - 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages `main` / `(root)`
-- 담당: B.기획실 (Ai기획실장) · 수석자문 : "Muse AI 몽실이"
+- 담당: B.기획실 (Ai기획실장) · 수석자문 : "Muse AI 뽕실이" (2026-12-11 17:15 표기 변경 — 커밋 `3b1e168`, 코드 v1.3 그대로)
 
 ## 현재 버전 — v1.3 (2026-12-11)
 
