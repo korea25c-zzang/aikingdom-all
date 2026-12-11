@@ -3529,39 +3529,45 @@
 
   /* Google Identity Services 토큰 — 메모리에만 보관, 만료되면 다시 받는다 */
   function driveSignIn(){
+    var oauth = window.google && google.accounts && google.accounts.oauth2;
+    /* GIS 가 이미 준비돼 있으면 클릭과 같은 작업에서 바로 토큰을 요청한다(팝업 차단 완화) */
+    if (oauth && oauth.initTokenClient) return driveRequestToken(oauth);
     return driveLoadGis().then(function(){
-      if (driveTokenValid()) return DRIVE.token;
-      driveDropToken();
-      return new Promise(function(resolve, reject){
-        var oauth = window.google && google.accounts && google.accounts.oauth2;
-        if (!oauth || !oauth.initTokenClient){ reject(new Error("gis")); return; }
-        var settled = false;
-        var client;
-        try {
-          client = oauth.initTokenClient({
-            client_id: DRIVE_CLIENT_ID,
-            scope: DRIVE_SCOPE,
-            callback: function(resp){
-              settled = true;
-              if (resp && resp.access_token){
-                DRIVE.token = resp.access_token;                      /* 메모리에만 */
-                DRIVE.tokenExp = Date.now() + ((Number(resp.expires_in) || 3600) * 1000);
-                DRIVE.lastError = "";
-                resolve(DRIVE.token);
-              } else {
-                reject(new Error("token"));
-              }
-            },
-            error_callback: function(err){
-              settled = true;
-              reject(new Error((err && err.type) || "token"));
+      var o = window.google && google.accounts && google.accounts.oauth2;
+      if (!o || !o.initTokenClient) throw new Error("gis");
+      return driveRequestToken(o);
+    });
+  }
+  function driveRequestToken(oauth){
+    if (driveTokenValid()) return Promise.resolve(DRIVE.token);
+    driveDropToken();
+    return new Promise(function(resolve, reject){
+      var settled = false;
+      var client;
+      try {
+        client = oauth.initTokenClient({
+          client_id: DRIVE_CLIENT_ID,
+          scope: DRIVE_SCOPE,
+          callback: function(resp){
+            settled = true;
+            if (resp && resp.access_token){
+              DRIVE.token = resp.access_token;                      /* 메모리에만 */
+              DRIVE.tokenExp = Date.now() + ((Number(resp.expires_in) || 3600) * 1000);
+              DRIVE.lastError = "";
+              resolve(DRIVE.token);
+            } else {
+              reject(new Error("token"));
             }
-          });
-        } catch (e){ reject(e); return; }
-        DRIVE.tokenClient = client;
-        try { client.requestAccessToken({ prompt: "" }); }
-        catch (e){ if (!settled) reject(e); }
-      });
+          },
+          error_callback: function(err){
+            settled = true;
+            reject(new Error((err && err.type) || "token"));
+          }
+        });
+      } catch (e){ reject(e); return; }
+      DRIVE.tokenClient = client;
+      try { client.requestAccessToken({ prompt: "" }); }
+      catch (e){ if (!settled) reject(e); }
     });
   }
 
