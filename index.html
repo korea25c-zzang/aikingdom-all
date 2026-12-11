@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.1 (2026-12-11)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.2 (2026-12-11)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
@@ -25,6 +25,9 @@
    - v1.1: 타입캐스트 성우 API · 제미나이 2.5 Flash 를 브라우저에서 직접 호출(CORS 공식 허용)
      키는 사용자가 [🔑 API 키]에서 넣은 값만 이 기기의 localStorage(typecast_api_key / gemini_api_key)에
      저장된다. 이 소스 파일에는 키가 0바이트도 들어가지 않는다.
+   - v1.2: 2단계 이미지에 Google 드라이브(Picker) 사진 가져오기. OAuth CLIENT_ID·APP_ID 는 공개 식별자로 상수,
+     Client Secret·API 키는 소스에 0. access_token 은 화면 메모리(DRIVE.token)에만 두고 localStorage/sessionStorage 에
+     저장하지 않는다. 범위는 drive.readonly · drive.file 두 개만. Picker 개발자 키는 선택 입력(localStorage.google_picker_api_key).
    - robots.txt(Disallow: /) + meta robots(noindex)
   ============================================================================
 -->
@@ -175,6 +178,21 @@
   .imgcard .ih .tagm{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted)}
   .imgcard .ih .tagm.photo{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .imgcard .ibtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .btn.sm.drive{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.42);color:var(--mint)}
+  .btn.sm.drive:hover{border-color:rgba(79,255,208,.7)}
+  /* ── v1.2 드라이브 가져오기 ── */
+  .drivebox{margin:12px 0 4px;padding:12px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.10),rgba(79,255,208,.03));border:1px solid rgba(79,255,208,.35);font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .drivebox .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .drivebox .dh b{font-size:13.5px;color:var(--mint)}
+  .drivebox .dh .badge2{margin-left:auto}
+  .drivebox p{margin:0 0 6px}
+  .drivebox p:last-child{margin-bottom:0}
+  .drivebox b{color:var(--mint)}
+  .drivebox .dnote{color:var(--muted);font-size:11.5px}
+  .drivebox .dstat{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:12px;font-weight:800;color:var(--gold)}
+  .drivebox .dstat.err{color:#FCA5A5;border-color:rgba(248,113,113,.45)}
+  .drivebox .dstat.ok{color:var(--mint);border-color:rgba(79,255,208,.4)}
+  .drivebox .dhint{margin-top:7px;font-size:11.5px;color:#FBBF24;background:rgba(250,204,21,.08);border:1px dashed rgba(250,204,21,.35);border-radius:8px;padding:7px 9px}
   .imgcard details{margin-top:6px;font-size:11px;color:var(--muted)}
   .imgcard details summary{cursor:pointer;font-weight:800;color:var(--ink-soft)}
   .imgcard .pr{margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
@@ -361,7 +379,7 @@
       </span>
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 몽실이"'>수석자문 : <b>"Muse AI 몽실이"</b></span>
-    <span class="ver" id="verTag">v1.1</span>
+    <span class="ver" id="verTag">v1.2</span>
     <nav class="topnav" aria-label="바로가기">
       <button type="button" class="lnk key" id="apiBtn" aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
       <a class="lnk" href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
@@ -444,11 +462,19 @@
       <!-- 2 이미지 -->
       <section data-panel="2" id="panel2" aria-labelledby="ph2" hidden>
         <div class="phead"><span class="badge gold">2단계</span><h2 id="ph2">이미지</h2></div>
-        <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
+        <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나 <b>드라이브에서 가져오거나</b>, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
+        <div class="drivebox" id="driveBox">
+          <div class="dh"><b>📁 드라이브 폴더를 4팀과 공유해주세요</b><span class="badge2" id="driveBadge">미연결</span></div>
+          <p>장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
+          <p class="dnote">각 팀원은 <b>본인 Google 계정</b>으로 로그인해 <b>자기 드라이브 권한으로만</b> 사진을 가져옵니다. 다른 사람 드라이브를 몰래 보지 않습니다. 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
+          <p class="dstat" id="driveStatus" role="status" aria-live="polite" hidden></p>
+          <p class="dhint" id="driveHint" hidden></p>
+        </div>
         <div id="imgCards"></div>
         <div class="notebox gray">
           <b>사진은 어디서 만들까요?</b><br>
-          <b>제미나이(Gemini) 앱</b>이나 나노바나나 같은 이미지 생성 도구에서 장면마다 한 장씩 만들어 <b>내 사진 올리기</b>로 넣으면 됩니다.
+          <b>제미나이(Gemini) 앱</b>이나 나노바나나 같은 이미지 생성 도구에서 장면마다 한 장씩 만들어 <b>사진 올리기</b>로 넣거나,
+          <b>드라이브에서 가져오기</b>로 이미 만들어 둔 사진을 그대로 골라 넣으면 됩니다.
           각 장면의 <b>사진 생성 프롬프트</b>를 펼쳐 그대로 복사해 쓰세요. 사진이 없는 장면은 무드 카드로도 충분합니다.
           (이미지 생성 API는 다음 단계에서 붙입니다 — 지금은 생성된 것처럼 꾸미지 않습니다.)
         </div>
@@ -612,7 +638,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.1 · B.기획실 · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.2 · B.기획실 · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 몽실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -656,10 +682,24 @@
       <p class="vmeta">발급: Google AI Studio → API 키. 무료 등급 안에서만 쓰면 요금이 붙지 않습니다. 모델은 쓸 수 있는 Flash를 자동으로 고릅니다.</p>
     </div>
 
+    <div class="keyrow">
+      <div class="kh"><b>Google Picker API 키 (선택)</b><span class="badge2" id="gpBadge">없음(선택)</span></div>
+      <input class="inp" id="gpKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="보통은 비워 두어도 됩니다 — 드라이브 창이 안 열릴 때만">
+      <div class="kmask" id="gpKeyMask">저장한 키 없음</div>
+      <div class="krow">
+        <button type="button" class="btn sm" id="gpKeySave">저장</button>
+        <button type="button" class="btn sm ghost" id="gpKeyDel">삭제</button>
+      </div>
+      <p class="vmeta">2단계 <b>드라이브에서 가져오기</b>가 “API developer key is invalid” 같은 오류를 낼 때만 넣습니다.
+        값은 이 기기의 <code>localStorage</code>(<code>google_picker_api_key</code>)에만 저장되고 소스·로그에는 남지 않습니다.
+        사이트 제한을 걸었다면 승인 출처에 <code>https://all.korea24c.com</code> 과 <code>https://docs.google.com/*</code> 를 모두 넣어야 합니다.</p>
+    </div>
+
     <div class="notebox gray" style="margin-top:2px">
       <b>왜 브라우저에 두나요?</b><br>
       두 API 모두 <code>all.korea24c.com</code>에서 브라우저가 직접 부르는 것을 공식 허용합니다(CORS). 그래서 서버 없이,
       <b>키가 소스에 한 글자도 들어가지 않는</b> 방식으로 연결합니다. 키가 없으면 기존 <b>내 사진·내 성우 파일 올리기</b>는 그대로 동작합니다.
+      드라이브 사진은 <b>로그인한 본인 계정의 권한</b>으로만 가져오며, OAuth 토큰은 저장하지 않습니다.
     </div>
     <div class="dlgfoot">
       <button type="button" class="btn primary" id="apiCloseBtn">닫기</button>
@@ -677,7 +717,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "1.1";
+  var VERSION = "1.2";
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -691,7 +731,7 @@
   var STEP_NAME = ["텍스트","이미지","영상","음성","음악","완성"];
   var STEP_SUB = [
     "주제·대본·제목·가격·장면 나누기",
-    "내 사진 올리기 · 무드 카드",
+    "드라이브·내 사진 · 무드 카드",
     "Ken Burns 50초 · 비율 3종",
     "성우 API · SRT · 실제 음성",
     "BGM · 덕킹 · 페이드아웃",
@@ -2114,6 +2154,7 @@
         '<div><div class="ih">' + (i+1) + '장면 <span class="tagm" data-tag="' + i + '">무드 카드</span></div>' +
         '<div class="ibtns">' +
           '<button type="button" class="btn sm" data-pick="' + i + '">사진 올리기</button>' +
+          '<button type="button" class="btn sm drive" data-drive="' + i + '">드라이브에서 가져오기</button>' +
           '<button type="button" class="btn sm" data-again="' + i + '">다시 만들기</button>' +
           '<button type="button" class="btn sm ghost" data-clear="' + i + '" hidden>사진 빼기</button>' +
         '</div>' +
@@ -2127,6 +2168,11 @@
         var i = Number(b.getAttribute("data-pick"));
         var inp = document.querySelector('[data-file="' + i + '"]');
         if (inp) inp.click();
+      });
+    });
+    $all("[data-drive]").forEach(function(b){
+      b.addEventListener("click", function(){
+        driveStart(Number(b.getAttribute("data-drive")));
       });
     });
     $all("[data-file]").forEach(function(inp){
@@ -2144,7 +2190,9 @@
         var sc = state.scenes[i];
         sc.seed = (sc.seed || 1) + 1;
         sc.variant = (sc.variant || 0) + 1;
+        if (sc.imgUrl){ try { URL.revokeObjectURL(sc.imgUrl); } catch(e){} }
         sc.img = null;
+        sc.imgUrl = "";
         sc.imgName = "";
         syncImageCard(i);
         refreshAll();
@@ -2155,7 +2203,9 @@
     $all("[data-clear]").forEach(function(b){
       b.addEventListener("click", function(){
         var i = Number(b.getAttribute("data-clear"));
+        if (state.scenes[i].imgUrl){ try { URL.revokeObjectURL(state.scenes[i].imgUrl); } catch(e){} }
         state.scenes[i].img = null;
+        state.scenes[i].imgUrl = "";
         state.scenes[i].imgName = "";
         syncImageCard(i);
         refreshAll();
@@ -2168,18 +2218,36 @@
 
   function loadScenePhoto(i, file){
     if (!file.type || file.type.indexOf("image/") !== 0){ toast("사진 파일(이미지)만 올릴 수 있습니다."); return; }
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      state.scenes[i].img = img;
-      state.scenes[i].imgName = file.name;
-      syncImageCard(i);
-      refreshAll();
-      saveState();
+    applyImageToScene(i, file, file.name).then(function(){
       toast((i + 1) + "장면 사진 — " + file.name);
-    };
-    img.onerror = function(){ toast("사진을 읽지 못했습니다. JPG·PNG로 다시 시도해 주세요."); };
-    img.src = url;
+    }).catch(function(){
+      toast("사진을 읽지 못했습니다. JPG·PNG로 다시 시도해 주세요.");
+    });
+  }
+
+  /* 장면에 이미지(파일 또는 Blob)를 바로 적용 — 미리보기·썸네일·캔버스에 동시 반영 */
+  function applyImageToScene(i, file, name){
+    return new Promise(function(resolve, reject){
+      if (!file || !file.type || String(file.type).indexOf("image/") !== 0){ reject(new Error("type")); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var prev = state.scenes[i].imgUrl;
+        state.scenes[i].img = img;
+        state.scenes[i].imgUrl = url;
+        state.scenes[i].imgName = name || "";
+        syncImageCard(i);
+        refreshAll();
+        saveState();
+        if (prev){ try { URL.revokeObjectURL(prev); } catch(e){} }
+        resolve();
+      };
+      img.onerror = function(){
+        try { URL.revokeObjectURL(url); } catch(e){}
+        reject(new Error("decode"));
+      };
+      img.src = url;
+    });
   }
 
   function syncImageCard(i){
@@ -2728,6 +2796,11 @@
     setText("gmKeyMask", st.gemini ? "저장됨 · " + maskKey(lsGet(K_GM)) + " (" + lsGet(K_GM).length + "자)" : "저장된 키 없음");
     if (!API.tcTesting) setBadge("tcBadge", st.typecast ? "키 저장됨" : "미연결", st.typecast ? "ok" : "");
     if (!API.gmTesting) setBadge("gmBadge", st.gemini ? "키 저장됨" : "미연결", st.gemini ? "ok" : "");
+
+    /* v1.2 — Google Picker 개발자 키(선택) */
+    var gpk = lsGet(K_GP);
+    setText("gpKeyMask", gpk ? "저장됨 · " + maskKey(gpk) + " (" + gpk.length + "자)" : "저장한 키 없음");
+    setBadge("gpBadge", gpk ? "키 저장됨" : "없음(선택)", gpk ? "ok" : "");
 
     var aiBtn = $("#aiMakeBtn");
     if (aiBtn){
@@ -3373,6 +3446,302 @@
   }
 
   /* ══════════════════════════════════════════════════════════
+     12. Google 드라이브(Picker) 사진 가져오기 — v1.2
+     · OAuth CLIENT_ID·APP_ID 는 공개 식별자 상수만. Client Secret·API 키는 소스 0
+     · access_token 은 이 화면 메모리(driveToken)에만 — 저장소에 0
+     · 요청 범위는 정확힌 2개: drive.readonly · drive.file
+     ══════════════════════════════════════════════════════════ */
+  var DRIVE_CLIENT_ID = "983819199556-fctc55eem7oa0lk917p2b62rmhp4uua1.apps.googleusercontent.com";
+  var DRIVE_APP_ID = "983819199556";
+  var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file";
+  var DRIVE_IMG_MIMES = "image/jpeg,image/png,image/webp";
+  var DRIVE_MAX = 5;
+  var K_GP = "google_picker_api_key";
+  var GIS_SRC = "https://accounts.google.com/gsi/client";
+  var GAPI_SRC = "https://apis.google.com/js/api.js";
+  var MSG_DRIVE_LOADING = "드라이브에서 가져오는 중…";
+  var MSG_DRIVE_LOGIN = "드라이브 로그인이 필요합니다. 다시 로그인해주세요";
+  var MSG_DRIVE_FAIL = "이미지를 가져오지 못했습니다. 다시 눌러주세요";
+  var MSG_DRIVE_NET = "인터넷 연결을 확인해주세요";
+
+  var DRIVE = {
+    token: "",            /* 메모리에만 — localStorage/sessionStorage 에 넣지 않는다 */
+    tokenExp: 0,
+    tokenClient: null,
+    gisLoad: null, gapiLoad: null,
+    picker: null, pickerOpen: false, busy: false,
+    status: "", statusKind: "", imported: 0, lastError: "", startIndex: 0
+  };
+
+  function driveOnline(){ return !(typeof navigator !== "undefined" && navigator.onLine === false); }
+  function driveSetStatus(text, kind){
+    DRIVE.status = text || "";
+    DRIVE.statusKind = kind || "";
+    var el = $("#driveStatus");
+    if (!el) return;
+    el.textContent = DRIVE.status;
+    el.className = "dstat" + (kind ? " " + kind : "");
+    el.hidden = !DRIVE.status;
+  }
+  function driveShowHint(on){
+    var el = $("#driveHint");
+    if (!el) return;
+    if (!on){ el.hidden = true; el.textContent = ""; return; }
+    el.textContent = "드라이브 창이 열리지 않으면 상단 🔑 API 키 → Google Picker API 키(선택)에 Google Cloud API 키를 넣어 보세요. " +
+      "(키에 사이트 제한을 걸었다면 docs.google.com 도 허용해야 합니다.)";
+    el.hidden = false;
+  }
+  function driveSetBusy(on){
+    DRIVE.busy = !!on;
+    $all("[data-drive]").forEach(function(b){ b.disabled = !!on; });
+  }
+  function driveLoadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = src; s.async = true; s.defer = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ reject(new Error("script")); };
+      document.head.appendChild(s);
+    });
+  }
+  function driveLoadGis(){
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    if (!DRIVE.gisLoad) DRIVE.gisLoad = driveLoadScript(GIS_SRC).catch(function(e){ DRIVE.gisLoad = null; throw e; });
+    return DRIVE.gisLoad;
+  }
+  function driveLoadPickerApi(){
+    if (window.google && google.picker) return Promise.resolve();
+    if (!DRIVE.gapiLoad) DRIVE.gapiLoad = driveLoadScript(GAPI_SRC).then(function(){
+      return new Promise(function(resolve, reject){
+        if (!window.gapi || !gapi.load){ reject(new Error("gapi")); return; }
+        gapi.load("picker", {
+          callback: function(){ resolve(); },
+          onerror: function(){ reject(new Error("picker")); },
+          timeout: 9000,
+          ontimeout: function(){ reject(new Error("picker-timeout")); }
+        });
+      });
+    }).catch(function(e){ DRIVE.gapiLoad = null; throw e; });
+    return DRIVE.gapiLoad;
+  }
+  function driveTokenValid(){ return !!DRIVE.token && Date.now() < (DRIVE.tokenExp - 60000); }
+  function driveDropToken(){ DRIVE.token = ""; DRIVE.tokenExp = 0; DRIVE.tokenClient = null; }
+
+  /* Google Identity Services 토큰 — 메모리에만 보관, 만료되면 다시 받는다 */
+  function driveSignIn(){
+    return driveLoadGis().then(function(){
+      if (driveTokenValid()) return DRIVE.token;
+      driveDropToken();
+      return new Promise(function(resolve, reject){
+        var oauth = window.google && google.accounts && google.accounts.oauth2;
+        if (!oauth || !oauth.initTokenClient){ reject(new Error("gis")); return; }
+        var settled = false;
+        var client;
+        try {
+          client = oauth.initTokenClient({
+            client_id: DRIVE_CLIENT_ID,
+            scope: DRIVE_SCOPE,
+            callback: function(resp){
+              settled = true;
+              if (resp && resp.access_token){
+                DRIVE.token = resp.access_token;                      /* 메모리에만 */
+                DRIVE.tokenExp = Date.now() + ((Number(resp.expires_in) || 3600) * 1000);
+                DRIVE.lastError = "";
+                resolve(DRIVE.token);
+              } else {
+                reject(new Error("token"));
+              }
+            },
+            error_callback: function(err){
+              settled = true;
+              reject(new Error((err && err.type) || "token"));
+            }
+          });
+        } catch (e){ reject(e); return; }
+        DRIVE.tokenClient = client;
+        try { client.requestAccessToken({ prompt: "" }); }
+        catch (e){ if (!settled) reject(e); }
+      });
+    });
+  }
+
+  function driveBuildPicker(token, startIndex){
+    var pk = window.google && google.picker;
+    if (!pk) throw new Error("picker");
+    var view = new pk.DocsView(pk.ViewId.DOCS_IMAGES);
+    if (view.setMimeTypes) view.setMimeTypes(DRIVE_IMG_MIMES);          /* JPG·PNG·WebP 만 */
+    var pb = new pk.PickerBuilder();
+    pb.setOAuthToken(token);
+    pb.setAppId(DRIVE_APP_ID);
+    if (pb.setMaxItems) pb.setMaxItems(DRIVE_MAX);                       /* 최대 5장 */
+    if (pb.enableFeature) pb.enableFeature(pk.Feature.MULTISELECT_ENABLED);
+    if (pb.setTitle) pb.setTitle("드라이브에서 사진 고르기 — JPG·PNG·WebP · 최대 5장");
+    var dk = lsGet(K_GP).trim();
+    if (dk && pb.setDeveloperKey) pb.setDeveloperKey(dk);               /* 선택 입력이 있을 때만 */
+    pb.addView(view);
+    pb.setCallback(function(data){ driveOnPicked(data, startIndex); });
+    DRIVE.picker = pb.build();
+    DRIVE.pickerOpen = true;
+    DRIVE.startIndex = startIndex;
+    DRIVE.picker.setVisible(true);
+  }
+
+  /* 장면의 '드라이브에서 가져오기' 버튼 → 지연 로드 → 로그인 → Picker */
+  function driveStart(startIndex){
+    if (DRIVE.busy || DRIVE.pickerOpen) return;
+    driveShowHint(false);
+    if (!driveOnline()){
+      driveSetStatus(MSG_DRIVE_NET, "err");
+      toast(MSG_DRIVE_NET);
+      return;
+    }
+    driveSetBusy(true);
+    DRIVE.lastError = "";
+    DRIVE.imported = 0;
+    driveSetStatus("드라이브 로그인 확인 중…", "wait");
+    driveSignIn().then(function(token){
+      driveSetStatus("드라이브 창을 여는 중…", "wait");
+      return driveLoadPickerApi().then(function(){
+        if (!driveOnline()) throw new Error("offline");
+        driveBuildPicker(token, startIndex);
+        driveSetStatus("드라이브에서 사진을 고르세요 — 최대 5장", "wait");
+        setBadge("driveBadge", "연결됨", "ok");
+        driveSetBusy(false);
+      });
+    }).catch(function(e){
+      var m = (e && e.message) || "token";
+      DRIVE.lastError = m;
+      DRIVE.pickerOpen = false;
+      driveSetBusy(false);
+      var msg;
+      if (!driveOnline() || m === "offline"){ msg = MSG_DRIVE_NET; }
+      else if (m === "picker" || m === "picker-timeout" || m === "gapi" || m === "script"){
+        msg = "드라이브 창을 열지 못했습니다. 다시 눌러주세요";
+        driveShowHint(true);
+      } else {
+        msg = MSG_DRIVE_LOGIN;
+        setBadge("driveBadge", "로그인 필요", "err");
+      }
+      driveSetStatus(msg, "err");
+      toast(msg);
+    });
+  }
+
+  function driveOnPicked(data, startIndex){
+    DRIVE.pickerOpen = false;
+    var pk = window.google && google.picker;
+    var act = pk && pk.Action;
+    if (!data || (act && data.action === act.CANCEL)){
+      driveSetStatus("사진 선택을 취소했습니다", "wait");
+      return;
+    }
+    if (act && data.action && data.action !== act.PICKED) return;
+    var docs = (data.docs || []).filter(function(d){ return d && d.id; }).slice(0, DRIVE_MAX);
+    if (!docs.length){ driveSetStatus("선택한 사진이 없습니다 — 다시 골라 주세요", "err"); return; }
+    driveImportDocs(docs, startIndex);
+  }
+
+  function driveFetchFile(doc, token){
+    var url = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(doc.id) + "?alt=media";
+    return fetch(url, { headers: { Authorization: "Bearer " + token } }).then(function(r){
+      if (r.status === 401){
+        driveDropToken();
+        var ea = new Error("auth"); ea.auth = true; throw ea;
+      }
+      if (!r.ok){ throw new Error("http-" + r.status); }
+      return r.blob();
+    }, function(){
+      var en = new Error("net"); en.net = true; throw en;
+    });
+  }
+
+  function driveApplyBlob(i, blob, name){
+    var type = (blob && blob.type) || "";
+    if (type && !/^image\/(jpeg|jpg|png|webp)$/i.test(type)) return Promise.reject(new Error("mime"));
+    return applyImageToScene(i, blob, name);
+  }
+
+  /* 고른 사진들을 누른 장면부터 차례로(최대 5장면) 다운로드→즉시 반영 */
+  function driveImportDocs(docs, startIndex){
+    var room = Math.max(0, state.scenes.length - startIndex);
+    var take = Math.min(docs.length, DRIVE_MAX, room);
+    var skipped = docs.length - take;
+    if (!take){ driveSetStatus("넣을 장면이 없습니다 — 1~5장면 안에서 눌러 주세요", "err"); return; }
+    driveSetBusy(true);
+    DRIVE.imported = 0;
+    var failed = 0, authFail = false, netFail = false;
+    var chain = Promise.resolve();
+    docs.slice(0, take).forEach(function(doc, k){
+      chain = chain.then(function(){
+        if (authFail || netFail) return null;
+        driveSetStatus(MSG_DRIVE_LOADING + " (" + (k + 1) + "/" + take + ")", "wait");
+        return driveFetchFile(doc, DRIVE.token).then(function(blob){
+          return driveApplyBlob(startIndex + k, blob, doc.name || ("drive-" + (k + 1) + ".png")).then(function(){
+            DRIVE.imported++;
+          });
+        }).catch(function(e){
+          if (e && e.auth){ authFail = true; return; }
+          if (e && e.net && !driveOnline()){ netFail = true; return; }
+          failed++;
+          DRIVE.lastError = (e && e.message) || "fetch";
+        });
+      });
+    });
+    chain.then(function(){
+      driveSetBusy(false);
+      if (authFail){
+        driveSetStatus(MSG_DRIVE_LOGIN, "err");
+        setBadge("driveBadge", "로그인 필요", "err");
+        toast(MSG_DRIVE_LOGIN);
+        return;
+      }
+      if (netFail){
+        driveSetStatus(MSG_DRIVE_NET, "err");
+        toast(MSG_DRIVE_NET);
+        return;
+      }
+      if (DRIVE.imported && !failed){
+        var from = startIndex + 1, to = startIndex + DRIVE.imported;
+        var ok = "드라이브에서 " + DRIVE.imported + "장 가져왔습니다 — " + from + (to > from ? "~" + to : "") + "장면에 넣었습니다";
+        if (skipped > 0) ok += " (한 번에 최대 " + DRIVE_MAX + "장이라 남은 " + skipped + "장은 넣지 않았습니다)";
+        driveSetStatus(ok, "ok");
+        setBadge("driveBadge", "연결됨", "ok");
+        toast(ok);
+        return;
+      }
+      driveSetStatus(MSG_DRIVE_FAIL, "err");
+      toast(MSG_DRIVE_FAIL + (DRIVE.imported ? " (" + DRIVE.imported + "장은 들어갔습니다)" : ""));
+    });
+  }
+
+  /* Picker 개발자 키(선택) — 모달에서만 저장·삭제 */
+  function savePickerKey(){
+    var inp = $("#gpKeyInput");
+    var v = (inp && inp.value || "").trim();
+    if (!v){ toast("Google Picker API 키 값을 먼저 붙여 넣어 주세요."); if (inp) inp.focus(); return; }
+    if (/\s/.test(v)){ toast("키에 공백이 있습니다. 복사한 값을 다시 확인해 주세요."); return; }
+    if (!lsSet(K_GP, v)){ toast("이 브라우저에 저장하지 못했습니다(저장 공간 차단)."); return; }
+    if (inp) inp.value = "";
+    toast("Google Picker API 키를 이 브라우저에 저장했습니다. 다음에 드라이브를 열 때 적용됩니다.");
+    syncApiUI();
+  }
+  function deletePickerKey(){
+    if (!window.confirm("이 브라우저에서 Google Picker API 키를 지울까요?\n(지우면 다시 넣어야 합니다)")) return;
+    lsDel(K_GP);
+    toast("Google Picker API 키를 지웠습니다.");
+    syncApiUI();
+  }
+
+  function bindDrive(){
+    var gs = $("#gpKeySave");
+    if (gs) gs.addEventListener("click", savePickerKey);
+    var gd = $("#gpKeyDel");
+    if (gd) gd.addEventListener("click", deletePickerKey);
+    var gi = $("#gpKeyInput");
+    if (gi) gi.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); savePickerKey(); } });
+  }
+
+  /* ══════════════════════════════════════════════════════════
      11. 시작
      ══════════════════════════════════════════════════════════ */
   var restored = false;
@@ -3386,6 +3755,7 @@
     buildShapeButtons();
     bindAll();
     bindApi();
+    bindDrive();
     reflectAudioSwitches();
     syncSceneInputs();
     $all("#ratioSeg button").forEach(function(b){
@@ -3470,6 +3840,23 @@
     aiMake: makeAIScript,
     voiceMake: makeVoice,
     loadVoices: loadVoices,
+    drive: function(){
+      return {
+        connected: driveTokenValid(), tokenExpiresAt: DRIVE.tokenExp, tokenInStorage: false,
+        busy: DRIVE.busy, pickerOpen: DRIVE.pickerOpen,
+        scope: DRIVE_SCOPE, clientId: DRIVE_CLIENT_ID, appId: DRIVE_APP_ID,
+        mimes: DRIVE_IMG_MIMES, max: DRIVE_MAX,
+        badge: $("#driveBadge") ? $("#driveBadge").textContent : "",
+        status: DRIVE.status, statusKind: DRIVE.statusKind,
+        imported: DRIVE.imported, lastError: DRIVE.lastError,
+        buttons: $all("[data-drive]").length,
+        shareNote: !!$("#driveBox"),
+        developerKey: !!lsGet(K_GP).trim(),
+        hint: $("#driveHint") && !$("#driveHint").hidden ? $("#driveHint").textContent : ""
+      };
+    },
+    driveStart: driveStart,
+    driveImport: function(docs, startIndex){ driveImportDocs(docs || [], startIndex || 0); },
     goStep: function(n){ goStep(n); },
     play: startPlay,
     stop: function(){ stopPlay(); renderIdle(); },

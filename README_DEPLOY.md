@@ -4,18 +4,37 @@
 - 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages `main` / `(root)`
 - 담당: B.기획실 (Ai기획실장) · 수석자문 : "Muse AI 몽실이"
 
-## 현재 버전 — v1.1 (2026-12-11)
+## 현재 버전 — v1.2 (2026-12-11)
 
-**타입캐스트 성우 API(Lite) 실제 음성** + **무료 Google Gemini 대본·5장면** 연결. v1.0의 6단계 화면·480p/1080p 저장·
-Web Audio 믹싱은 그대로 두고, 4단계(음성)와 1단계(텍스트)만 실제 API로 채웠다.
+**2단계 이미지에 Google 드라이브(Picker) 사진 가져오기**를 붙였다. v1.1의 타입캐스트 성우·제미나이 대본,
+v1.0의 6단계 화면·480p/1080p 저장·Web Audio 믹싱·1단계 텍스트·3~6단계는 **그대로** 두고 2단계만 넓혔다.
 
-### 키를 다루는 방식 (보안)
-- **키는 GitHub 소스에 0바이트.** 화면 상단 `🔑 API 키` 모달에서 사용자가 넣은 값만
-  이 기기 브라우저의 `localStorage`(`typecast_api_key`, `gemini_api_key`)에 저장한다.
-- 두 API 모두 `https://all.korea24c.com`(및 로컬 테스트 오리진)에서의 브라우저 직접 호출(CORS)을
-  실측으로 허용함을 확인했다 (`access-control-allow-origin` 반사, `x-api-key`/`x-goog-api-key` 프리플라이트 200).
-- 화면에는 마스킹(`••••••••dkwA (45자)`)만 보이고, 원문은 DOM·로그·스크린샷에 남지 않는다. 삭제 버튼 1개로 즉시 제거.
-- 키가 비어 있으면 **기존 수동 업로드(내 사진·내 성우 파일·테스트 톤·SRT) 100% 그대로** 동작하고 외부 요청은 0건이다.
+### 드라이브 가져오기 (v1.2)
+- 2단계 이미지의 **5개 장면 각각**에 `드라이브에서 가져오기` 버튼. 기존 `사진 올리기`·`다시 만들기`·`사진 빼기`는 그대로.
+- 누르면 그때 처음으로 GIS(`accounts.google.com/gsi/client`)·`gapi`(`apis.google.com/js/api.js`)를 **지연 로드**한다.
+  버튼을 누르기 전에는 외부 요청 0건(첫 화면 실측).
+- Google Identity Services 로 **OAuth 토큰**을 받아 `Google Picker` 를 띄운다.
+  - `DocsView(ViewId.DOCS_IMAGES)` + `setMimeTypes('image/jpeg,image/png,image/webp')` → JPG·PNG·WebP 만
+  - `Feature.MULTISELECT_ENABLED` + `setMaxItems(5)` → 한 번에 **최대 5장**
+  - 1장은 누른 장면에, 여러 장은 **누른 장면부터 차례대로** 최대 5장면까지 채운다(남는 장면이 없으면 남은 장은 안내만).
+- 고른 파일은 `GET https://www.googleapis.com/drive/v3/files/{id}?alt=media` (`Authorization: Bearer …`) → `Blob` →
+  `URL.createObjectURL` → `Image` 로 받아 **그 자리에서 미리보기 캔버스·썸네일**에 바로 반영한다. (서버 없음, 파일은 저장 안 함)
+- 문구는 지시서 그대로: `드라이브에서 가져오는 중…` · `드라이브 로그인이 필요합니다. 다시 로그인해주세요` ·
+  `이미지를 가져오지 못했습니다. 다시 눌러주세요` · `인터넷 연결을 확인해주세요`.
+- 2단계 패널에 **“드라이브 폴더를 4팀과 공유해주세요”** 안내와, 각자 본인 계정 권한으로만 가져온다는 설명을 넣었다.
+
+### 키·토큰을 다루는 방식 (보안)
+| 항목 | 방식 |
+|---|---|
+| OAuth Client ID / App ID | 공개 식별자라 상수로 둔다 (`…apps.googleusercontent.com`, `983819199556`) |
+| Client Secret | **소스·로그·커밋 0바이트** (쓰지 않음) |
+| access_token | JS 메모리(`DRIVE.token`)에만. `localStorage`/`sessionStorage` 저장 **0**, 만료(1시간) 시 다시 로그인 |
+| 요청 범위 | 정확히 2개 — `drive.readonly`, `drive.file` |
+| Picker 개발자 키(선택) | `🔑 API 키` 모달의 `Google Picker API 키(선택)` → 이 기기 `localStorage.google_picker_api_key` 에만. 값이 있을 때만 `setDeveloperKey` |
+
+- 실제 Google 스크립트로 확인: `gapi`·`google.picker` 로드 OK, **개발자 키 없이도 Picker 창이 열린다**(`docs.google.com/picker…` iframe).
+  다만 유효 토큰 없이는 목록을 볼 수 없어, 개발자 키 없이 목록이 뜨는지는 실제 Google 로그인으로만 확인된다.
+  Google 공식 문서(2026-09)는 `setDeveloperKey` 를 표준 예제에 두고, 사이트 제한 키라면 `https://docs.google.com/*` 도 허용하라고 안내한다.
 
 ### 1단계 — AI 대본·5장면 (Gemini)
 - `✨ 대본·5장면 만들기`: 주제(+초안·덧붙일 요청)로 40~60초 5장면의 **나레이션·화면 자막·추천 분위기**,
@@ -43,20 +62,21 @@ Web Audio 믹싱은 그대로 두고, 4단계(음성)와 1단계(텍스트)만 �
 
 > 무료 플랜으로 만든 음성은 **출처 표기가 필요하고 상업적 이용이 제한**된다(타입캐스트 약관). 화면에도 이 문장을 넣었다.
 
-### 2단계 — 이미지 안내(나노바나나 유료 API 보류 반영)
+### 2단계 — 이미지 (내 사진 · 드라이브 · 무드 카드)
 - 기존 "내 사진 올리기 + 무드 카드" 유지. 장면마다 **사진 생성 프롬프트**를 펼쳐 복사하고,
   제미나이 앱·나노바나나에서 만든 이미지를 그대로 올리라고 안내만 다듬었다.
 - 장면 카드에 AI가 고른 **추천 분위기** 한 줄을 표시.
+- v1.2에서 **드라이브에서 가져오기**(위 참조)를 추가했다. AI 이미지 생성 API는 여전히 붙이지 않았다(나노바나나 유료 API 보류).
 
 ### 버전·보안 유지
-- `v1.1` 표기(헤더·푸터), `robots.txt`(Disallow: /) + `meta robots noindex` **그대로**.
-- 외부 라이브러리 0개. 외부 요청은 **키를 넣고 API를 쓸 때만** 두 도메인으로 나간다.
+- `v1.2` 표기(헤더·푸터), `robots.txt`(Disallow: /) + `meta robots noindex` **그대로**.
+- 외부 라이브러리 0개. 외부 요청은 **키를 넣고 API를 쓸 때**와 **드라이브 버튼을 누를 때**만 나간다.
 
 ## 파일
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | v1.1 한 장 (외부 라이브러리 0, 키 0) |
+| `index.html` | v1.2 한 장 (외부 라이브러리 0, 키 0) |
 | `robots.txt` | `User-agent: *` / `Disallow: /` — 정식 공개 전 검색 차단 |
 | `CNAME` | `all.korea24c.com` |
 | `.nojekyll` | Jekyll 처리 생략 |
@@ -74,6 +94,8 @@ Web Audio 믹싱은 그대로 두고, 4단계(음성)와 1단계(텍스트)만 �
 
 ## 다음 할 일
 
+- 회장님이 실제 Google 계정으로 **드라이브 버튼 1회 실사용 확인** — Picker 목록이 뜨는지, 개발자 키가 필요한지.
+  필요하면 `🔑 API 키` → Google Picker API 키(선택)에 Cloud API 키를 넣는다(사이트 제한 시 `docs.google.com/*` 포함).
 - 2단계(AI 이미지·영상 생성, 서버 API, 프로젝트 자동 저장)는 회장님 지시 대기.
 - 이미지 생성은 나노바나나 유료 API 보류 — 재개 시 이 화면의 2단계에 붙인다.
 - 정식 공개 시 `robots.txt` 삭제 + `meta robots` noindex 해제.
