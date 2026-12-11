@@ -2691,14 +2691,14 @@
   }
   function voiceChars(){
     var n = 0;
-    state.scenes.forEach(function(s){ n += sceneText(s).replace(/\s/g, "").length; });
+    state.scenes.forEach(function(s){ n += sceneText(s).length; });
     return n;
   }
   function syncCredit(){
     var n = voiceChars(), el = $("#tcCredit");
     if (!el) return;
-    el.textContent = n.toLocaleString("ko-KR") + "자 ≈ " + n.toLocaleString("ko-KR") + " 크레딧";
-    setText("tcCreditNote", n ? "타입캐스트 글자당 1크레딧 · 무료 15,000/월" : "장면 나레이션 글자 수 기준");
+    el.textContent = n.toLocaleString("ko-KR") + "자 ≈ 최대 " + n.toLocaleString("ko-KR") + " 크레딧";
+    setText("tcCreditNote", n ? "공백 포함 글자 수 · 글자당 1크레딧(무료 15,000/월)" : "장면 나레이션 글자 수 기준");
   }
   function setTcState(txt, kind){
     var el = $("#tcState");
@@ -3128,7 +3128,7 @@
           }
         }
         if (!ab) throw lastErr || new Error("음성을 받지 못했습니다.");
-        spent += t.replace(/\s/g, "").length;
+        spent += t.length;
         parts.push(await decodeAudio(ab));
         done++;
       }
