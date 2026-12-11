@@ -456,6 +456,15 @@
   .teamuse.over{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08);color:#FCA5A5}
   .teamuse.over b{color:#FCA5A5}
   .teamlimit{margin:6px 0 0;font-size:11.5px;font-weight:900;color:#FCA5A5}
+  /* v3.0.1 — 지금 팀·독립 저장소·프로젝트 수를 한 줄로, 4팀 현황을 미니 스트립으로 */
+  .teamscope{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#0B111B;border:1px solid var(--line-2);font-size:11.5px;font-weight:800;color:var(--ink-soft);line-height:1.55}
+  .teamscope b{color:var(--gold)}
+  .teamscope code{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.3);color:var(--gold);font-size:.96em}
+  .teamstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+  .teamstrip button{display:flex;flex-direction:column;gap:1px;align-items:center;padding:5px 2px;border-radius:8px;border:1px solid var(--line);background:#0E141E;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer;line-height:1.25;text-align:center}
+  .teamstrip button small{font-size:10px;font-weight:900;color:var(--ink-soft)}
+  .teamstrip button.on{border-color:rgba(250,204,21,.65);background:rgba(250,204,21,.14);color:var(--gold)}
+  .teamstrip button.on small{color:var(--gold)}
   .batchlist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
   .batchlist li{padding:8px 9px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:11.5px;line-height:1.55}
   .batchlist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06)}
@@ -503,7 +512,7 @@
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
     <span class="ver" id="verTag">v3.0</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
-    <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 확인 중…</span></span>
+    <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
       <button type="button" class="lnk key" id="apiBtn" aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
       <a class="lnk" href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
@@ -568,9 +577,16 @@
             <button type="button" data-team="C" aria-pressed="false">C 홍보<small>홍보실</small></button>
             <button type="button" data-team="D" aria-pressed="false">D 디자인<small>디자인실</small></button>
           </div>
+          <div class="teamscope" id="teamScope">현재 팀: <b id="teamScopeName">A 총괄</b> · 독립 저장소(<code id="teamScopeStore">team_A</code>) · 프로젝트 <b id="teamScopeCount">0</b>개</div>
+          <div class="teamstrip" id="teamStrip" role="group" aria-label="팀별 프로젝트 현황">
+            <button type="button" data-strip-team="A" class="on" aria-pressed="true" title="A 총괄 · 프로젝트 0개">A 총괄<small data-strip-count="A">0개</small></button>
+            <button type="button" data-strip-team="B" aria-pressed="false" title="B 기획 · 프로젝트 0개">B 기획<small data-strip-count="B">0개</small></button>
+            <button type="button" data-strip-team="C" aria-pressed="false" title="C 홍보 · 프로젝트 0개">C 홍보<small data-strip-count="C">0개</small></button>
+            <button type="button" data-strip-team="D" aria-pressed="false" title="D 디자인 · 프로젝트 0개">D 디자인<small data-strip-count="D">0개</small></button>
+          </div>
           <div class="teamuse" id="teamUse">이번 달 타입캐스트 <b>0자</b> 사용 · 남은 약 <b>50,000</b> 크레딧</div>
           <p class="teamlimit" id="teamLimit" role="status" aria-live="polite" hidden>이번 달 한도를 넘었습니다</p>
-          <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
+          <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 예시 대본도 팀마다 다르고, 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
         </div>
 
         <label class="fl">영상 길이 <span class="cnt" id="modeCnt">숏폼 50초</span></label>
@@ -839,6 +855,7 @@
 
         <div class="projbox" id="projBox">
           <h3>프로젝트 자동 저장 <span class="badge2" id="projBadge">저장 준비</span></h3>
+          <p class="teamscope" id="projTeamNote">현재 팀: <b id="projTeamName">A 총괄</b> · 독립 저장소(<code id="projTeamStore">team_A</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
           <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 이 브라우저(localStorage + IndexedDB)에 자동 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
           <ul class="projlist" id="projList"></ul>
           <div class="row">
@@ -853,7 +870,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · C.홍보실 · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · <b id="footTeam" style="color:var(--ink-soft)">C.홍보실</b> · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -1001,10 +1018,112 @@
     "재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있습니다. 오시기 전에 전화 한 통 주시면 남은 향과 시간을 미리 안내해 드립니다.",
     "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고, 오늘 하루만 특별한 가격으로 오래 기다리겠습니다."
   ].join("\n");
-  /* 길이(숏폼/롱폼)에 맞는 기본 예시 — 새 프로젝트·길이를 바꿀 때 쓴다 */
-  function defaultTextForMode(m){
+  /* v3.0.1 — 새 브라우저에서도 팀을 바꾸면 바로 다른 팀 자료가 보이도록, 팀마다 다른 이름·예시 대본으로 시작한다 */
+  var TEAM_STARTERS = {
+    A: {
+      short: {
+        topic: "[A 총괄] 12월 매장 홍보 (예시)",
+        script: DEFAULT_TEXT.script,
+        title: DEFAULT_TEXT.title, price: DEFAULT_TEXT.price, tagline: DEFAULT_TEXT.tagline
+      },
+      long: {
+        topic: "[A 총괄] 12월 광안리 겨울 홍보 (예시)",
+        script: LONG_SAMPLE,
+        title: "12월 광안리, 촛불 하나의 밤", price: "작은 촛불 9,900원부터", tagline: "겨울 바다 끝, 따뜻한 촛불 하나"
+      }
+    },
+    B: {
+      short: {
+        topic: "[B 기획] 12월 수영구 복지 사업 기획 (예시)",
+        title: "12월, 수영구 어르신 곁으로", price: "참가비 무료", tagline: "동네에서 만나는 작은 복지",
+        script: "12월 한 달, 수영구 곳곳에서 어르신을 위한 작은 프로그램이 시작됩니다.\n기획실은 지난달 현장에서 들은 의견을 모아 꼭 필요한 세 가지를 골랐습니다.\n찾아가는 건강 상담, 겨울 나기 물품 지원, 그리고 작은 배움 교실입니다.\n신청은 각 동 주민센터에서 받고, 인원이 차면 다음 달 일정으로 넘어갑니다.\n자세한 날짜와 장소는 수영구 누리집 공지에서 확인하실 수 있습니다."
+      },
+      long: {
+        topic: "[B 기획] 12월 수영구 복지 사업 기획 (예시)",
+        title: "12월, 수영구 어르신 곁으로", price: "참가비 무료", tagline: "동네에서 만나는 작은 복지",
+        script: [
+          "12월 한 달, 수영구 곳곳에서 어르신을 위한 작은 프로그램이 시작됩니다. 겨울이 깊어질수록 문턱은 낮아져야 한다고 기획실은 생각했습니다.",
+          "지난달 각 동 현장에서 들은 의견을 모아, 꼭 필요한 세 가지를 골랐습니다. 화려한 사업보다 자주 만나는 일이 먼저였습니다.",
+          "첫째는 찾아가는 건강 상담입니다. 거동이 불편한 어르신 댁으로 간호사와 상담원이 함께 방문합니다.",
+          "둘째는 겨울 나기 물품 지원입니다. 담요와 온열 매트, 손난로를 필요한 가구에 직접 전해 드립니다.",
+          "셋째는 작은 배움 교실입니다. 스마트폰으로 사진을 찍고 가족에게 보내는 법을 두 시간에 걸쳐 함께 익힙니다.",
+          "신청은 각 동 주민센터에서 받습니다. 전화 한 통이면 담당자가 가정 상황을 여쭙고 알맞은 사업을 안내합니다.",
+          "인원이 차면 다음 달 일정으로 넘어갑니다. 기다리시는 동안에도 안부 전화는 계속 드립니다.",
+          "물품 지원은 예산 범위 안에서 순서대로 나갑니다. 꼭 필요한 분이 뒤로 밀리지 않도록 현장 확인을 먼저 합니다.",
+          "배움 교실은 동마다 열리는 날이 다릅니다. 가까운 곳 한 군데만 골라 오셔도 충분합니다.",
+          "자세한 날짜와 장소는 수영구 누리집 공지에서 확인하실 수 있습니다. 종이 안내문도 주민센터에 두었습니다.",
+          "12월, 멀리 가지 않아도 동네에서 만날 수 있게 준비했습니다. 궁금한 점은 언제든 주민센터로 전화 주세요."
+        ].join("\n")
+      }
+    },
+    C: {
+      short: {
+        topic: "[C 홍보] 12월 광안리 촛불공방 홍보 (예시)",
+        title: "12월의 밤, 광안리 촛불 하나", price: "작은 촛불 9,900원부터", tagline: "촛불 하나로 방의 공기가 달라집니다",
+        script: "12월의 밤, 광안리 골목 안 작은 공방에 촛불이 하나둘 켜집니다.\n천연 콩왁스와 향료를 하나씩 골라 담아 연기 없이 은은하게 타오릅니다.\n창가에는 겨울 한정 세 가지 향을 준비했고, 선물 포장은 무료로 해 드립니다.\n오늘 오시면 작은 촛불을 9,900원부터 만나 보실 수 있습니다.\n문 열어 두고 기다리겠습니다. 12월, 광안리에서 뵙겠습니다."
+      },
+      long: {
+        topic: "[C 홍보] 12월 광안리 촛불공방 홍보 (예시)",
+        title: "12월의 밤, 광안리 촛불 하나", price: "작은 촛불 9,900원부터", tagline: "촛불 하나로 방의 공기가 달라집니다",
+        script: [
+          "12월의 밤, 광안리 골목 안 작은 공방에 촛불이 하나둘 켜집니다. 낡은 나무문을 열면 따뜻한 향이 먼저 반겨 줍니다.",
+          "여름의 광안리가 화려함으로 가득하다면, 겨울 골목은 조용합니다. 그 조용함 속에 작은 불빛 하나를 두고 싶었습니다.",
+          "공방 대표는 십여 년 동안 같은 자리에서 같은 손길로 촛불을 만들어 왔습니다. 오늘도 한 번에 하나씩 천천히 작업합니다.",
+          "천연 콩왁스와 향료를 하나씩 고르고, 온도를 재고, 굳히는 동안 공방 안은 고요한 향기로 가득 찹니다.",
+          "겨울 한정으로 세 가지 향을 준비했습니다. 차분한 나무 향, 은은한 시트러스, 포근한 바닐라 향입니다.",
+          "타는 내내 맑고 연기가 적어 작은 방에서도 부담이 없습니다. 촛불 하나로 방의 공기가 달라집니다.",
+          "선물 포장은 말씀만 하시면 무료로 해 드립니다. 카드에 짧은 글씨도 대신 써 드릴 수 있습니다.",
+          "가격은 부담 없이 시작합니다. 작은 촛불 하나가 9,900원부터이고, 세트는 조금 더 넉넉하게 준비했습니다.",
+          "주말에는 공방 앞 작은 마당에서 촛불 만드는 체험도 열립니다. 아이와 함께 오셔도 좋습니다.",
+          "재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있습니다. 오시기 전에 전화 한 통 주시면 남은 향을 안내해 드립니다.",
+          "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고 기다리겠습니다."
+        ].join("\n")
+      }
+    },
+    D: {
+      short: {
+        topic: "[D 디자인] 12월 카드뉴스 시안 (예시)",
+        title: "한 장으로 전하는 12월 인사", price: "시안 6장 · 수정 2회 포함", tagline: "읽히는 디자인, 기억나는 인사",
+        script: "디자인실은 이번 달 카드뉴스 여섯 장을 준비했습니다.\n짙은 남색 바탕에 노란 포인트를 두어 겨울 밤의 온기를 담았습니다.\n글씨는 큰 제목과 짧은 문장으로 나눠 멀리서도 또렷하게 읽히게 했습니다.\n사진은 현장에서 직접 찍은 컷만 쓰고, 얼굴은 가린 채로 올립니다.\n시안을 보시고 고칠 곳을 알려 주시면 바로 반영하겠습니다."
+      },
+      long: {
+        topic: "[D 디자인] 12월 카드뉴스 시안 (예시)",
+        title: "한 장으로 전하는 12월 인사", price: "시안 6장 · 수정 2회 포함", tagline: "읽히는 디자인, 기억나는 인사",
+        script: [
+          "디자인실은 이번 달 카드뉴스 여섯 장을 준비했습니다. 한 장에 한 가지 이야기만 담는 것이 이번 원칙입니다.",
+          "바탕은 짙은 남색, 포인트는 노란색 하나로 정했습니다. 겨울 밤의 온기를 색으로 옮겨 보려 했습니다.",
+          "첫 장은 인사입니다. 큰 제목 한 줄과 짧은 문장 두 줄로, 멀리서도 읽히게 했습니다.",
+          "둘째 장부터는 사진이 주인공입니다. 현장에서 직접 찍은 컷만 쓰고, 얼굴은 가린 채로 올립니다.",
+          "글씨 크기는 세 단계로만 나눴습니다. 제목, 소제목, 본문이 서로 부딪히지 않게 간격을 넉넉히 두었습니다.",
+          "숫자는 원문과 두 번 대조했습니다. 날짜와 금액은 카드마다 같은 표기로 통일했습니다.",
+          "색은 인쇄와 화면에서 다르게 보일 수 있어 두 가지로 함께 확인했습니다. 노란색은 화면에서 조금 더 밝게 잡았습니다.",
+          "카드 아래에는 늘 같은 자리에 출처를 적었습니다. 어디서 온 정보인지 한눈에 보이게 하기 위해서입니다.",
+          "시안은 여섯 장을 한 번에 보실 수 있게 정리했습니다. 마음에 드는 방향을 하나 골라 주시면 됩니다.",
+          "고칠 곳을 알려 주시면 두 번까지 바로 반영하겠습니다. 글씨를 키우거나 사진을 바꾸는 일 모두 괜찮습니다.",
+          "이번 달 카드뉴스가 동네 사람들의 하루에 작게라도 닿기를 바랍니다. 디자인실이 정성껏 준비했습니다."
+        ].join("\n")
+      }
+    }
+  };
+  /* 예시 대본 전체 — 길이를 바꿀 때 '예시면 새 예시로 바꾼다' 판단하는 기준 */
+  function sampleScriptMap(){
+    var m = {};
+    m[String(DEFAULT_TEXT.script || "").trim()] = 1;
+    m[OLD_DEFAULT_SCRIPT] = 1;
+    m[LONG_SAMPLE] = 1;
+    TEAM_ORDER.forEach(function(t){
+      var s = TEAM_STARTERS[t]; if (!s) return;
+      ["short", "long"].forEach(function(k){ if (s[k] && s[k].script) m[String(s[k].script).trim()] = 1; });
+    });
+    return m;
+  }
+  /* 길이(숏폼/롱폼)·팀에 맞는 기본 예시 — 새 프로젝트·길이를 바꿀 때 쓴다 */
+  function defaultTextForMode(m, team){
+    var t = TEAMS[team] ? team : "A";
+    var st = TEAM_STARTERS[t] && TEAM_STARTERS[t][m === "long" ? "long" : "short"];
+    if (st) return JSON.parse(JSON.stringify(st));
     if (m === "long"){
-      return { topic:"12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
+      return { topic:"[A 총괄] 12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
                title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나" };
     }
     return JSON.parse(JSON.stringify(DEFAULT_TEXT));
@@ -1078,8 +1197,8 @@
     var changed = (m !== state.mode);
     state.mode = m;
     var sample = String(state.text.script || "").trim();
-    var isSample = !sample || sample === String(DEFAULT_TEXT.script || "").trim() || sample === OLD_DEFAULT_SCRIPT || sample === LONG_SAMPLE;
-    if (isSample) state.text = defaultTextForMode(m);
+    var isSample = !sample || !!sampleScriptMap()[sample];
+    if (isSample) state.text = defaultTextForMode(m, state.team);
     setRatioValue(m === "long" ? "16:9" : "9:16", true);
     rebuildScenes(sceneCount());
     syncTextInputs();
@@ -1089,7 +1208,7 @@
     saveState();
     if (!silent && changed){
       toast(m === "long"
-        ? "롱폼 — " + sceneCount() + "장면 × 10초 = " + modeTotal() + "초 · 비율 16:9(기본). 예시 대본 " + LONG_SAMPLE.replace(/\s/g, "").length + "자"
+        ? "롱폼 — " + sceneCount() + "장면 × 10초 = " + modeTotal() + "초 · 비율 16:9(기본). 예시 대본 " + String(state.text.script || "").replace(/\s/g, "").length + "자"
         : "숏폼 — 5장면 × 10초 = 50초 · 비율 9:16(기본)");
     }
   }
@@ -1128,6 +1247,29 @@
   function teamLeft(t){ return Math.max(0, TEAM_LIMIT - teamUsed(t)); }
   function teamOver(t){ return teamUsed(t) >= TEAM_LIMIT; }
   function teamSpend(t, n){ if (!n) return; lsSet(teamMonthKey(t), String(teamUsed(t) + n)); syncTeamUsage(); }
+  /* v3.0.1 — 지금 팀·독립 저장소·프로젝트 수를 팀 상자·목록·꼬리말에 함께 보여 준다 */
+  var FOOT_TEAM = { A:"A.총괄실", B:"B.기획실", C:"C.홍보실", D:"D.디자인실" };
+  function teamProjCount(t){
+    return projList().filter(function(p){ return ((p && p.team) || "A") === t; }).length;
+  }
+  function syncTeamScope(){
+    var t = TEAMS[state.team] ? state.team : "A", cnt = teamProjCount(t);
+    setText("teamScopeName", TEAMS[t]);
+    setText("teamScopeStore", "team_" + t);
+    setText("teamScopeCount", String(cnt));
+    setText("projTeamName", TEAMS[t]);
+    setText("projTeamStore", "team_" + t);
+    setText("projTeamCount", String(cnt));
+    setText("footTeam", FOOT_TEAM[t] || FOOT_TEAM.A);
+    $all("#teamStrip button").forEach(function(b){
+      var k = b.getAttribute("data-strip-team"), on = k === t, c = teamProjCount(k);
+      var sc = b.querySelector("[data-strip-count]");
+      if (sc) sc.textContent = c + "개";
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = TEAMS[k] + " · 프로젝트 " + c + "개" + (on ? " (지금 팀)" : " — 누르면 이 팀으로 바뀝니다");
+    });
+  }
   function syncTeamUsage(){
     var t = state.team, used = teamUsed(t), left = teamLeft(t), over = used >= TEAM_LIMIT;
     var usedTxt = used.toLocaleString("ko-KR"), leftTxt = left.toLocaleString("ko-KR");
@@ -1146,6 +1288,7 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    syncTeamScope();
   }
 
   /* 팀 전환 — 그 팀의 프로젝트만 열린다(팀마다 따로 저장된 지금 프로젝트를 연다) */
@@ -3070,7 +3213,8 @@
     ensureProjId();
     var ok = true;
     try { localStorage.setItem(V2.projPrefix + PROJ.id, JSON.stringify(stateSnapshot())); } catch (e){ ok = false; }
-    try { localStorage.setItem("akAllState_v10", JSON.stringify(stateSnapshotLegacy())); } catch (e){}
+    /* v3.0.1 — 예전 頁 호환 키는 A 총괄 것만 쓴다(B·C·D 내용이 A 로 섞이지 않게) */
+    if (state.team === "A"){ try { localStorage.setItem("akAllState_v10", JSON.stringify(stateSnapshotLegacy())); } catch (e){} }
     try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){}
     var list = projList(), hit = -1, i;
     for (i = 0; i < list.length; i++){ if (list[i] && list[i].id === PROJ.id){ hit = i; break; } }
@@ -3102,6 +3246,7 @@
       var li0 = document.createElement("li");
       li0.textContent = TEAMS[state.team] + " 팀에 저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.";
       host.appendChild(li0);
+      syncTeamScope();
       return;
     }
     list.forEach(function(p){
@@ -3117,6 +3262,16 @@
         '</span>';
       host.appendChild(li);
     });
+    syncTeamScope();
+  }
+  /* v3.0.1 — 그 팀 저장소가 비어 있으면 지금 화면의 팀별 예시 프로젝트를 그 팀 프로젝트로 저장해 목록에 보이게 한다 */
+  function ensureTeamStarterProject(){
+    if (teamProjCount(state.team) > 0) return false;
+    var before = PROJ.id;
+    v2Write();
+    if (PROJ.id && PROJ.id !== before){ try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){} }
+    syncTeamScope();
+    return true;
   }
   function openProject(id){
     if (!id) return;
@@ -3493,6 +3648,7 @@
   function bindV3(){
     bindSeg("#modeSeg", "data-mode", function(v){ setMode(v); });
     bindSeg("#teamSeg", "data-team", function(v){ setTeam(v); });
+    bindSeg("#teamStrip", "data-strip-team", function(v){ setTeam(v); });
     var run = $("#batchRunBtn");
     if (run) run.addEventListener("click", function(){ batchRun(); });
     var bh = $("#batchHubBtn");
@@ -3854,7 +4010,7 @@
       try { raw = localStorage.getItem("akAllState_v10"); } catch (e){ raw = null; }
     }
     if (!raw){
-      state.text = defaultTextForMode(state.mode);
+      state.text = defaultTextForMode(state.mode, state.team);
       state.ratio = (state.mode === "long") ? "16:9" : "9:16";
       state.scenes = defaultScenes(sceneCount());
       return false;
@@ -3863,7 +4019,7 @@
     try { d = JSON.parse(raw); } catch (e){ d = null; }
     if (!d || d.fresh){
       if (d && d.mode === "long") state.mode = "long";
-      state.text = defaultTextForMode(state.mode);
+      state.text = defaultTextForMode(state.mode, state.team);
       state.ratio = (state.mode === "long") ? "16:9" : "9:16";
       state.scenes = defaultScenes(sceneCount());
       return false;
@@ -3880,11 +4036,11 @@
       tagline: d.text && d.text.tagline || ""
     };
     if (!state.text.title && !state.text.script){
-      state.text = defaultTextForMode(state.mode);
+      state.text = defaultTextForMode(state.mode, state.team);
     }
     /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
     var oldExample = (state.text.script === OLD_DEFAULT_SCRIPT);
-    if (oldExample) state.text = defaultTextForMode(state.mode);
+    if (oldExample) state.text = defaultTextForMode(state.mode, state.team);
     state.ratio = RATIOS[d.ratio] ? d.ratio : (state.mode === "long" ? "16:9" : "9:16");
     state.cfg.shape = SHAPE_NAME[d.cfg && d.cfg.shape] ? d.cfg.shape : "arch";
     state.cfg.strength = clampNum(d.cfg && d.cfg.strength, 0, 100);
@@ -3935,7 +4091,7 @@
       });
     }
     if (!state.text.script && !state.scenes.some(function(s){ return (s.sub || "").trim(); })){
-      state.text.script = (state.mode === "long") ? LONG_SAMPLE : DEFAULT_TEXT.script;
+      state.text.script = defaultTextForMode(state.mode, state.team).script;
     }
     if (state.mode === "long" && state.scenes.length > 12) state.scenes = state.scenes.slice(0, 12);
     return true;
@@ -3973,7 +4129,7 @@
     voices:null, voicesLoading:false, busy:false, gmBusy:false,
     lastSec:0, sampleUrl:"", wavUrl:"", stateErr:"", stateDetail:"", filter:"all", stale:false,
     sampleBusy:false, sampleBlob:"", mp3Busy:false, mp3Url:"", srt:"",
-    proxy:{ connected:false, checking:false, checked:false, plan:"", err:"", lastMs:0 }
+    proxy:{ connected:false, checking:false, checked:false, pending:true, plan:"", err:"", lastMs:0 }
   };
 
   function lsGet(k){ try { return localStorage.getItem(k) || ""; } catch (e){ return ""; } }
@@ -4045,6 +4201,8 @@
   }
 
   function apiStatus(){ return { typecast: !!API.proxy.connected, gemini: !!lsGet(K_GM) }; }
+  /* 확인 중(처음 health 응답 전 포함) — 이때는 '미연결'을 보이지 않는다 */
+  function proxyPending(){ return !!(API.proxy.checking || API.proxy.pending); }
 
   function syncApiUI(){
     var st = apiStatus(), n = (st.typecast ? 1 : 0) + (st.gemini ? 1 : 0);
@@ -4052,13 +4210,14 @@
     var dot = $("#apiDot");
     if (dot) dot.className = "kdot" + (n === 2 ? " two" : (n ? " one" : ""));
     var ab = $("#apiBtn");
-    if (ab) ab.setAttribute("aria-label", "API 연결 설정 — " + (st.typecast ? "타입캐스트 서버 연결됨" : "타입캐스트 서버 미연결") + ", " + (st.gemini ? "제미나이 연결됨" : "제미나이 미연결"));
+    if (ab) ab.setAttribute("aria-label", "API 연결 설정 — " + (st.typecast ? "타입캐스트 서버 연결됨" : (proxyPending() ? "타입캐스트 서버 연결 확인 중" : "타입캐스트 서버 미연결")) + ", " + (st.gemini ? "제미나이 연결됨" : "제미나이 미연결"));
 
     setText("tcKeyMask", st.typecast
       ? "서버 연결됨 · " + (API.proxy.plan || "Lite") + " · 응답 " + (API.proxy.lastMs ? API.proxy.lastMs + "ms" : "정상")
-      : (API.proxy.checking ? "서버 연결 확인 중…" : "서버에 연결하지 못했습니다 — ‘연결 확인’을 눌러 주세요"));
+      : (proxyPending() ? "서버 연결 확인 중…" : "서버에 연결하지 못했습니다 — ‘연결 확인’을 눌러 주세요"));
     setText("gmKeyMask", st.gemini ? "저장됨 · " + maskKey(lsGet(K_GM)) + " (" + lsGet(K_GM).length + "자)" : "저장된 키 없음");
-    if (!API.proxy.checking) setBadge("tcBadge", st.typecast ? "서버 연결됨" : "미연결", st.typecast ? "ok" : (API.proxy.checked ? "err" : "wait"));
+    if (!proxyPending()) setBadge("tcBadge", st.typecast ? "서버 연결됨" : "미연결", st.typecast ? "ok" : (API.proxy.checked ? "err" : "wait"));
+    else setBadge("tcBadge", "확인 중…", "wait");
     if (!API.gmTesting) setBadge("gmBadge", st.gemini ? "키 저장됨" : "미연결", st.gemini ? "ok" : "");
 
     /* v1.2 — Google Picker 개발자 키(선택) */
@@ -4089,9 +4248,11 @@
     var sb = $("#tcSample");
     if (sb) sb.disabled = !st.typecast || !state.cfg.voice.id || API.sampleBusy || API.busy;
 
-    if (!API.proxy.checking) setHead(st.typecast ? "타입캐스트 연결됨" : "타입캐스트 미연결", st.typecast ? "on" : (API.proxy.checked ? "err" : "wait"));
+    /* v3.0.1 — 확인이 끝나기 전에는 '미연결'을 보이지 않고 '연결 확인 중…'을 유지한다 */
+    if (proxyPending()) setHead("타입캐스트 연결 확인 중…", "wait");
+    else setHead(st.typecast ? "타입캐스트 연결됨" : "타입캐스트 미연결", st.typecast ? "on" : (API.proxy.checked ? "err" : "wait"));
 
-    if (!API.busy && !API.voicesLoading && !API.sampleBusy && !API.proxy.checking){
+    if (!API.busy && !API.voicesLoading && !API.sampleBusy && !proxyPending()){
       if (API.stateErr) setTcState(API.stateErr, "err");
       else if (!st.typecast) setTcState(API.proxy.checked ? "서버 연결 실패 · ‘🔌 서버 연결 확인’을 눌러 주세요" : "서버 연결 확인 중…", API.proxy.checked ? "err" : "");
       else if (API.stale && API.lastSec) setTcState("서버 연결됨 · 대본이 바뀌었습니다 — 성우 음성 다시 만들기", "warn");
@@ -4194,7 +4355,8 @@
     var o = opt || {};
     if (API.proxy.checking) return API.proxy.connected;
     API.proxy.checking = true;
-    if (!o.silent){ setBadge("tcBadge", "확인 중…", "wait"); setHead("타입캐스트 확인 중…", "wait"); setTcState("서버 연결 확인 중…"); }
+    API.proxy.pending = true;
+    if (!o.silent){ setBadge("tcBadge", "확인 중…", "wait"); setHead("타입캐스트 연결 확인 중…", "wait"); setTcState("서버 연결 확인 중…"); }
     var ok = false, t0 = Date.now();
     try {
       var d = await proxyGetJSON(TC_PROXY_HEALTH + "&t=" + t0, 20000);
@@ -4214,6 +4376,7 @@
       API.proxy.lastMs = 0;
     } finally {
       API.proxy.checking = false;
+      API.proxy.pending = false;
       API.proxy.checked = true;
       syncApiUI();
     }
@@ -5612,6 +5775,7 @@
   var restored = false;
   function init(){
     restored = loadState();
+    syncTeamScope();          /* v3.0.1 — 저장된 팀을 꼬리말·팀 상자에 바로 반영(깜빡임 없이) */
     syncTextInputs();
     buildNav();
     buildSceneList();
@@ -5675,6 +5839,8 @@
         : "저장해 둔 프로젝트를 그대로 열었습니다 — 사진·성우 음성·BGM까지 이 브라우저에서 되살립니다.";
     }
     updateFormatNotice();
+    /* v3.0.1 — 그 팀에 프로젝트가 없으면 팀별 예시 프로젝트를 하나 만들어 목록에 바로 보이게 한다 */
+    ensureTeamStarterProject();
     /* v1.3 — 열자마자 서버 프록시 health 확인 → 연결되면 보이스 목록까지 미리 받아 둔다 */
     proxyHealth({ silent: true });
   }
@@ -5733,6 +5899,17 @@
         }),
         projects: projList().map(function(p){ return { id:p.id, name:p.name, team:(p.team || "A"), mode:p.mode || "short", scenes:p.scenesTotal || 0, batch:!!p.batch }; }),
         currentProject: PROJ.id,
+        /* v3.0.1 — 4팀 전환·꼬리말·타입캐스트 첫 상태 검증용(읽기) */
+        teamScope: {
+          name: TEAMS[state.team], store: "team_" + state.team, count: teamProjCount(state.team),
+          text: $("#teamScope") ? $("#teamScope").textContent.replace(/\s+/g, " ").trim() : "",
+          listText: $("#projTeamNote") ? $("#projTeamNote").textContent.replace(/\s+/g, " ").trim() : "",
+          strip: $all("#teamStrip button").map(function(b){ return { team: b.getAttribute("data-strip-team"), text: b.textContent.replace(/\s+/g, " ").trim(), on: b.classList.contains("on") }; })
+        },
+        footerTeam: $("#footTeam") ? $("#footTeam").textContent.trim() : "",
+        footerText: $("footer.foot") ? $("footer.foot").querySelector("span").textContent.replace(/\s+/g, " ").trim() : "",
+        tcHead: $("#tcHead") ? { text: $("#tcHeadText").textContent.trim(), cls: $("#tcHead").className, badge: $("#tcBadge") ? $("#tcBadge").textContent.trim() : "" } : null,
+        proxy: { connected: !!API.proxy.connected, checking: !!API.proxy.checking, checked: !!API.proxy.checked, pending: !!API.proxy.pending },
         batch: {
           running: BATCH.running, mode: BATCH.mode, count: BATCH.items.length, ok: batchOkItems().length,
           items: BATCH.items.map(function(it){ return { topic:it.topic, status:it.status, err:it.err || "", projId:it.projId, title:it.title, chars:it.chars, voice:it.voice, scenes:it.scenes }; }),
