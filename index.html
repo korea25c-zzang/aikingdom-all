@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.3 (2026-12-11)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.4 (2026-12-11)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
@@ -33,6 +33,10 @@
    - v1.2: 2단계 이미지에 Google 드라이브(Picker) 사진 가져오기. OAuth CLIENT_ID·APP_ID 는 공개 식별자로 상수,
      Client Secret·API 키는 소스에 0. access_token 은 화면 메모리(DRIVE.token)에만 두고 localStorage/sessionStorage 에
      저장하지 않는다. 범위는 drive.readonly · drive.file 두 개만. Picker 개발자 키는 선택 입력(localStorage.google_picker_api_key).
+   - v1.4: 대본을 넣으면 '예상 음성 길이'(공백 제외 1자당 약 0.15초)를 음성 만들기 전에 보여 준다.
+     40초 미만·60초 초과는 경고만 하고 생성을 막지 않는다. 장면 길이는 5~15초 1초 단위로 직접 조절하고,
+     '장면 길이 자동 맞춤'을 끄면(기본) 정한 길이를 지켜 10초 × 5 = 50초를 유지하며 음성이 긴 장면만 늘린다.
+     기본 예시 대본을 5장면 약 290자(≈44초) 홍보 대본으로 교체했다.
    - robots.txt(Disallow: /) + meta robots(noindex)
   ============================================================================
 -->
@@ -320,6 +324,13 @@
   .srow .srlab{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin:4px 0 3px;letter-spacing:.04em}
   .srow textarea.narr{min-height:38px;background:#0B111B;border-style:dashed}
   .srow .moodline{margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+  /* v1.4 — 예상 음성 길이 · 40/60초 경고 · 장면 길이 자동 맞춤 */
+  .estline{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+  .estline b{font-size:13px;font-weight:900;color:var(--mint)}
+  .estline span{font-weight:700;color:var(--muted)}
+  .estline.scenes{font-size:11.5px;color:var(--muted)}
+  .lenwarn{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);color:var(--gold);font-size:12px;font-weight:800;line-height:1.5}
+  .srow .sctl .est{color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
   .srow .moodline b{color:var(--purple);font-weight:800}
 
   footer.foot{margin-top:22px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -395,7 +406,7 @@
       </span>
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
-    <span class="ver" id="verTag">v1.3</span>
+    <span class="ver" id="verTag">v1.4</span>
     <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
       <button type="button" class="lnk key" id="apiBtn" aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
@@ -456,8 +467,11 @@
         <input class="inp" id="topic" type="text" autocomplete="off" placeholder="예) 12월 매장 홍보">
         <label class="fl" for="script">대본 <span class="cnt" id="scriptCnt">0자</span></label>
         <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 5장면에 고르게 나눕니다."></textarea>
+        <p class="estline" id="voiceEst">예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.</p>
+        <p class="estline scenes" id="sceneEst" hidden></p>
+        <p class="lenwarn" id="lenWarn" role="status" aria-live="polite" hidden></p>
         <div class="row"><button type="button" class="btn primary" id="splitBtn">장면 나누기 (5장면 · 50초)</button></div>
-        <p class="hint" id="splitNote">문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 8~12초 길이를 고칠 수 있습니다.</p>
+        <p class="hint" id="splitNote">문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다.</p>
 
         <div class="aibox">
           <div class="ah">✨ AI 대본·5장면 자동 생성<span class="badge2" id="aiBadge">키 미연결</span></div>
@@ -472,7 +486,9 @@
         <input class="inp" id="price" type="text" autocomplete="off" placeholder="예) 오늘만 9,900원부터">
         <label class="fl" for="tagline">한 줄 문구</label>
         <input class="inp" id="tagline" type="text" autocomplete="off" placeholder="예) 촛불 하나로 방의 공기가 달라집니다">
-        <div class="notebox gray"><b>장면 5개 · 자막/시간 조절</b><br>아래에서 장면별 <b>자막</b>·<b>성우가 읽을 말</b>·<b>길이</b>를 직접 고칠 수 있습니다.</div>
+        <div class="notebox gray"><b>장면 5개 · 자막/시간 조절</b><br>아래에서 장면별 <b>자막</b>·<b>성우가 읽을 말</b>·<b>길이</b>(5~15초 · 1초 단위)를 직접 고칠 수 있습니다.</div>
+        <div class="swrow"><span>장면 길이 자동 맞춤</span><label class="switch"><input type="checkbox" id="swFit" aria-label="장면 길이 자동 맞춤"><span class="tr"></span><span class="kn"></span></label></div>
+        <p class="hint" id="fitNote">꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남는 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.</p>
         <div class="scenelist" id="sceneList"></div>
       </section>
 
@@ -596,7 +612,7 @@
           키는 <b>서버(Google Apps Script)에만</b> 있어 기기마다 키를 넣을 필요가 없습니다.
           이 화면은 서버의 <b>Lite 구독(월 200,000 크레딧)</b>으로 동작하며, 만든 글자 수만큼 크레딧이 차감됩니다.
           장면마다 나레이션을 실제 성우 음성으로 만들어 <b>오디오 믹서(성우 트랙)</b>에 넣고,
-          <b>장면 길이와 SRT 자막</b>을 실제 음성 길이에 맞춰 다시 배분합니다.
+          <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 주고, 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 다시 배분합니다.
           Lite(유료) 구독 음성이라 <b>상업적 이용이 가능</b>합니다(무료 범위 음성은 출처 표기가 필요합니다).</p>
         </div>
       </section>
@@ -659,7 +675,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.3 · B.기획실 · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v1.4 · B.기획실 · 2026.12.11</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -739,7 +755,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "1.3";
+  var VERSION = "1.4";
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -780,11 +796,13 @@
 
   var DEFAULT_TEXT = {
     topic: "12월 매장 홍보 (예시)",
-    script: "12월의 밤, 문을 열면 촛불이 먼저 반깁니다.\n천연 콩왁스와 향료만 골라 담았습니다.\n타는 내내 은은하고, 연기는 없습니다.\n오늘 주문하면 바로 보내 드립니다.\n12월, 우리 가게에서 만나요.",
+    script: "12월의 밤, 문을 열면 촛불 하나가 먼저 반깁니다. 은은한 향이 발끝에서부터 방 안 가득 번지고, 하루의 피로가 스르르 천천히 녹아내립니다.\n천연 콩왁스에 향료를 하나씩 골라 담았습니다. 타는 내내 맑고 연기 없이 은은하게 퍼져서, 작은 방에서도 향기가 오래오래 남습니다.\n창가 자리에는 겨울 한정 세트를 놓았고, 선물 포장은 말씀만 하시면 무료로 예쁘게 해 드립니다. 연말 선물로도 참 좋은 선택이 될 것입니다.\n오늘만 9,900원부터 시작합니다. 재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있으니, 오늘 한 번 꼭 들러 주시면 좋겠습니다.\n12월, 문을 여는 밤에 우리 가게에서 따뜻한 촛불 하나 만나 가세요. 오늘 하루만 9,900원부터, 문 열어 두고 기다리고 있겠습니다.",
     title: "12월, 문을 여는 밤",
     price: "오늘만 9,900원부터",
     tagline: "촛불 하나로 방의 공기가 달라집니다"
   };
+  /* v1.3까지의 예시 대본 — 이 기기에 저장된 옛 기본값을 v1.4 예시로 한 번만 바꾸기 위한 대조용 */
+  var OLD_DEFAULT_SCRIPT = "12월의 밤, 문을 열면 촛불이 먼저 반깁니다.\n천연 콩왁스와 향료만 골라 담았습니다.\n타는 내내 은은하고, 연기는 없습니다.\n오늘 주문하면 바로 보내 드립니다.\n12월, 우리 가게에서 만나요.";
 
   var state = {
     step: 1,
@@ -793,6 +811,7 @@
     scenes: [],
     cfg: { shape:"arch", strength:80, voice:{ id:"", eng:"", name:"", model:"ssfm-v30", emotion:"normal", speed:1, gender:"", age:"", uses:[] } },
     safe: true,
+    fit: false,                 /* v1.4 — 장면 길이 자동 맞춤 (기본 끄기: 정한 길이 유지) */
     audio: { voiceVol:100, bgmVol:35, loop:true, duck:true, fade:true, monitor:true },
     scene: 0
   };
@@ -862,6 +881,57 @@
       acc += d;
     }
     return { i:0, scene: state.scenes[0], p:0, start:0, dur: state.scenes[0] ? state.scenes[0].dur : 10 };
+  }
+
+  /* ── v1.4 — 예상 음성 길이 (공백 제외 1자당 약 0.15초 · 300자 ≈ 45초) ── */
+  var EST_PER_CHAR = 0.15;
+  function nsLen(t){ return String(t == null ? "" : t).replace(/\s/g, "").length; }
+  function estSecOf(chars){ return Math.round(chars * EST_PER_CHAR); }
+  function estimateInfo(){
+    var chars = nsLen(state.text.script);
+    var sec = estSecOf(chars);
+    var narrChars = 0;
+    var scenes = state.scenes.map(function(sc){ var n = nsLen(sceneText(sc)); narrChars += n; return estSecOf(n); });
+    return {
+      chars: chars, sec: sec,
+      narrChars: narrChars, narrSec: estSecOf(narrChars),
+      scenes: scenes,
+      short: chars > 0 && sec < 40,
+      long: chars > 0 && sec > 60
+    };
+  }
+  /* 대본·나레이션·장면 길이가 바뀔 때마다 미리 보여준다 (음성 만들기 전) */
+  function updateEstimate(){
+    var e = estimateInfo();
+    var el = $("#voiceEst");
+    if (el){
+      el.innerHTML = e.chars
+        ? "🎙️ 예상 음성 길이 <b>약 " + e.sec + "초</b> <span>· 대본 " + e.chars + "자(공백 제외) 기준 1자당 약 " + EST_PER_CHAR + "초</span>"
+        : "예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.";
+    }
+    var se = $("#sceneEst");
+    if (se){
+      var has = e.narrChars > 0 && state.scenes.length === 5;
+      se.hidden = !has;
+      if (has){
+        se.textContent = "장면당 예상 — " + state.scenes.map(function(sc, i){
+          return (i + 1) + "장면 " + estSecOf(nsLen(sceneText(sc))) + "초";
+        }).join(" · ") + " (합 약 " + e.narrSec + "초)";
+      }
+    }
+    $all("[data-est]").forEach(function(el){
+      var i = Number(el.getAttribute("data-est"));
+      var sc = state.scenes[i];
+      el.textContent = sc ? "약 " + estSecOf(nsLen(sceneText(sc))) + "초" : "";
+    });
+    var w = $("#lenWarn");
+    if (w){
+      w.hidden = !(e.short || e.long);
+      w.textContent = e.short
+        ? "대본이 짧아요. 40~60초 영상을 만들려면 대본을 약 300자 이상으로 늘려주세요"
+        : (e.long ? "대본이 길어요. 60초를 넘으면 장면을 나누거나 대본을 줄여주세요" : "");
+    }
+    return e;
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1974,8 +2044,9 @@
       line = line.trim();
       if (!line) return;
       if (line.length <= 34){ out.push(line); return; }
-      var parts = line.match(/[^.!?。？！,]+[.!?。？！]?/g) || [line];
-      parts.forEach(function(p){ p = p.trim(); if (p) out.push(p); });
+      var safe = line.replace(/(\d),(?=\d)/g, "$1\uE000");   /* 9,900 같은 숫자 쉼표에서는 나누지 않는다 */
+      var parts = safe.match(/[^.!?。？！,]+[.!?。？！]?/g) || [line];
+      parts.forEach(function(p){ p = p.trim().replace(/\uE000/g, ","); if (p) out.push(p); });
     });
     return out;
   }
@@ -2010,7 +2081,9 @@
   function doSplit(silent){
     var sents = splitSentences(state.text.script);
     if (!sents.length){ toast("대본이 비어 있습니다. 대본을 먼저 넣어 주세요."); return false; }
-    var five = balanceToFive(sents);
+    /* v1.4 — 대본을 5줄로 적어 두면 그 5줄을 그대로 5장면으로 쓴다(장면당 글자 수를 지키기 위해) */
+    var lines = String(state.text.script || "").replace(/\r/g, "").split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
+    var five = (lines.length === 5) ? lines.slice() : balanceToFive(sents);
     state.scenes.forEach(function(sc, i){
       sc.sub = five[i] || "";
       sc.narr = "";
@@ -2020,6 +2093,7 @@
     refreshAll();
     syncCredit();
     setText("splitNote", "대본을 5장면(각 10초 · 총 50초)으로 나눴습니다. 장면별 자막과 길이를 고칠 수 있습니다.");
+    updateEstimate();
     if (!silent) toast("5장면으로 나눴습니다 — 총 50초");
     return true;
   }
@@ -2079,8 +2153,9 @@
         '<textarea class="inp narr" id="narr' + i + '" data-narr="' + i + '" rows="1" aria-label="장면 ' + (i+1) + ' 나레이션"></textarea>' +
         '<p class="moodline" data-moodline="' + i + '" hidden></p>' +
         '<div class="sctl"><label for="dur' + i + '">길이</label>' +
-        '<input id="dur' + i + '" type="range" min="2" max="20" step="0.5" data-dur="' + i + '" aria-label="장면 ' + (i+1) + ' 길이">' +
-        '<output data-durout="' + i + '">10초</output></div></div>';
+        '<input id="dur' + i + '" type="range" min="5" max="15" step="1" data-dur="' + i + '" aria-label="장면 ' + (i+1) + ' 길이 (5~15초)">' +
+        '<output data-durout="' + i + '">10초</output>' +
+        '<span class="est" data-est="' + i + '">약 0초</span></div></div>';
       host.appendChild(row);
     });
     $all("[data-sub]").forEach(function(el){
@@ -2089,6 +2164,7 @@
         state.scenes[i].sub = el.value;
         if (!play.active && !rec.active) renderIdle();
         syncCredit();
+        updateEstimate();
         markVoiceStale();
         saveState();
       });
@@ -2098,6 +2174,7 @@
         var i = Number(el.getAttribute("data-narr"));
         state.scenes[i].narr = el.value;
         syncCredit();
+        updateEstimate();
         markVoiceStale();
         saveState();
       });
@@ -2105,8 +2182,8 @@
     $all("[data-dur]").forEach(function(el){
       el.addEventListener("input", function(){
         var i = Number(el.getAttribute("data-dur"));
-        state.scenes[i].dur = Number(el.value);
-        el.parentNode.querySelector("[data-durout]").textContent = Number(el.value).toFixed(1) + "초";
+        state.scenes[i].dur = clampNum(Math.round(Number(el.value)), 5, 15);   /* v1.4 — 5~15초 · 1초 단위 */
+        el.parentNode.querySelector("[data-durout]").textContent = state.scenes[i].dur + "초";
         updateTotals();
         if (!play.active && !rec.active) renderIdle();
         saveState();
@@ -2131,10 +2208,13 @@
     });
     $all("[data-dur]").forEach(function(el){
       var i = Number(el.getAttribute("data-dur"));
-      el.value = String(state.scenes[i].dur);
+      var d = clampNum(Math.round(Number(state.scenes[i].dur) || 10), 5, 30);
+      el.max = String(Math.max(15, d));
+      el.value = String(d);
       var out = el.parentNode.querySelector("[data-durout]");
-      if (out) out.textContent = Number(state.scenes[i].dur).toFixed(1) + "초";
+      if (out) out.textContent = d + "초";
     });
+    updateEstimate();
   }
 
   function escHtml(s){
@@ -2304,6 +2384,7 @@
     renderIdle();
     refreshThumbs();
     updateFormatNotice();
+    updateEstimate();
   }
 
   /* 3단계 모션 */
@@ -2401,6 +2482,7 @@
       state.text[key] = el.value;
       if (key === "script"){
         setText("scriptCnt", el.value.replace(/\s/g, "").length + "자");
+        updateEstimate();
       }
       if (!play.active && !rec.active) renderIdle();
       saveState();
@@ -2428,6 +2510,15 @@
     $("#price").value = state.text.price;
     $("#tagline").value = state.text.tagline;
     setText("scriptCnt", String(state.text.script || "").replace(/\s/g, "").length + "자");
+    updateEstimate();
+  }
+
+  function reflectFit(){
+    var sw = $("#swFit");
+    if (sw) sw.checked = !!state.fit;
+    setText("fitNote", state.fit
+      ? "켜짐 — 음성을 만들면 장면 길이가 음성 길이에 맞춰 다시 나뉩니다(총 길이가 바뀔 수 있습니다)."
+      : "꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남은 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.");
   }
 
   function reflectAudioSwitches(){
@@ -2454,6 +2545,20 @@
     });
 
     $("#splitBtn").addEventListener("click", function(){ doSplit(false); });
+
+    /* v1.4 — 장면 길이 자동 맞춤 토글 (기본 꺼짐 = 정한 장면 길이 유지) */
+    var swf = $("#swFit");
+    if (swf){
+      swf.checked = !!state.fit;
+      swf.addEventListener("change", function(){
+        state.fit = !!swf.checked;
+        reflectFit();
+        saveState();
+        toast(state.fit
+          ? "장면 길이 자동 맞춤 켬 — 음성을 만들면 장면 길이가 음성에 맞춰 다시 나뉩니다."
+          : "장면 길이 자동 맞춤 끔 — 정한 장면 길이(기본 10초 × 5 = 50초)를 그대로 지킵니다.");
+      });
+    }
 
     bindSeg("#ratioSeg", "data-ratio", function(v){
       state.ratio = v;
@@ -2568,7 +2673,7 @@
           state.scenes[i].sub = c.text;
           if (isFinite(c.start) && isFinite(c.end)){
             var d = c.end - c.start;
-            state.scenes[i].dur = clampNum(Math.round(d * 2) / 2, 8, 12);
+            state.scenes[i].dur = clampNum(Math.round(d), 5, 15);
           }
         });
         syncSceneInputs();
@@ -2673,7 +2778,7 @@
     saveTimer = setTimeout(function(){
       try {
         localStorage.setItem("akAllState_v10", JSON.stringify({
-          ratio: state.ratio, text: state.text, cfg: state.cfg, safe: state.safe, audio: state.audio,
+          ratio: state.ratio, text: state.text, cfg: state.cfg, safe: state.safe, fit: !!state.fit, audio: state.audio,
           scenes: state.scenes.map(function(s){ return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, seed:s.seed, variant:s.variant }; })
         }));
       } catch (e){}
@@ -2704,6 +2809,9 @@
     if (!state.text.title && !state.text.script){
       state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
     }
+    /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 50초 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
+    var oldExample = (state.text.script === OLD_DEFAULT_SCRIPT);
+    if (oldExample) state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
     state.ratio = RATIOS[d.ratio] ? d.ratio : "9:16";
     state.cfg.shape = SHAPE_NAME[d.cfg && d.cfg.shape] ? d.cfg.shape : "arch";
     state.cfg.strength = clampNum(d.cfg && d.cfg.strength, 0, 100);
@@ -2719,6 +2827,7 @@
       };
     }
     state.safe = d.safe !== false;
+    state.fit = d.fit === true;                 /* v1.4 — 기본 꺼짐(정한 장면 길이 유지) */
     if (d.audio){
       state.audio.bgmVol = clampNum(d.audio.bgmVol, 0, 100);
       state.audio.duck = d.audio.duck !== false;
@@ -2726,12 +2835,12 @@
       state.audio.monitor = d.audio.monitor !== false;
     }
     state.scenes = defaultScenes();
-    if (d.scenes && d.scenes.length === 5){
+    if (d.scenes && d.scenes.length === 5 && !oldExample){
       d.scenes.forEach(function(s, i){
         state.scenes[i].sub = s.sub || "";
         state.scenes[i].narr = s.narr || "";
         state.scenes[i].mood = s.mood || "";
-        state.scenes[i].dur = clampNum(s.dur, 2, 20);
+        state.scenes[i].dur = clampNum(Math.round(s.dur), 5, 30);   /* v1.4 — 5~15초 직접 · 음성이 길면 그 장면만 늘어남 */
         state.scenes[i].motion = MOTION_NAME[s.motion] ? s.motion : state.scenes[i].motion;
         state.scenes[i].seed = isFinite(s.seed) ? s.seed : i + 1;
         state.scenes[i].variant = isFinite(s.variant) ? s.variant : 0;
@@ -3269,10 +3378,19 @@
     if (!c) return { voice: 0, track: 0 };
     var vsum = 0;
     parts.forEach(function(b){ if (b) vsum += b.duration; });
+    /* v1.4 — 자동 맞춤 끄기(기본): 정한 장면 길이를 지키고 음성이 긴 장면만 늘린다.
+       켜기: 기존처럼 장면 길이를 음성에 맞춰 다시 배분한다. */
+    var fitMode = !!state.fit, extScenes = [];
     state.scenes.forEach(function(sc, i){
       var b = parts[i];
-      if (b && b.duration > 0.05){
-        sc.dur = clampNum(Math.ceil((b.duration + 0.25) * 10) / 10, 1, 30);
+      if (!b || !(b.duration > 0.05)) return;
+      var need = Math.ceil((b.duration + 0.25) * 10) / 10;
+      var cur = Number(sc.dur) || 10;
+      if (fitMode){
+        sc.dur = clampNum(need, 1, 30);
+      } else if (need > cur){          /* 음성이 그 장면보다 길면 그 장면만 길게 */
+        sc.dur = clampNum(Math.ceil(need), 5, 30);
+        extScenes.push(i + 1);
       }
     });
     var total = totalSec();
@@ -3315,11 +3433,16 @@
     var ln = $("#tcLenNote");
     if (ln){
       ln.hidden = false;
+      var durNote = fitMode
+        ? "5장면 길이와 SRT 자막을 이 길이에 맞췄습니다."
+        : (extScenes.length
+            ? extScenes.join("·") + "장면만 음성에 맞춰 늘렸고 나머지는 그대로입니다(총 " + fmtSec(totalSec()) + ")."
+            : "장면 길이는 그대로 두었습니다(총 " + fmtSec(totalSec()) + "). 남는 시간은 마지막 화면과 BGM이 채웁니다.");
       if (vsum < 32) ln.textContent = "음성 " + fmtSec(vsum) + " — 40~60초보다 짧습니다. 나레이션을 조금 더 쓰거나 속도를 0.9배로 낮춰 다시 만들어 보세요.";
       else if (vsum > 62) ln.textContent = "음성 " + fmtSec(vsum) + " — 60초를 넘습니다. 나레이션을 줄이거나 속도를 1.1배로 올려 보세요.";
-      else ln.textContent = "음성 " + fmtSec(vsum) + " — 5장면 길이와 SRT 자막을 이 길이에 맞췄습니다.";
+      else ln.textContent = "음성 " + fmtSec(vsum) + " — " + durNote;
     }
-    return { voice: vsum, track: out.duration };
+    return { voice: vsum, track: out.duration, fit: fitMode, extended: extScenes };
   }
 
   async function makeVoice(){
@@ -3369,7 +3492,9 @@
         setText("srtMeta", "성우 " + fmtSec(res.voice) + " 기준 자막 " + cues + "개 준비 · ‘SRT 받기’로 내려받으세요");
       }
       setTcState("서버 연결됨 · 음성 " + fmtSec(res.voice) + " · " + done + "장면", "ok");
-      toast("성우 음성 " + fmtSec(res.voice) + " — 오디오 믹서(성우 트랙)에 넣고 장면 길이·SRT를 음성에 맞췄습니다.");
+      toast("성우 음성 " + fmtSec(res.voice) + " — " + (res.fit
+        ? "오디오 믹서(성우 트랙)에 넣고 장면 길이·SRT를 음성에 맞췄습니다."
+        : "오디오 믹서(성우 트랙)에 넣었습니다. 장면 길이는 그대로(총 " + fmtSec(totalSec()) + ")입니다."));
     } catch (e){
       failMsg = netMsg(e) || "음성을 만들지 못했습니다.";
       API.stateErr = MSG_MAKE_FAIL;
@@ -3606,7 +3731,7 @@
     state.text.script = String(d.script || narrs.filter(Boolean).join("\n")).trim();
     var w = narrs.map(function(t){ return Math.max(1, t.replace(/\s/g, "").length); });
     var sum = w.reduce(function(a, b){ return a + b; }, 0) || 1;
-    state.scenes.forEach(function(s, k){ s.dur = clampNum(Math.round(50 * w[k] / sum * 2) / 2, 6, 14); });
+    state.scenes.forEach(function(s, k){ s.dur = clampNum(Math.round(50 * w[k] / sum), 5, 15); });   /* v1.4 — 1초 단위 5~15초 */
     syncTextInputs();
     syncSceneInputs();
     refreshAll();
@@ -4020,6 +4145,7 @@
     bindApi();
     bindDrive();
     reflectAudioSwitches();
+    reflectFit();
     syncSceneInputs();
     $all("#ratioSeg button").forEach(function(b){
       var on = b.getAttribute("data-ratio") === state.ratio;
@@ -4072,6 +4198,7 @@
           return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, bg:(s.img ? "photo" : "mood"), seed:s.seed, variant:s.variant };
         }),
         text: state.text, shape: state.cfg.shape, strength: state.cfg.strength, safe: state.safe,
+        fit: !!state.fit, estimate: estimateInfo(),
         audio: {
           supported: audioSupported(), hasVoice: !!AU.voiceBuf, hasBgm: !!AU.bgmBuf,
           voiceName: AU.voiceName, bgmName: AU.bgmName,
@@ -4132,6 +4259,8 @@
     play: startPlay,
     stop: function(){ stopPlay(); renderIdle(); },
     split: function(){ return doSplit(false); },
+    estimate: estimateInfo,
+    setFit: function(on){ state.fit = !!on; reflectFit(); saveState(); return state.fit; },
     visualHash: function(){
       var d = draftDims();
       var cv = document.createElement("canvas");
