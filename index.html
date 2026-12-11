@@ -348,6 +348,12 @@
   .estline span{font-weight:700;color:var(--muted)}
   .estline.scenes{font-size:11.5px;color:var(--muted)}
   .lenwarn{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);color:var(--gold);font-size:12px;font-weight:800;line-height:1.5}
+  .fitbox{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.13),rgba(79,255,208,.04));border:1px solid rgba(79,255,208,.55);color:var(--ink-soft);font-size:12.5px;line-height:1.6}
+  .fitbox .fh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .fitbox .fh b{color:var(--mint);font-size:13.5px;font-weight:900}
+  .fitbox .fh .tag{padding:2px 8px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.5);color:var(--gold);font-size:11px;font-weight:900;white-space:nowrap}
+  .fitbox p{margin:6px 0 8px}
+  .fitbox .hintline{margin:6px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
   .srow .sctl .est{color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
   .srow .moodline b{color:var(--purple);font-weight:800}
 
@@ -605,8 +611,9 @@
         </div>
         <p class="hint" id="modeNote">숏폼은 5장면 × 10초 = 50초입니다. 롱폼을 고르면 11장면 × 10초 = 110초로 바뀌고 비율도 <b>16:9</b>가 기본이 됩니다(9:16으로 바꿀 수 있습니다).</p>
 
-        <label class="fl" for="topic">주제</label>
+        <label class="fl" for="topic">주제 <span class="cnt" id="topicTag">프로젝트 이름으로 저장</span></label>
         <input class="inp" id="topic" type="text" autocomplete="off" placeholder="예) 12월 매장 홍보">
+        <p class="hint" id="topicNote" style="margin:5px 0 8px">이 주제가 <b>프로젝트 이름</b>(목록·5호 상황판 기록)이 됩니다. 예시 그대로 두면 <b>제목·대본·내보내기</b>에 맞춰 팀 이름과 함께 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.</p>
         <label class="fl" for="script">대본 <span class="cnt" id="scriptCnt">0자</span></label>
         <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 장면 수만큼 고르게 나뉩니다."></textarea>
         <p class="estline" id="voiceEst">예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.</p>
@@ -792,6 +799,12 @@
             <div class="pm"><span id="tcPlayerMeta"></span><a class="btn sm ghost" id="tcWavDl" download="aikingdom_voice.wav" href="#">WAV 내려받기</a></div>
           </div>
           <p class="hint" id="tcLenNote" hidden></p>
+          <div class="fitbox" id="tcFitBox" hidden>
+            <div class="fh"><b id="tcFitTitle">성우 음성 0초 · 장면 총 0초</b><span class="tag" id="tcFitTag">무음 0초</span></div>
+            <p id="tcFitText">음성이 장면 총 길이보다 많이 짧아 뒤쪽이 무음 화면으로 남습니다.</p>
+            <div class="row"><button type="button" class="btn sm gold" id="tcFitBtn">음성 길이에 맞춰 장면 줄이기</button></div>
+            <p class="hintline" id="tcFitHint">음성 길이에 맞춰 장면을 다시 배분합니다 — 나레이션이 있는 장면은 그 말이 잘리지 않을 만큼만 남기고, 없는 장면은 짧게 줄입니다.</p>
+          </div>
           <p class="hint" id="tcNote"><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 범위 기준(글자당 1크레딧).
           키는 <b>서버(Google Apps Script)에만</b> 있어 기기마다 키를 넣을 필요가 없습니다.
           이 화면은 서버의 <b>Lite 구독(월 200,000 크레딧)</b>으로 동작하며, 만든 글자 수만큼 크레딧이 차감됩니다.
@@ -1131,12 +1144,71 @@
   function defaultTextForMode(m, team){
     var t = TEAMS[team] ? team : "A";
     var st = TEAM_STARTERS[t] && TEAM_STARTERS[t][m === "long" ? "long" : "short"];
-    if (st) return JSON.parse(JSON.stringify(st));
+    if (st){ var o = JSON.parse(JSON.stringify(st)); o.topicAuto = true; return o; }
     if (m === "long"){
       return { topic:"[A 총괄] 12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
-               title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나" };
+               title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나", topicAuto:true };
     }
-    return JSON.parse(JSON.stringify(DEFAULT_TEXT));
+    var d0 = JSON.parse(JSON.stringify(DEFAULT_TEXT)); d0.topicAuto = true; return d0;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v3.0.5 — 프로젝트 이름(주제)이 예시 그대로면 팀·제목·대본에 맞춰 자동으로 맞춘다.
+     · 사용자가 주제칸을 직접 고친 이름은 건드리지 않는다(topicAuto=false).
+     ══════════════════════════════════════════════════════════ */
+  function sampleTopicMap(){
+    var m = {};
+    m[String(DEFAULT_TEXT.topic || "").trim()] = 1;
+    TEAM_ORDER.forEach(function(t){
+      var s = TEAM_STARTERS[t]; if (!s) return;
+      ["short", "long"].forEach(function(k){ if (s[k] && s[k].topic) m[String(s[k].topic).trim()] = 1; });
+    });
+    m["[A 총괄] 12월 광안리 겨울 홍보 (예시)"] = 1;
+    return m;
+  }
+  function sampleTitleMap(){
+    var m = {};
+    m[String(DEFAULT_TEXT.title || "").trim()] = 1;
+    TEAM_ORDER.forEach(function(t){
+      var s = TEAM_STARTERS[t]; if (!s) return;
+      ["short", "long"].forEach(function(k){ if (s[k] && s[k].title) m[String(s[k].title).trim()] = 1; });
+    });
+    return m;
+  }
+  function clipTopicName(s){
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > 40 ? s.slice(0, 40).trim() + "…" : s;
+  }
+  function autoTopicName(){
+    var team = TEAMS[state.team] ? state.team : "A";
+    var pref = "[" + TEAMS[team] + "] ";
+    var t = String(state.text.title || "").trim();
+    if (t && !sampleTitleMap()[t]) return clipTopicName(pref + t);
+    var sc = String(state.text.script || "").trim();
+    if (sc && !sampleScriptMap()[sc]){
+      var first = sc.replace(/\s+/g, " ").split(/[.!?。！？\n]/)[0].trim();
+      if (first) return clipTopicName(pref + first);
+    }
+    return "";
+  }
+  function topicIsAuto(){
+    var cur = String(state.text.topic || "").trim();
+    if (!cur) return true;
+    if (state.text.topicAuto === true) return true;
+    if (state.text.topicAuto === false) return false;
+    return !!sampleTopicMap()[cur];
+  }
+  /* 1단계 제목 변경 · 장면 나누기 · 생성/내보내기 때 부른다. 바뀌었으면 true. */
+  function syncAutoTopic(){
+    if (!topicIsAuto()) return false;
+    var nt = autoTopicName();
+    var cur = String(state.text.topic || "").trim();
+    if (!nt || nt === cur) return false;
+    state.text.topic = nt;
+    state.text.topicAuto = true;
+    var tp = $("#topic");
+    if (tp && document.activeElement !== tp) tp.value = nt;
+    return true;
   }
 
   var state = {
@@ -1144,8 +1216,10 @@
     ratio: "9:16",
     mode: "short",              /* v3.0 — short(숏폼 5장면 50초) · long(롱폼 11장면 110초) */
     team: "A",                  /* v3.0 — A 총괄 · B 기획 · C 홍보 · D 디자인 */
-    text: { topic:"", script:"", title:"", price:"", tagline:"" },
+    text: { topic:"", script:"", title:"", price:"", tagline:"", topicAuto:true },
     scenes: [],
+    voiceParts: [],            /* v3.0.5 — 마지막으로 만든 성우 음성의 장면별 실제 길이(초) */
+    voiceDurs: [],             /* v3.0.5 — 그 음성 트랙을 붙일 때의 장면 길이(초) */
     cfg: { shape:"arch", strength:80, voice:{ id:"", eng:"", name:"", model:"ssfm-v30", emotion:"normal", speed:1, gender:"", age:"", uses:[] } },
     safe: true,
     fit: false,                 /* v1.4 — 장면 길이 자동 맞춤 (기본 끄기: 정한 길이 유지) */
@@ -2067,10 +2141,15 @@
       st.innerHTML = "준비됨 — " + bits.join(" · ") + ". 미리보기 소리는 " + (AU.set.monitor ? "켜짐" : "꺼짐(저장 영상에는 들어감)") + ".";
     }
     updateFormatNotice();
+    updateVoiceFit();      /* v3.0.5 — 성우 음성을 바꿔도 무음 안내를 다시 계산 */
   }
 
-  function setAudioBuffer(slot, buf, name, blob){
-    if (slot === "voice"){ AU.voiceBuf = buf; AU.voiceName = name; }
+  function setAudioBuffer(slot, buf, name, blob, keepParts){
+    if (slot === "voice"){
+      AU.voiceBuf = buf; AU.voiceName = name;
+      /* v3.0.5 — 직접 올린 음성·테스트 톤이면 장면별 음성 기록을 지운다(자동 맞춤 오계산 방지) */
+      if (!keepParts){ state.voiceParts = []; state.voiceDurs = []; }
+    }
     else { AU.bgmBuf = buf; AU.bgmName = name; }
     syncAudioUI();
     /* v2.0 — 소리 원본도 이 브라우저(IndexedDB)에 저장해 새로고침 뒤 되살린다 */
@@ -2332,6 +2411,7 @@
 
   function startSave(mode){
     if (rec.active) return;
+    syncAutoTopic();                /* v3.0.5 — 내보내기 전에 프로젝트 이름을 제목·대본에 맞춘다 */
     state.saveQual = mode === "final" ? "final" : "draft";
     syncQual();                      /* v2.0 — 480p 초안이면 AI 업스케일을 끈다 */
     if (typeof window.MediaRecorder === "undefined"){
@@ -2594,6 +2674,7 @@
   }
 
   function doSplit(silent){
+    syncAutoTopic();      /* v3.0.5 — 제목·대본으로 프로젝트 이름을 먼저 맞춘다 */
     var sents = splitSentences(state.text.script);
     if (!sents.length){ toast("대본이 비어 있습니다. 대본을 먼저 넣어 주세요."); return false; }
     var n = sceneCount(), tot = n * 10;
@@ -2656,6 +2737,7 @@
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth", block:"start" });
     }
     if (n === 6) refreshHubThumb();   /* v2.0 — 6단계를 열면 이번 편 썸네일을 만든다 */
+    if (n === 4) updateVoiceFit();    /* v3.0.5 — 4단계를 열면 음성 길이·무음 안내를 바로 보여 준다 */
   }
 
   function buildSceneList(){
@@ -2700,7 +2782,8 @@
     $all("[data-dur]").forEach(function(el){
       el.addEventListener("input", function(){
         var i = Number(el.getAttribute("data-dur"));
-        state.scenes[i].dur = clampNum(Math.round(Number(el.value)), 5, 15);   /* v1.4 — 5~15초 · 1초 단위 */
+        var lo = Number(el.min) || 5;
+        state.scenes[i].dur = clampNum(Math.round(Number(el.value)), lo, 15);   /* v1.4 — 5~15초 · 1초 단위(음성 맞춤 장면은 1초부터) */
         el.parentNode.querySelector("[data-durout]").textContent = state.scenes[i].dur + "초";
         updateTotals();
         if (!play.active && !rec.active) renderIdle();
@@ -2726,9 +2809,11 @@
     });
     $all("[data-dur]").forEach(function(el){
       var i = Number(el.getAttribute("data-dur"));
-      var d = clampNum(Math.round(Number(state.scenes[i].dur) || 10), 5, 30);
+      var d = clampNum(Math.round(Number(state.scenes[i].dur) || 10), 1, 30);
+      el.min = String(Math.min(5, d));       /* v3.0.5 — 음성에 맞춰 5초 미만으로 줄인 장면도 그대로 보인다 */
       el.max = String(Math.max(15, d));
       el.value = String(d);
+      el.setAttribute("aria-label", "장면 " + (i + 1) + " 길이 (" + el.min + "~" + el.max + "초)");
       var out = el.parentNode.querySelector("[data-durout]");
       if (out) out.textContent = d + "초";
     });
@@ -2760,6 +2845,7 @@
     });
     updateTimeLabel(sceneStart(state.scene));
     updateFormatNotice();
+    updateVoiceFit();      /* v3.0.5 — 장면 길이가 바뀌면 음성 대비 무음 안내도 다시 계산 */
   }
 
   /* 이미지 카드 */
@@ -3217,6 +3303,8 @@
       mode: state.mode, team: state.team,
       ratio: state.ratio, text: state.text, cfg: state.cfg, safe: state.safe, fit: !!state.fit,
       audio: state.audio, saveQual: state.saveQual, upscale: !!state.upscale, aiImg: state.aiImg, scene: state.scene,
+      voiceParts: (state.voiceParts || []).map(function(x){ return Math.round((Number(x) || 0) * 100) / 100; }),
+      voiceDurs: (state.voiceDurs || []).map(function(x){ return Math.round((Number(x) || 0) * 100) / 100; }),
       scenes: state.scenes.map(function(s){
         return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, seed:s.seed, variant:s.variant,
                  aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", imgPrompt: s.imgPrompt || "", hasImg: !!s.img };
@@ -3375,6 +3463,7 @@
       updateFormatNotice();
       syncCredit();
       refreshAll();
+      updateVoiceFit();      /* v3.0.5 — 되살린 성우 음성과 장면 길이를 비교해 안내 */
       if (PROJ.assetsMiss) toast("저장된 사진 " + PROJ.assetsMiss + "장을 찾지 못했습니다 — 무드 카드로 보여 줍니다.");
     });
   }
@@ -3588,6 +3677,7 @@
     } catch (e){ return false; }
   }
   function hubSend(){
+    syncAutoTopic();                /* v3.0.5 — 상황판 기록 이름을 제목·대본에 맞춘다 */
     var btn = $("#hubSendBtn");
     if (btn) btn.disabled = true;
     setHubStat("", "기록을 준비하는 중…");
@@ -3710,6 +3800,10 @@
     if (!el) return;
     el.addEventListener("input", function(){
       state.text[key] = el.value;
+      /* v3.0.5 — 주제칸을 직접 고치면 그 이름을 그대로 지킨다 */
+      if (key === "topic") state.text.topicAuto = false;
+      /* v3.0.5 — 제목을 바꾸면 (예시 상태였을 때) 프로젝트 이름도 함께 맞춘다 */
+      if (key === "title") syncAutoTopic();
       if (key === "script"){
         setText("scriptCnt", el.value.replace(/\s/g, "").length + "자");
         updateEstimate();
@@ -3790,6 +3884,10 @@
       });
     }
 
+    /* v3.0.5 — 음성 길이에 맞춰 장면 줄이기 (4단계 안내 상자) */
+    var fitBtn = $("#tcFitBtn");
+    if (fitBtn) fitBtn.addEventListener("click", function(){ fitScenesToVoice(); });
+
     bindSeg("#ratioSeg", "data-ratio", function(v){
       state.ratio = v;
       applyCanvasSize();
@@ -3834,7 +3932,7 @@
     });
     $("#voiceTestBtn").addEventListener("click", function(){ makeTestTone("voice"); });
     $("#voiceClear").addEventListener("click", function(){
-      AU.voiceBuf = null; AU.voiceName = ""; syncAudioUI(); dropAsset("voice"); saveState(); toast("성우 음성을 뺐습니다.");
+      AU.voiceBuf = null; AU.voiceName = ""; state.voiceParts = []; state.voiceDurs = []; syncAudioUI(); dropAsset("voice"); saveState(); toast("성우 음성을 뺐습니다.");
     });
     $("#bgmPick").addEventListener("click", function(){ $("#bgmInput").click(); });
     $("#bgmInput").addEventListener("change", function(){
@@ -4058,7 +4156,9 @@
       script: d.text && d.text.script || "",
       title: d.text && d.text.title || "",
       price: d.text && d.text.price || "",
-      tagline: d.text && d.text.tagline || ""
+      tagline: d.text && d.text.tagline || "",
+      /* v3.0.5 — 어느 저장본에도 주제가 예시 그대로면 다음에 자동으로 맞춘다 */
+      topicAuto: (d.text && d.text.topicAuto === true) || !(d.text && d.text.topic) || !!sampleTopicMap()[String((d.text && d.text.topic) || "").trim()]
     };
     if (!state.text.title && !state.text.script){
       state.text = defaultTextForMode(state.mode, state.team);
@@ -4110,7 +4210,7 @@
         state.scenes[i].sub = s.sub || "";
         state.scenes[i].narr = s.narr || "";
         state.scenes[i].mood = s.mood || "";
-        state.scenes[i].dur = clampNum(Math.round(s.dur), 5, 30);   /* v1.4 — 5~15초 직접 · 음성이 길면 그 장면만 늘어남 */
+        state.scenes[i].dur = clampNum(Math.round(s.dur), 1, 30);   /* v3.0.5 — 음성에 맞춰 줄인 장면(1~4초)도 그대로 열린다 */
         state.scenes[i].motion = MOTION_NAME[s.motion] ? s.motion : state.scenes[i].motion;
         state.scenes[i].seed = isFinite(s.seed) ? s.seed : i + 1;
         state.scenes[i].variant = isFinite(s.variant) ? s.variant : 0;
@@ -4126,6 +4226,8 @@
       state.text.script = defaultTextForMode(state.mode, state.team).script;
     }
     if (state.mode === "long" && state.scenes.length > 12) state.scenes = state.scenes.slice(0, 12);
+    if (Array.isArray(d.voiceParts)) state.voiceParts = d.voiceParts.slice(0, state.scenes.length).map(function(x){ return Math.max(0, Number(x) || 0); });
+    if (Array.isArray(d.voiceDurs)) state.voiceDurs = d.voiceDurs.slice(0, state.scenes.length).map(function(x){ return Math.max(0, Number(x) || 0); });
     return true;
   }
 
@@ -4690,6 +4792,9 @@
         extScenes.push(i + 1);
       }
     });
+    /* v3.0.5 — 이 트랙이 어떤 장면 길이에 붙었는지 남긴다(나중에 음성 길이로 줄일 때 기준) */
+    state.voiceParts = state.scenes.map(function(sc, i){ var b = parts[i]; return b && b.duration > 0.05 ? Math.round(b.duration * 100) / 100 : 0; });
+    state.voiceDurs = state.scenes.map(function(sc){ return Math.round((Number(sc.dur) || 0) * 100) / 100; });
     var total = totalSec();
     var len = Math.max(1, Math.round(total * c.sampleRate));
     var out = c.createBuffer(2, len, c.sampleRate);
@@ -4709,7 +4814,7 @@
     var nm = state.cfg.voice.name || "타입캐스트 성우";
     var voiceBlob = null;
     try { voiceBlob = wavBlobOf(out); } catch (e){ voiceBlob = null; }
-    setAudioBuffer("voice", out, nm, voiceBlob);
+    setAudioBuffer("voice", out, nm, voiceBlob, true);
     API.lastSec = vsum;
     API.stale = false;
     syncSceneInputs();
@@ -4741,11 +4846,120 @@
       else if (vsum > 62) ln.textContent = "음성 " + fmtSec(vsum) + " — 60초를 넘습니다. 나레이션을 줄이거나 속도를 1.1배로 올려 보세요.";
       else ln.textContent = "음성 " + fmtSec(vsum) + " — " + durNote;
     }
+    updateVoiceFit();
     return { voice: vsum, track: out.duration, fit: fitMode, extended: extScenes };
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v3.0.5 — 음성 길이 대비 장면 총 길이 안내·원클릭 맞춤
+     · 음성이 장면보다 짧아 무음 화면이 남으면 4단계에 안내 상자를 띄운다.
+     · 버튼 한 번이면 장면 길이를 음성 길이에 맞춰 다시 나누고 성우 트랙도 다시 붙인다.
+     · 음성이 장면보다 길 때 그 장면만 늘리는 기존 동작(롱폼 포함)은 그대로 둔다.
+     ══════════════════════════════════════════════════════════ */
+  function voiceTotalSec(){
+    if (!AU.voiceBuf) return 0;      /* 음성 트랙이 없으면(뺀 상태) 안내하지 않는다 */
+    var v = 0;
+    (state.voiceParts || []).forEach(function(x){ v += Number(x) || 0; });
+    if (v > 0.05) return Math.round(v * 10) / 10;
+    return AU.voiceBuf ? Math.round(AU.voiceBuf.duration * 10) / 10 : 0;
+  }
+  function updateVoiceFit(){
+    var box = $("#tcFitBox");
+    if (!box) return;
+    var v = voiceTotalSec(), t = totalSec();
+    var gap = Math.round((t - v) * 10) / 10;
+    var show = v > 0.5 && gap >= 5;
+    box.hidden = !show;
+    if (!show) return;
+    setText("tcFitTitle", "성우 음성 " + fmtSec(v) + " · 장면 총 " + fmtSec(t));
+    setText("tcFitTag", "무음 " + fmtSec(gap));
+    setText("tcFitText", "음성이 장면보다 " + fmtSec(gap) + " 짧아 뒤쪽이 무음 화면으로 남습니다. 한 번 누르면 장면 길이를 음성 길이(" + fmtSec(v) + ")에 맞춰 다시 배분합니다.");
+    var btn = $("#tcFitBtn"), hint = $("#tcFitHint");
+    var can = !!AU.voiceBuf;
+    if (btn){
+      btn.disabled = !can;
+      btn.textContent = can
+        ? "음성 길이에 맞춰 장면 줄이기 (" + fmtSec(t) + " → " + fmtSec(v) + ")"
+        : "음성을 다시 만든 뒤 맞출 수 있습니다";
+    }
+    if (hint) hint.textContent = can
+      ? "나레이션이 있는 장면은 그 말이 잘리지 않을 만큼만 남기고, 나레이션이 없는 장면은 짧게 줄입니다. 필요하면 장면마다 길이를 다시 고칠 수 있습니다."
+      : "이 브라우저에 성우 음성 파일이 없어 지금은 맞출 수 없습니다 — 4단계에서 성우 음성을 다시 만들면 바로 맞출 수 있습니다.";
+  }
+  /* 지금 붙어 있는 성우 트랙을 장면별 조각으로 도로 나눈다(맞춤을 다시 계산하려고) */
+  function partsFromVoiceTrack(useDurs){
+    var c = ensureAudio();
+    if (!c || !AU.voiceBuf) return null;
+    var src = AU.voiceBuf, sr = src.sampleRate;
+    if (Math.abs(sr - c.sampleRate) > 1) return null;
+    var ch0 = src.getChannelData(0), off = 0, out = [];
+    for (var i = 0; i < useDurs.length; i++){
+      var speech = Math.max(0, Number((state.voiceParts || [])[i]) || 0);
+      var step = Math.round((Number(useDurs[i]) || 0) * sr);
+      if (speech > 0.05 && off < src.length){
+        var len = Math.min(Math.round(speech * sr), src.length - off);
+        if (len > 0){
+          var b = c.createBuffer(1, len, sr), dst = b.getChannelData(0);
+          for (var k = 0; k < len; k++) dst[k] = ch0[off + k] || 0;
+          out.push(b);
+        } else out.push(null);
+      } else out.push(null);
+      off += step;
+    }
+    return out;
+  }
+  function fitScenesToVoice(){
+    var v = voiceTotalSec();
+    if (!(v > 0.5)){ toast("먼저 성우 음성을 만들어 주세요."); return false; }
+    if (!AU.voiceBuf){ toast("이 브라우저에 성우 음성 파일이 없습니다 — 4단계에서 음성을 다시 만든 뒤 맞춰 주세요."); return false; }
+    var n = state.scenes.length, i;
+    var sp = [];
+    for (i = 0; i < n; i++) sp.push(Math.max(0, Number((state.voiceParts || [])[i]) || 0));
+    var sumSp = sp.reduce(function(a, b){ return a + b; }, 0);
+    if (!(sumSp > 0.05)){
+      toast("이 음성은 장면별 길이 기록이 없어 한 번에 맞출 수 없습니다 — 4단계에서 성우 음성을 다시 만들면 바로 맞출 수 있습니다.");
+      return false;
+    }
+    /* 나레이션이 있는 장면은 그 말이 잘리지 않을 만큼, 없는 장면은 2초를 바닥으로 */
+    var base = [], sumBase = 0;
+    for (i = 0; i < n; i++){
+      var b0 = sp[i] > 0.05 ? Math.ceil(sp[i] + 0.25) : 2;
+      base.push(clampNum(b0, 1, 30));
+      sumBase += base[i];
+    }
+    var target = Math.max(sumBase, Math.ceil(v + 0.3));
+    var extra = target - sumBase;
+    if (extra > 0){
+      /* 남는 시간은 말이 많은 장면에 비례해서 나눈다 */
+      var wsum = sumSp > 0.05 ? sumSp : n;
+      var add = [], acc = 0;
+      for (i = 0; i < n; i++){
+        var f = (extra * ((sumSp > 0.05 ? sp[i] : 1) / wsum)) + acc;
+        add[i] = Math.floor(f + 1e-9);
+        acc = f - add[i];
+      }
+      var used = add.reduce(function(a, b){ return a + b; }, 0);
+      for (i = 0; used < extra; i = (i + 1) % n){ add[i]++; used++; }
+      for (i = 0; i < n; i++) base[i] = clampNum(base[i] + add[i], 1, 30);
+    }
+    /* 트랙을 붙인 때의 장면 길이를 기준으로 조각을 도로 뜯어낸다 */
+    var trackDurs = (state.voiceDurs && state.voiceDurs.length === n) ? state.voiceDurs.slice(0) : state.scenes.map(function(s){ return Number(s.dur) || 10; });
+    var before = Math.round(trackDurs.reduce(function(a, b){ return a + b; }, 0) * 10) / 10;
+    var parts = partsFromVoiceTrack(trackDurs);
+    if (!parts){ toast("음성 트랙을 나눠 맞출 수 없습니다 — 4단계에서 성우 음성을 다시 만든 뒤 눌러 주세요."); return false; }
+    for (i = 0; i < n; i++) state.scenes[i].dur = base[i];
+    var res = applyVoiceParts(parts);
+    syncSceneInputs();
+    updateTotals();
+    refreshAll();
+    saveState();
+    toast("장면 총 " + fmtSec(before) + " → " + fmtSec(totalSec()) + "로 줄였습니다 (음성 " + fmtSec(res.voice) + ").");
+    return true;
   }
 
   async function makeVoice(){
     if (API.busy) return;
+    syncAutoTopic();      /* v3.0.5 — 음성을 만들기 전에 프로젝트 이름을 정리한다 */
     var v = state.cfg.voice;
     if (!v.id){ toast("목소리를 먼저 고르세요."); return; }
     if (teamOver(state.team)){
@@ -5050,6 +5264,7 @@
     if (typeof d.price === "string") state.text.price = d.price.trim();
     if (d.tagline) state.text.tagline = String(d.tagline).trim();
     state.text.script = String(d.script || narrs.filter(Boolean).join("\n")).trim();
+    syncAutoTopic();      /* v3.0.5 — AI가 잡은 제목으로 프로젝트 이름도 맞춘다 */
     var w = narrs.map(function(t){ return Math.max(1, t.replace(/\s/g, "").length); });
     var sum = w.reduce(function(a, b){ return a + b; }, 0) || 1;
     state.scenes.forEach(function(s, k){
@@ -5821,6 +6036,8 @@
     restored = loadState();
     syncTeamScope();          /* v3.0.1 — 저장된 팀을 꼬리말·팀 상자에 바로 반영(깜빡임 없이) */
     syncTextInputs();
+    /* v3.0.5 — 예전 저장본의 주제가 예시 그대로면 열자마자 제목·대본에 맞춘다 */
+    if (syncAutoTopic()){ syncTextInputs(); saveState(); }
     buildNav();
     buildSceneList();
     buildImageCards();
@@ -5897,6 +6114,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
+    patch: "3.0.5",         /* v3.0.5 — 프로젝트 이름 맞춤 · 음성 길이 대비 장면 줄이기 */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
@@ -5978,8 +6196,26 @@
         settingsBroken: { scenesMatchMode: state.scenes.length === n, nextStepBtn: !!$("#nextStepBtn") }
       };
     },
-    v3SetMode: function(m){ setMode(m); return { mode:state.mode, scenes:state.scenes.length, totalSec:totalSec(), ratio:state.ratio }; },
-    v3SetTeam: function(t){ setTeam(t); return t; },
+    /* ── v3.0.5 검증용 (읽기·제어) — 프로젝트 이름 맞춤·음성 길이 맞춤 ── */
+    v35: function(){
+      var box = $("#tcFitBox");
+      return {
+        patch: "3.0.5", team: TEAMS[state.team], mode: state.mode,
+        topic: state.text.topic, topicAuto: topicIsAuto(), topicTag: $("#topicTag") ? $("#topicTag").textContent : "",
+        title: state.text.title, projectName: projName(),
+        projectTopic: hubRecord().project,
+        fit: { visible: box ? !box.hidden : false, voiceSec: voiceTotalSec(), totalSec: totalSec(),
+               title: $("#tcFitTitle") ? $("#tcFitTitle").textContent : "",
+               tag: $("#tcFitTag") ? $("#tcFitTag").textContent : "",
+               btn: $("#tcFitBtn") ? $("#tcFitBtn").textContent : "",
+               btnDisabled: $("#tcFitBtn") ? !!$("#tcFitBtn").disabled : null },
+        voiceParts: (state.voiceParts || []).slice(), voiceDurs: (state.voiceDurs || []).slice(),
+        scenes: state.scenes.map(function(s){ return s.dur; })
+      };
+    },
+    fitVoice: fitScenesToVoice,
+    syncTopic: syncAutoTopic,
+    v3SetMode: function(m){ setMode(m); return { mode:state.mode, scenes:state.scenes.length, totalSec:totalSec(), ratio:state.ratio }; },    v3SetTeam: function(t){ setTeam(t); return t; },
     v3TeamUsageSet: function(t, n){ lsSet(teamMonthKey(t), String(Math.max(0, Number(n) || 0))); syncTeamUsage(); return { team:t, used:teamUsed(t), over:teamOver(t) }; },
     v3BatchTopics: function(arr){ var el = $("#batchTopics"); if (el && Array.isArray(arr)) el.value = arr.join("\n"); return batchTopicsRead(); },
     v3BatchRun: function(){ return batchRun(); },
