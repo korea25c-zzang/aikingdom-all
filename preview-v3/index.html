@@ -1001,6 +1001,14 @@
     "재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있습니다. 오시기 전에 전화 한 통 주시면 남은 향과 시간을 미리 안내해 드립니다.",
     "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고, 오늘 하루만 특별한 가격으로 오래 기다리겠습니다."
   ].join("\n");
+  /* 길이(숏폼/롱폼)에 맞는 기본 예시 — 새 프로젝트·길이를 바꿀 때 쓴다 */
+  function defaultTextForMode(m){
+    if (m === "long"){
+      return { topic:"12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
+               title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나" };
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_TEXT));
+  }
 
   var state = {
     step: 1,
@@ -1071,18 +1079,8 @@
     state.mode = m;
     var sample = String(state.text.script || "").trim();
     var isSample = !sample || sample === String(DEFAULT_TEXT.script || "").trim() || sample === OLD_DEFAULT_SCRIPT || sample === LONG_SAMPLE;
-    if (m === "long"){
-      if (isSample){
-        state.text.script = LONG_SAMPLE;
-        state.text.title = "12월 광안리, 촛불 하나의 밤";
-        state.text.price = "작은 촛불 9,900원부터";
-        state.text.tagline = "겨울 바다 끝, 따뜻한 촛불 하나";
-      }
-      setRatioValue("16:9", true);
-    } else {
-      if (isSample){ state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT)); }
-      setRatioValue("9:16", true);
-    }
+    if (isSample) state.text = defaultTextForMode(m);
+    setRatioValue(m === "long" ? "16:9" : "9:16", true);
     rebuildScenes(sceneCount());
     syncTextInputs();
     doSplit(true);
@@ -3853,7 +3851,7 @@
       try { raw = localStorage.getItem("akAllState_v10"); } catch (e){ raw = null; }
     }
     if (!raw){
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
+      state.text = defaultTextForMode(state.mode);
       state.scenes = defaultScenes(sceneCount());
       return false;
     }
@@ -3861,7 +3859,7 @@
     try { d = JSON.parse(raw); } catch (e){ d = null; }
     if (!d || d.fresh){
       if (d && d.mode === "long") state.mode = "long";
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
+      state.text = defaultTextForMode(state.mode);
       state.scenes = defaultScenes(sceneCount());
       return false;
     }
@@ -3877,11 +3875,11 @@
       tagline: d.text && d.text.tagline || ""
     };
     if (!state.text.title && !state.text.script){
-      state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
+      state.text = defaultTextForMode(state.mode);
     }
-    /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 50초 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
+    /* v1.4 — v1.3까지 저장해 둔 옛 예시 대본만 새 예시로 바꿔 준다 (직접 쓴 대본은 건드리지 않는다) */
     var oldExample = (state.text.script === OLD_DEFAULT_SCRIPT);
-    if (oldExample) state.text = JSON.parse(JSON.stringify(DEFAULT_TEXT));
+    if (oldExample) state.text = defaultTextForMode(state.mode);
     state.ratio = RATIOS[d.ratio] ? d.ratio : (state.mode === "long" ? "16:9" : "9:16");
     state.cfg.shape = SHAPE_NAME[d.cfg && d.cfg.shape] ? d.cfg.shape : "arch";
     state.cfg.strength = clampNum(d.cfg && d.cfg.strength, 0, 100);
@@ -3932,7 +3930,7 @@
       });
     }
     if (!state.text.script && !state.scenes.some(function(s){ return (s.sub || "").trim(); })){
-      state.text.script = DEFAULT_TEXT.script;
+      state.text.script = (state.mode === "long") ? LONG_SAMPLE : DEFAULT_TEXT.script;
     }
     if (state.mode === "long" && state.scenes.length > 12) state.scenes = state.scenes.slice(0, 12);
     return true;
