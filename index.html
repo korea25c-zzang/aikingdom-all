@@ -2997,6 +2997,9 @@
       API.proxy.plan = d.plan || "Lite";
       API.proxy.err = "";
       API.proxy.lastMs = Date.now() - t0;
+      /* 연결이 확인되면 이전 동작 실패 문구는 지운다 (서버가 살아 있다는 증거) */
+      API.stateErr = "";
+      API.stateDetail = "";
       ok = true;
     } catch (e){
       API.proxy.connected = false;
@@ -3009,7 +3012,6 @@
       syncApiUI();
     }
     if (ok){
-      if (API.stateErr === MSG_VOICES_FAIL) API.stateErr = "";
       if (!API.voices || !API.voices.length) await loadVoices({ silent: true });
     } else if (!o.silent){
       toast("서버 연결을 확인하지 못했습니다 — " + API.proxy.err);
