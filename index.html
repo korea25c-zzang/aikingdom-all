@@ -354,7 +354,7 @@
   .aibox p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .aibox .row{margin-top:6px}
   .chips{display:flex;gap:5px;flex-wrap:wrap}
-  .chip{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer}
+  .chip{min-height:44px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .chip.on{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.45);color:var(--gold)}
   .chip:disabled{opacity:.45;cursor:not-allowed}
   .vmeta{font-size:15px;line-height:1.55;color:var(--muted);margin:6px 0 0;line-height:1.55}
@@ -671,6 +671,20 @@
   #pubPlanBtn{margin-top:9px}
   #pkgBox .pkgtext{min-height:0}
   #pkgTitle{font-size:15px}
+
+  /* ══ v3.2.1 (P2·UX 보완) ══ */
+  /* 모바일 입력칸 16px — iOS Safari 자동 확대 방지(PC는 15px 유지) */
+  @media (max-width:640px){
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    textarea, select, .inp, .pkgtext, #pkgTitle{font-size:16px!important;line-height:1.5}
+  }
+  /* 6단계 5개국어 현지화 범위 안내 */
+  .pkgscope{margin:8px 0 0;padding:9px 11px;border-radius:10px;border:1px solid rgba(79,255,208,.42);background:rgba(79,255,208,.07);color:#D6FBEF;font-size:14px;line-height:1.5}
+  .pkgscope b{color:var(--mint)}
+  .pkgch{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+  .pkgch:hover{color:var(--ink)}
+  .modal .dialog ol,.modal .dialog ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+  .modal .dialog li b{color:var(--gold)}
   html.mode-public #drvUploadBtn{background:linear-gradient(140deg,var(--gold),#FDE68A);border-color:transparent;color:#1A1500;min-height:48px;font-weight:700}
   html.mode-public .drvrow{flex-direction:column}
   html.mode-public .drvrow .btn{flex:0 0 auto;width:100%;min-height:48px}
@@ -976,7 +990,7 @@
           </div>
           <label class="fl" for="tcVoice">목소리 <span class="cnt" id="tcVoiceCnt">목록 대기</span></label>
           <select class="inp" id="tcVoice"><option value="">목록을 불러오면 여기에 보이스가 나옵니다</option></select>
-          <p class="vmeta" id="tcVoiceMeta" data-pub="보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 성우 642명이 모두 한국어를 읽습니다.">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
+          <p class="vmeta" id="tcVoiceMeta" data-pub="보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 다양한 성우 목소리가 모두 한국어를 읽습니다.">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
           <div class="vrow"><button type="button" class="btn sm ghost" id="tcSample" disabled>▶ 샘플 듣기</button></div>
           <div class="row">
             <div style="flex:1 1 150px">
@@ -1029,12 +1043,12 @@
       <!-- 5 음악 -->
       <section data-panel="5" id="panel5" aria-labelledby="ph5" hidden>
         <div class="phead"><span class="badge gold">5단계</span><h2 id="ph5">음악</h2></div>
-        <p class="pdesc">BGM(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 줄어들고(<b>덕킹</b>), 마지막 1초는 페이드아웃합니다.</p>
+        <p class="pdesc" data-pub="배경음악(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 작아지고(오디오 자동 균형), 마지막 1초는 부드럽게 줄어듭니다.">BGM(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 줄어들고(<b>덕킹</b>), 마지막 1초는 페이드아웃합니다.</p>
         <div class="bgmkit" id="bgmKit">
           <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge" data-pub="외부 음원 없이">내장 생성 · CDN 0</span></div>
-          <p>외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다(Web Audio). <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 BGM 이 있으면 그 자리를 바꿉니다.</p>
+          <p data-pub="외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다. <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 배경음악이 있으면 그 자리를 바꿉니다.">외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다(Web Audio). <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 BGM 이 있으면 그 자리를 바꿉니다.</p>
           <div class="bgmgrid" id="bgmGrid"></div>
-          <p class="hint" id="bgmKitNote">만들어진 음악도 올린 파일과 똑같이 덕킹·페이드아웃·녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
+          <p class="hint" id="bgmKitNote" data-pub="만들어진 음악도 올린 파일과 똑같이 자동 음량 조절·마무리 페이드·영상 녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.">만들어진 음악도 올린 파일과 똑같이 덕킹·페이드아웃·녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
         </div>
         <div class="atbox">
           <div class="at-head"><b>🎵 배경음악</b><span class="at-meta" id="bgmMeta">파일 없음</span></div>
@@ -1046,7 +1060,7 @@
           </div>
           <div class="shead2"><label for="bgmVol">배경음악 음량</label><output id="bgmVolOut" for="bgmVol">35%</output></div>
           <input id="bgmVol" type="range" min="0" max="100" step="1" value="35">
-          <div class="swrow"><span>성우 나올 때 음악 줄이기(덕킹)</span><label class="switch"><input type="checkbox" id="swDuck" checked aria-label="성우 나올 때 음악 줄이기"><span class="tr"></span><span class="kn"></span></label></div>
+          <div class="swrow"><span data-pub="성우 나올 때 음악 줄이기(자동 음량 조절)">성우 나올 때 음악 줄이기(덕킹)</span><label class="switch"><input type="checkbox" id="swDuck" checked aria-label="성우 나올 때 음악 줄이기"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>마지막 1초 페이드아웃</span><label class="switch"><input type="checkbox" id="swFade" checked aria-label="마지막 1초 페이드아웃"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>미리보기 소리 켜기/끄기</span><label class="switch"><input type="checkbox" id="swMonitor" checked aria-label="미리보기 소리"><span class="tr"></span><span class="kn"></span></label></div>
           <p class="hint" id="audioStatus">소리는 <b>이 기기 안에서</b> 섞입니다 — 서버로 올라가지 않습니다. 미리보기 소리를 꺼도 <b>녹화 파일에는 소리가 들어갑니다</b>.</p>
@@ -1130,6 +1144,7 @@
               <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
               <button type="button" data-lang="es" aria-pressed="false">Español</button>
             </div>
+            <p class="pkgscope" id="pkgScopeNote"><b>현지화 범위</b> — 고지·CTA·해시태그가 선택 언어로 현지화됩니다 (제목·본문은 입력한 원문 유지).</p>
 
             <label class="fl" for="pkgChannel">채널</label>
             <select class="inp" id="pkgChannel">
@@ -1140,6 +1155,7 @@
               <option value="naver_clip">네이버 클립</option>
               <option value="threads">스레드</option>
             </select>
+            <p class="hint" id="pkgChannelNote">1단계 비율에 맞춰 자동 선택됩니다 — 직접 바꾸면 그대로 유지합니다.</p>
 
             <label class="fl" for="srcUrl">원문 URL <span class="cnt" id="srcUrlState">필수</span></label>
             <input class="inp" id="srcUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://blog.naver.com/... (자료 원문 주소)">
@@ -1222,7 +1238,7 @@
         <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">5호 상황판</a>
         <a href="https://all.korea24c.com/">all.korea24c.com</a>
       </span>
-      <span class="flinks"><a href="#main" data-pub="이용 안내 보기">이용 안내</a></span>
+      <span class="flinks"><button type="button" class="pkgch" id="guideBtn" aria-haspopup="dialog" aria-controls="guideModal" data-pub="이용 안내 보기">이용 안내</button></span>
     </div>
   </footer>
 </div>
@@ -1283,6 +1299,30 @@
   </div>
 </div>
 
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div class="dialog">
+    <h3 id="guideTitle">📖 이용 안내</h3>
+    <p class="dsub">글만 넣으면 <b>50초 숏폼 · 110초 롱폼</b> 영상이 됩니다. 회원가입 없이 바로 쓰고, 사진과 음성은 <b>내 브라우저 안에서만</b> 처리합니다.</p>
+    <ol>
+      <li><b>1단계 텍스트</b> — 주제·대본을 넣고 <b>장면 나누기</b>를 누릅니다. 제목·가격·한 줄 문구도 여기서 정합니다.</li>
+      <li><b>2단계 이미지</b> — 내 사진을 올리거나 기본 배경 4종 중에서 고릅니다. 사진은 서버로 보내지 않습니다.</li>
+      <li><b>3단계 영상</b> — 비율(9:16 쇼츠 · 16:9 유튜브 · 1:1 정사각)을 고르고, 장면마다 카메라 모션을 정합니다.</li>
+      <li><b>4단계 음성</b> — 성우 목소리를 고르고 샘플을 들어 본 뒤 음성을 만듭니다. 자막(SRT)도 같이 만들어집니다.</li>
+      <li><b>5단계 음악</b> — 기본 배경음 3종 중에서 고르거나 내 음악 파일을 올립니다. 성우가 나올 때 음악은 자동으로 작아집니다.</li>
+      <li><b>6단계 완성</b> — <b>480p 초안</b>으로 먼저 확인하고, 마음에 들면 <b>1080p</b>로 저장합니다. 저장한 영상은 이 화면에서 바로 재생되고, <b>내 Google 드라이브</b>에도 올릴 수 있습니다. 배포 문안은 한국어·영어·일본어·베트남어·스페인어 5개국어로 만들어 줍니다.</li>
+    </ol>
+    <ul>
+      <li><b>비용</b> — 기본 배경·기본 음악·카메라 모션·자막·480p 초안·1080p 저장은 무료입니다. AI 이미지·AI 영상·정밀 업스케일은 유료 플랜이며, <b>누르기 전에 예상 비용을 먼저 보여 드립니다.</b></li>
+      <li><b>저장</b> — 작업 중인 내용은 이 브라우저에 자동 저장됩니다. 창을 닫았다 다시 열어도 <b>내 프로젝트</b>에서 이어서 할 수 있습니다.</li>
+      <li><b>사진·음성</b> — 올린 사진과 만든 음성은 이 브라우저 밖으로 나가지 않습니다. 구글 드라이브에 올리기를 누를 때만 내 계정으로 전송합니다.</li>
+      <li><b>문의</b> — all.korea24c.com · 화면에 이상이 있으면 새로고침 후 다시 시도해 주세요.</li>
+    </ul>
+    <div class="dlgfoot">
+      <button type="button" class="btn primary" id="guideCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 브라우저에서 바로 도는 도구입니다. JavaScript를 켜 주세요.</p></noscript>
 
@@ -1293,7 +1333,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.2";
+  var VERSION = "3.2.1";
   /* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부 작업실) */
   var MODE = (document.documentElement.getAttribute("data-mode") === "internal") ? "internal" : "public";
   var IS_TEAM = MODE === "internal";
@@ -1615,7 +1655,10 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     applyCanvasSize();
+    /* v3.2.1 (C실) — 비율에 맞춰 6단계 채널 기본값을 자동으로 맞춘다(직접 고른 채널은 유지) */
+    try { pkgApplyRatioChannel(v); } catch (e){}
     if (!silent){ refreshAll(); saveState(); toast("비율 " + RATIOS[v].label + " — 저장 " + RATIOS[v].w + "×" + RATIOS[v].h); }
+    try { renderPkgSafe(); } catch (e){}
   }
 
   /* 장면 수가 바뀌면 목록(1·2·3단계)을 다시 그린다 — 앞 장면의 자막·나레이션은 살린다 */
@@ -2726,14 +2769,16 @@
     if (!el) return;
     var withAudio = hasSound();
     var mime = pickVideoMime(withAudio);
-    var head = "영상은 WebM(VP9)으로 저장됩니다 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다";
+    var head = IS_TEAM
+      ? "영상은 WebM(VP9)으로 저장됩니다 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다"
+      : "영상은 WebM 파일로 저장됩니다 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다";
     if (!mime){
       el.textContent = head + " · 이 브라우저는 녹화(MediaRecorder)를 지원하지 않습니다.";
       return;
     }
     var now = isMp4(mime)
       ? "지금 설정: 이 브라우저는 WebM을 지원하지 않아 MP4로 저장됩니다."
-      : (withAudio ? "지금 설정: 소리 포함(Opus) · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다."
+      : (withAudio ? (IS_TEAM ? "지금 설정: 소리 포함(Opus) · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다." : "지금 설정: 소리 포함 · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다.")
                    : "지금 설정: 소리 없음 · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다.");
     el.textContent = head + " · " + now;
   }
@@ -3040,7 +3085,7 @@
     if (upc) upc.classList.toggle("on", mode !== "final");  /* v3.1 — 초안이면 무료 업스케일 동선 */
     var note = isMp4(mime)
       ? "MP4 (이 브라우저가 WebM 녹화를 지원하지 않아 MP4로 저장했습니다)"
-      : "WebM (VP9 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다)";
+      : (IS_TEAM ? "WebM (VP9 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다)" : "WebM — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다");
     var el = $("#savedInfo");
     el.innerHTML = "<b>" + (mode === "final" ? "1080p 최종 업스케일 저장 완료" : "480p 초안 저장 완료") + "</b> — " + name +
       "<br>형식 " + note + "<br>크기 " + fmtMB(blob.size) + " · 길이 " + totalSec().toFixed(1) + "초 · " + RATIOS[state.ratio].label +
@@ -4951,7 +4996,7 @@
       else if (!st.typecast) setTcState(API.proxy.checked ? "서버 연결 실패 · ‘🔌 서버 연결 확인’을 눌러 주세요" : "서버 연결 확인 중…", API.proxy.checked ? "err" : "");
       else if (API.stale && API.lastSec) setTcState("서버 연결됨 · 대본이 바뀌었습니다 — 성우 음성 다시 만들기", "warn");
       else if (API.lastSec) setTcState("서버 연결됨 · 음성 " + fmtSec(API.lastSec), "ok");
-      else if (API.voices && API.voices.length) setTcState("서버 연결됨 · 보이스 " + API.voices.length + "명", "ok");
+      else if (API.voices && API.voices.length) setTcState(IS_TEAM ? ("서버 연결됨 · 보이스 " + API.voices.length + "명") : "성우 연결됨 · 다양한 성우 목소리", "ok");
       else setTcState(proxyPlanText(), "ok");
     }
     syncCredit();
@@ -5200,7 +5245,7 @@
       op.textContent = voiceLabel(v);
       sel.appendChild(op);
     });
-    setText("tcVoiceCnt", list.length + "명");
+    setText("tcVoiceCnt", IS_TEAM ? (list.length + "명") : (list.length + "개 목소리"));
     /* v3.0.3 — 기본은 ★ 오미자. 저장된 목소리가 목록에 있으면 그것을, 없으면 ★ 오미자, 마지막에 목록 첫 줄 */
     var has = function(id){ return !!id && list.some(function(v){ return v.voice_id === id; }); };
     if (has(cur)) sel.value = cur;
@@ -5278,7 +5323,7 @@
       var list = await proxyVoices();
       API.voices = list;
       renderVoices();
-      if (!o.silent) toast("타입캐스트 보이스 " + API.voices.length + "명을 불러왔습니다.");
+      if (!o.silent) toast(IS_TEAM ? ("타입캐스트 보이스 " + API.voices.length + "명을 불러왔습니다.") : ("성우 목소리 목록을 불러왔습니다 — 목소리를 골라 샘플을 들어 보세요."));
     } catch (e){
       API.stateErr = MSG_VOICES_FAIL;
       API.stateDetail = netMsg(e) || "";
@@ -5918,6 +5963,12 @@
     if (md) md.addEventListener("click", function(e){ if (e.target === md) closeApiModal(); });
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape" && md && !md.hidden) closeApiModal();
+    });
+    /* v3.2.1 — 이용 안내 창도 바깥 누름·Esc 로 닫힌다 */
+    var gm = $("#guideModal");
+    if (gm) gm.addEventListener("click", function(e){ if (e.target === gm) closeGuideModal(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && gm && !gm.hidden) closeGuideModal();
     });
     var gt = $("#gmKeyTest");
     if (gt) gt.addEventListener("click", function(){ testKey(); });
@@ -7038,7 +7089,7 @@
     });
     var badge = $("#presetBadge");
     var n = state.scenes.filter(function(s){ return !!s.preset && !s.img; }).length;
-    if (badge) badge.textContent = n ? n + "장면 적용" : "내장 · 네트워크 0";
+    if (badge) badge.textContent = n ? n + "장면 적용" : (IS_TEAM ? "내장 · 네트워크 0" : "외부 연결 없이 바로");
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -7187,7 +7238,7 @@
     var badge = $("#bgmKitBadge");
     if (badge){
       var cur = String(AU.bgmName || "");
-      badge.textContent = cur.indexOf("기본 BGM · ") === 0 ? cur.replace("기본 BGM · ", "") + " 사용 중" : "내장 생성 · CDN 0";
+      badge.textContent = cur.indexOf("기본 BGM · ") === 0 ? cur.replace("기본 BGM · ", "") + " 사용 중" : (IS_TEAM ? "내장 생성 · CDN 0" : "외부 음원 없이");
     }
   }
 
@@ -7368,7 +7419,8 @@
   }
   var PKG = {
     lang: "ko", channel: "youtube_shorts", srcUrl: "", verified: false, publicnuri: false, affiliate: false,
-    utm: false, custom: {}, cache: {}, lastBuild: null
+    utm: false, custom: {}, cache: {}, lastBuild: null,
+    channelAuto: true            /* v3.2.1 — 6단계 채널이 1단계 비율을 따라간다(직접 고르면 false) */
   };
   function pkgStoreKey(){ return "akAllPkg_v32"; }
   function pkgLoadSettings(){
@@ -7381,13 +7433,15 @@
       PKG.verified = !!o.verified; PKG.publicnuri = !!o.publicnuri;
       PKG.affiliate = !!o.affiliate; PKG.utm = !!o.utm;
       PKG.custom = (o.custom && typeof o.custom === "object") ? o.custom : {};
+      PKG.channelAuto = (o.channelAuto === undefined || o.channelAuto === null) ? true : !!o.channelAuto;
     } catch (e){}
   }
   function pkgSaveSettings(){
     try {
       localStorage.setItem(pkgStoreKey(), JSON.stringify({
         lang: PKG.lang, channel: PKG.channel, srcUrl: PKG.srcUrl,
-        verified: PKG.verified, publicnuri: PKG.publicnuri, affiliate: PKG.affiliate, utm: PKG.utm, custom: PKG.custom
+        verified: PKG.verified, publicnuri: PKG.publicnuri, affiliate: PKG.affiliate, utm: PKG.utm, custom: PKG.custom,
+        channelAuto: !!PKG.channelAuto
       }));
     } catch (e){}
   }
@@ -7553,6 +7607,37 @@
     return "== " + x.langName + " (" + x.lang + ") · " + x.channelName + " ==\n"
       + "[제목] " + x.title + "\n\n" + x.desc + "\n\n[고정댓글] " + x.pinned + "\n[자막] " + x.srt + "\n[파일명] " + x.fileName;
   }
+  /* ══ v3.2.1 — 1단계 비율 ↔ 6단계 채널 연동 ══
+     비율을 16:9 로 고르면 유튜브 롱폼, 9:16 이면 유튜브 쇼츠가 기본값이 된다.
+     6단계에서 채널을 직접 고른 뒤에는(PKG.channelAuto=false) 비율이 바뀌어도 그 선택을 존중한다. */
+  function pkgChannelForRatio(r){
+    if (r === "16:9") return "youtube_long";
+    if (r === "9:16") return "youtube_shorts";
+    return "";                       /* 1:1 은 채널을 바꾸지 않는다 */
+  }
+  function pkgApplyRatioChannel(r){
+    if (!PKG || PKG.channelAuto === false) return false;
+    var c = pkgChannelForRatio(r);
+    if (!c || c === PKG.channel) return false;
+    PKG.channel = c;
+    var el = $("#pkgChannel");
+    if (el) el.value = c;
+    try { pkgSaveSettings(); } catch (e){}
+    return true;
+  }
+  function pkgChannelNoteText(){
+    if (PKG.channelAuto === false) return "6단계에서 직접 고른 채널입니다 — 1단계 비율을 바꾸어도 이 채널을 그대로 씁니다.";
+    var c = pkgChannelForRatio(state.ratio);
+    if (!c) return "1:1 비율에는 채널이 따로 없습니다 — 채널을 직접 고르면 그대로 유지합니다.";
+    return "1단계 비율 " + state.ratio + "에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.";
+  }
+  function renderPkgSafe(){ try { renderPkg(); } catch (e){} }
+  var PKG_LIVE_T = null;
+  function pkgLiveUpdate(){
+    /* v3.2.1 (P2-1) — 문안을 고치면 검증 5항목·금지어 경고를 150ms 안에 다시 계산한다 */
+    if (PKG_LIVE_T) clearTimeout(PKG_LIVE_T);
+    PKG_LIVE_T = setTimeout(function(){ PKG_LIVE_T = null; renderPkgSafe(); }, 150);
+  }
   function renderPkg(){
     var y = $("#pkgYt"), ti = $("#pkgTitle"), pin = $("#pkgPinned"), b = $("#pkgBadge");
     var cur = pkgCurrent(), ck = pkgCheck();
@@ -7563,6 +7648,7 @@
     setText("pkgLangCnt", (PKG_LANGS.indexOf(cur.lang) + 1) + " / " + PKG_LANGS.length);
     setText("pkgTitleCnt", cur.title.length + "자");
     setText("pkgCheckCnt", ck.okCount + " / " + ck.total);
+    setText("pkgChannelNote", pkgChannelNoteText());
     setText("srcUrlState", pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "확인됨" : "대조 필요") : "필수");
     var f = $("#pkgFileName"); if (f) f.textContent = cur.fileName + ".webm";
     var host = $("#pkgCheck");
@@ -7625,7 +7711,11 @@
       b.addEventListener("click", function(){ pkgSetLang(b.getAttribute("data-lang")); });
     });
     var ch = $("#pkgChannel");
-    if (ch) ch.addEventListener("change", function(){ PKG.channel = ch.value; pkgSaveSettings(); renderPkg(); });
+    if (ch) ch.addEventListener("change", function(){
+      PKG.channel = ch.value;
+      PKG.channelAuto = false;      /* v3.2.1 — 직접 고르면 비율이 바뀌어도 이 채널을 유지 */
+      pkgSaveSettings(); renderPkg();
+    });
     var u = $("#srcUrl");
     if (u){
       u.addEventListener("input", function(){ PKG.srcUrl = u.value.trim(); pkgSaveSettings(); renderPkg(); });
@@ -7651,11 +7741,11 @@
       PKG.affiliate = !!af.checked; pkgSaveSettings(); renderPkg();
     });
     var ti = $("#pkgTitle");
-    if (ti) ti.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.title = ti.value; pkgSaveSettings(); setText("pkgTitleCnt", ti.value.length + "자"); });
+    if (ti) ti.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.title = ti.value; pkgSaveSettings(); setText("pkgTitleCnt", ti.value.length + "자"); pkgLiveUpdate(); });
     var y = $("#pkgYt");
-    if (y) y.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.desc = y.value; pkgSaveSettings(); });
+    if (y) y.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.desc = y.value; pkgSaveSettings(); pkgLiveUpdate(); });
     var pin = $("#pkgPinned");
-    if (pin) pin.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.pinned = pin.value; pkgSaveSettings(); });
+    if (pin) pin.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.pinned = pin.value; pkgSaveSettings(); pkgLiveUpdate(); });
     var yc = $("#pkgYtCopy");
     if (yc) yc.addEventListener("click", function(){ copyText(pkgTextBlock(pkgCurrent()), PKG_LANG_NAME[PKG.lang] + " 문안"); });
     var ac = $("#pkgAllCopy");
@@ -7938,6 +8028,8 @@
   function bindV32(){
     pkgLoadSettings();
     pkgSyncInputs();
+    /* v3.2.1 — 저장된 비율에 맞춰 6단계 채널 기본값을 맞춘다(직접 고른 적이 있으면 그대로) */
+    try { pkgApplyRatioChannel(state.ratio); var chEl = $("#pkgChannel"); if (chEl) chEl.value = PKG.channel; renderPkgSafe(); } catch (e){}
     var nb = $("#pubNewBtn");
     if (nb) nb.addEventListener("click", function(){ newProject(); });
     var ob = $("#pubOpenBtn");
@@ -7954,6 +8046,29 @@
       pb.setAttribute("aria-expanded", on ? "true" : "false");
       pb.textContent = on ? "유료 플랜 안내 닫기" : "유료 플랜 안내 보기";
     });
+    /* v3.2.1 (D실) — 푸터 '이용 안내'를 목적 없는 #main 대신 실제 도움말 창으로 연결 */
+    var gb = $("#guideBtn");
+    if (gb) gb.addEventListener("click", openGuideModal);
+    var gc = $("#guideCloseBtn");
+    if (gc) gc.addEventListener("click", closeGuideModal);
+  }
+  function openGuideModal(){
+    var m = $("#guideModal");
+    if (!m) return;
+    m.hidden = false;
+    m.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var b = $("#guideCloseBtn");
+    if (b) setTimeout(function(){ try { b.focus(); } catch (e){} }, 50);
+  }
+  function closeGuideModal(){
+    var m = $("#guideModal");
+    if (!m) return;
+    m.classList.remove("on");
+    m.hidden = true;
+    document.body.style.overflow = "";
+    var g = $("#guideBtn");
+    if (g) try { g.focus(); } catch (e){}
   }
 
   function canvasHash(cv){
@@ -7969,7 +8084,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.2",           /* v3.2 — 2단계(내·외부 모드 분리·시니어 가독성·5개국어 배포·v3.1 잔여 4건) */
+    patch: "3.2.1",          /* v3.2.1 — P2·UX 보완(실시간 검증·칩 44px·번역 범위 안내·비율↔채널 연동·모바일 16px·대외 용어 순화) */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
@@ -8302,6 +8417,10 @@
                  w: LAST.videoW, h: LAST.videoH, meta: norm($("#finVidMeta") ? $("#finVidMeta").textContent : "") },
         pkg: {
           langs: PKG_LANGS, lang: PKG.lang, channel: PKG.channel || ($("#pkgChannel") ? $("#pkgChannel").value : ""),
+          channelAuto: PKG.channelAuto !== false,
+          channelNote: norm($("#pkgChannelNote") ? $("#pkgChannelNote").textContent : ""),
+          seqRatio: state.ratio,
+          scopeNote: norm($("#pkgScopeNote") ? $("#pkgScopeNote").textContent : ""),
           zhHits: zh, zhClear: zh.length === 0,
           titles: all.map(function(x){ return x.title; }),
           fileNames: all.map(function(x){ return x.fileName; }),
@@ -8319,6 +8438,50 @@
         footer: norm($("footer.foot") ? $("footer.foot").innerText : "")
       };
     },
+    /* ── v3.2.1 검증용 (읽기·제어) — P2·UX 보완 ── */
+    v321: function(){
+      function norm2(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
+      function vis2(el){
+        if (!el) return false;
+        var r = el.getBoundingClientRect(), st = getComputedStyle(el);
+        return r.width > 1 && r.height > 1 && st.display !== "none" && st.visibility !== "hidden";
+      }
+      var chips = $all("#tcFilter .chip").filter(vis2).map(function(b){ return { text: norm2(b.textContent), h: Math.round(b.getBoundingClientRect().height * 10) / 10 }; });
+      var inputs = $all("input, textarea, select").filter(function(el){
+        var t = (el.getAttribute("type") || "").toLowerCase();
+        if (t === "checkbox" || t === "radio" || t === "file" || t === "range") return false;
+        return vis2(el);
+      }).map(function(el){
+        return { id: el.id || el.className, tag: (el.tagName || "").toLowerCase(), fs: parseFloat(getComputedStyle(el).fontSize) };
+      });
+      var fsList = inputs.map(function(x){ return x.fs; });
+      var JARGON = ["덕킹","CDN 0","네트워크 0","보이스 642","성우 642","642명","프록시","RMS","localStorage","EBML","VP9","OAuth","Web Audio","Apps Script"];
+      var bodyText = norm2(document.body.innerText || "");
+      var jar = JARGON.filter(function(w){ return bodyText.indexOf(w) >= 0; });
+      var gb = $("#guideBtn"), gm = $("#guideModal");
+      var ck = null; try { ck = pkgCheck(); } catch (e){}
+      var tg = $all(".schip, .btn, .mini, .chip, .seg button, .langseg button, .teamseg button, #guideBtn, .pkgch").filter(vis2)
+        .map(function(b){ return Math.round(b.getBoundingClientRect().height * 10) / 10; });
+      return {
+        version: VERSION, mode: MODE, ratio: state.ratio,
+        channel: PKG.channel, channelAuto: PKG.channelAuto !== false,
+        channelInSelect: $("#pkgChannel") ? $("#pkgChannel").value : "",
+        channelNote: norm2($("#pkgChannelNote") ? $("#pkgChannelNote").textContent : ""),
+        scopeNote: norm2($("#pkgScopeNote") ? $("#pkgScopeNote").textContent : ""),
+        chips: chips, chipCount: chips.length,
+        chipMin: chips.length ? Math.min.apply(null, chips.map(function(c){ return c.h; })) : 0,
+        inputs: inputs, inputMin: fsList.length ? Math.min.apply(null, fsList) : 0, inputMax: fsList.length ? Math.max.apply(null, fsList) : 0,
+        under16: inputs.filter(function(x){ return x.fs < 16; }).map(function(x){ return x.id; }),
+        jargon: { list: JARGON, found: jar, clear: jar.length === 0 },
+        guide: { btn: vis2(gb), tag: gb ? (gb.tagName || "").toLowerCase() : "", href: gb ? (gb.getAttribute("href") || "") : "", modal: !!gm, open: !!(gm && !gm.hidden) },
+        tapMin: tg.length ? Math.min.apply(null, tg) : 0, tapUnder44: tg.filter(function(h){ return h < 44; }).length,
+        fontsBelow12: (function(){ var n = 0, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), node; while (w.nextNode()){ node = w.currentNode; if (!node.nodeValue || !node.nodeValue.trim()) continue; var el = node.parentElement; if (!el || !vis2(el)) continue; if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 13) n++; } return n; })(),
+        overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+        pkgCheck: ck ? { okCount: ck.okCount, total: ck.total, warns: ck.warns } : null
+      };
+    },
+    v32SetRatio: function(r){ setRatioValue(r, true); renderPkgSafe(); return { ratio: state.ratio, channel: PKG.channel, channelAuto: PKG.channelAuto !== false, inSelect: $("#pkgChannel") ? $("#pkgChannel").value : "" }; },
+    v321Guide: function(open){ if (open) openGuideModal(); else closeGuideModal(); return !!( $("#guideModal") && !$("#guideModal").hidden ); },
     v32SetLang: function(l){ pkgSetLang(l); return PKG.lang; },
     v32SetChannel: function(c){ PKG.channel = c; var el = $("#pkgChannel"); if (el) el.value = c; renderPkg(); return PKG.channel; },
     v32SetSrc: function(u){ PKG.srcUrl = String(u || ""); var el = $("#srcUrl"); if (el) el.value = PKG.srcUrl; renderPkg(); return PKG.srcUrl; },
