@@ -331,6 +331,19 @@ v1.2의 2단계 드라이브 가져오기, v1.1의 제미나이 대본, v1.0의 
 - **회장님 실제 계정 1회 확인 남음**: ① `구글 드라이브 연결하기` 로그인 창 ② 팀 보관실 폴더에 실제 저장
   ③ `drive.file` 범위에서 기존 폴더 쓰기 **403** 이면 화면이 **루트로 다시 올리고 그 사실을 알리는지**
 
+## 배포 기록 — v3.2 (2026-12-12)
+
+- **커밋 `bcbad61`**(v3.2 구현 + README) → **`ad5f38f`**(비율별 캔버스·내부 모드 모바일 헤더 보정) · Pages 빌드 `built` (2026-12-12T07:07:16Z, 커밋 `ad5f38f96e3802637ee4b56b9d7a17ac62812b92`)
+- **MD5 `4d47dc81128edb6949bf41c7ea67b4a1` · 487,194 B** — `https://all.korea24c.com/` 응답과 로컬 파일 **일치** · HTTP **200** · `robots.txt` `Disallow: /` 유지
+- **로컬 검증 `verify.py` 68/68 통과** (Playwright Chromium · 1440×900 + 390×844)
+  정적·보안 5 · 대외(public) PC 31 · 내부(team) PC 13 · 모바일 6 · 회귀 4 — 채널 6종·비율 3종·금지어·공공누리·복사·유료 플랜 CTA 포함
+- **녹화 실측 `verify_record.py` 11/11 통과** — 480p 초안(25초) → 1080p 최종(25초) 실제 녹화 · **WebM Duration 헤더 보완 후 ffprobe 길이 25.4초**(원본은 길이 없음) · `videoWidth` 270×480 → **1080×1920 즉시 반영**
+- **라이브 검증 `verify_live.py` 49/49 통과** — `public` / `?mode=team` × PC 1440×900 / 모바일 390×844
+  HTTP 200 · MD5 일치 · 내부 용어 0건 · v3.x 0건 · 글자 12px 이하 0건 · 터치 44px+ · 9:16 360×640 · 5개국어·zh 0 · drvSync 4팀 · KST · 콘솔 오류 0 · **외부 CDN 0건**(자체 음성 프록시 health 4건은 정상)
+- 증거: `ai_kingdom/evidence/all_v3_2_20261212/` — `verify.py`·`verify_record.py`·`verify_live.py` · `verify.json`·`record.json`·`verify_live.json` · `RESULT.md` · `shots/`(`pub_pc_*`·`pkg_*`·`live_*`·`rec_*`) · 실제 녹화 파일 `rec_draft_*.webm`(270×480)·`rec_final_*.webm`(1080×1920)
+- 주의: GitHub Pages `Cache-Control: max-age=600` — 배포 직후 10분 안에 이미 열어 둔 화면은 옛 사본일 수 있다.
+- **남은 실제 확인(회장님 계정 1회)**: ① `?mode=team` → `구글 드라이브 연결하기` 로그인 ② 팀 보관실(또는 내 드라이브)에 영상·자막·포스터가 실제로 올라가는지 ③ 대외 화면에서 `내 Google 드라이브에 저장`
+
 ## 다음 할 일
 
 - **AI 이미지(제미나이 Nano Banana 2.1) 유료 결제**가 끝나면: 서버(Apps Script 또는 Cloud Run)에 `GEMINI_API_KEY` 를 두고 `POST /api/ai-image` 를 만들어 2단계 버튼을 실제 생성으로 연결한다(화면·옵션·프롬프트는 이미 붙어 있음).
