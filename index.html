@@ -670,6 +670,11 @@
   /* 모바일(≤768px) 화면 압축 — 6단계 썸네일 280px · 헤더 칩 정리 */
   @media (max-width:768px){
     .adv,.assign,.lnk.key,.ver{display:none!important}
+    /* 내부 모드 모바일 헤더는 2줄로 — 부제·연결 상태 칩을 접는다 */
+    html.mode-team .btxt .sub{display:none}
+    html.mode-team .tcstat{display:none}
+    html.mode-team .topin{padding-block:6px}
+    .topnav .lnk{min-height:44px;padding:0 8px;font-size:13px}
     .topin{gap:6px 8px}
     .btxt b{font-size:16px}
     #finThumb916{max-height:280px;width:auto;object-fit:contain;margin:0 auto}
@@ -8271,7 +8276,17 @@
         tap: { count: tap.length, min: tap.length ? Math.min.apply(null, tap) : 0, under44: tap.filter(function(h){ return h < 44; }).length, under46: tap.filter(function(h){ return h < 46; }).length },
         canvas: canvas,
         overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
-        headerLines: (function(){ var h = $("header.top"); return h ? Math.round(h.getBoundingClientRect().height / 24) : 0; })(),
+        headerLines: (function(){
+          var h = $("header.top"); if (!h) return 0;
+          var tops = {}, rows = 0, kids = h.querySelectorAll(".topin > *");
+          for (var i = 0; i < kids.length; i++){
+            if (!vis(kids[i])) continue;
+            var t = Math.round(kids[i].getBoundingClientRect().top / 8) * 8;
+            if (!tops[t]){ tops[t] = 1; rows++; }
+          }
+          return rows;
+        })(),
+        headerHeight: (function(){ var h = $("header.top"); return h ? Math.round(h.getBoundingClientRect().height) : 0; })(),
         drvSync: { note: drvNote, teamCounts: teamCounts },
         projTime: { firstMeta: firstMeta, nowKst: nowKst, kstOk: !!firstMeta && firstMeta.indexOf(nowKst.slice(0, 5)) >= 0 },
         video: { hasVideo: !!LAST.video, name: LAST.videoName, mode: LAST.videoMode, duration: LAST.duration,
