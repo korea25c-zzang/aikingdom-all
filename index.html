@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (2026-12-11 · 3단계)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.1 (2026-12-12 · 1단계 완성판)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
@@ -52,6 +52,15 @@
      ④ 사투리·복제 목소리는 연결하지 않고 화면에 '사투리·복제 목소리는 동의·계약 뒤에 켜집니다'만 표시
      — 1·2단계(텍스트·이미지·Ken Burns·성우·BGM·480p/1080p·자동 저장·상황판 기록)와 결제 뒤에 켜지는
      기능(AI 이미지·AI 영상·정밀 업스케일·1080p)은 손대지 않았다.
+   - v3.1 (1단계 완성판): ① 6단계 '실제 구글 드라이브 업로드' — 이미 연결된 OAuth(drive.readonly·drive.file)
+     토큰으로 영상(WebM)·자막(SRT)·포스터(PNG)를 팀 보관실 폴더에 multipart 업로드하고 파일 링크/ID를 보여 준다.
+     OAuth 미연결이면 요청을 보내지 않고 '구글 드라이브 연결하기' 안내·버튼만 띄운다(콘솔 에러 0).
+     ② 6단계 '원스톱 마무리 카드' — 썸네일 16:9·9:16 미리보기 + 최종 영상 확인 + 배포 패키지(유튜브 제목·설명란·
+     해시태그·고정댓글 / 워드프레스 제목·도입 요약·이미지 캡션) 원클릭 복사 ③ 2단계 기본 배경 4종 내장
+     (광안리·바다 / 따뜻한 실내 / 시니어 뉴스룸 / 골드 포인트 — 외부 네트워크 0, 캔버스 벡터) ④ 5단계 기본 BGM 3종
+     (잔잔한 Lo-Fi / 따뜻한 어쿠스틱 / 밝은 정보·뉴스 — Web Audio 로 그 자리에서 생성, 외부 CDN 0)
+     ⑤ 480p 초안 저장 뒤 '무료 업스케일 연계' 카드(외부 무료 업스케일러 안내 + 1080p 내장 업스케일)
+     ⑥ #verTag·푸터 v3.1 일치, AI 영상 미연결 상시 안내를 3단계 패널 맨 위로, 모바일 390px 팀 칩 넘침 0
    - robots.txt(Disallow: /) + meta robots(noindex)
   ============================================================================
 -->
@@ -510,6 +519,68 @@
     .imgcard canvas{width:64px}
     .footin{flex-direction:column;align-items:flex-start}
   }
+  /* ── v3.1 1단계 완성판: 기본 배경 4종 · 기본 BGM 3종 · 드라이브 업로드 · 배포 패키지 ── */
+  .presetbox,.bgmkit{margin:11px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(167,139,250,.42);background:linear-gradient(180deg,rgba(167,139,250,.13),rgba(167,139,250,.03))}
+  .presetbox .ah,.bgmkit .ah{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:900}
+  .presetbox .ah .badge2,.bgmkit .ah .badge2{margin-left:auto}
+  .presetbox p,.bgmkit p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .presetgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+  .presetcard{display:flex;flex-direction:column;gap:5px;min-width:0;padding:7px;border-radius:11px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:11.5px;font-weight:800;cursor:pointer;text-align:left}
+  .presetcard:hover{border-color:rgba(167,139,250,.6)}
+  .presetcard.on{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.1);color:var(--gold)}
+  .presetcard canvas{width:100%;height:auto;border-radius:7px;border:1px solid var(--line);background:#0A0E15}
+  .presetcard small{font-size:10px;font-weight:700;color:var(--muted)}
+  .presetcard.on small{color:#E8D27A}
+  .bgmgrid{display:grid;gap:7px;margin-top:9px}
+  .bgmcard{padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:#101722}
+  .bgmcard.on{border-color:rgba(79,255,208,.5);background:rgba(79,255,208,.07)}
+  .bgmcard .bh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--ink)}
+  .bgmcard .bh .badge2{margin-left:auto}
+  .bgmcard small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5}
+  .bgmcard .brow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .bgmcard .brow .btn{flex:1 1 110px}
+  .finishbox{margin:12px 0 0;padding:12px;border-radius:13px;border:1px solid rgba(79,255,208,.45);background:linear-gradient(180deg,rgba(79,255,208,.11),rgba(79,255,208,.02))}
+  .finishbox h3{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:900}
+  .finishbox h3 .badge2{margin-left:auto}
+  .finishbox p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .finishbox b{color:var(--mint)}
+  .fintabs{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .thumbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+  .thcell{min-width:0;padding:7px;border-radius:10px;border:1px solid var(--line);background:#0C1219}
+  .thcell span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .thcell canvas,.thcell img{width:100%;height:auto;border-radius:7px;border:1px solid var(--line);background:#0A0E15}
+  .finvid{margin-top:8px;padding:8px;border-radius:10px;border:1px dashed var(--line-2);background:#0C1219}
+  .finvid video{width:100%;max-height:260px;border-radius:8px;background:#000}
+  .finvid .vm{font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.5}
+  .drvrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .drvrow .btn{flex:1 1 150px}
+  .drvstat{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:12px;font-weight:800;color:var(--gold);line-height:1.55}
+  .drvstat.ok{color:var(--mint);border-color:rgba(79,255,208,.42);background:rgba(79,255,208,.07)}
+  .drvstat.err{color:#FCA5A5;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.07)}
+  .drvlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .drvlist li{padding:7px 9px;border-radius:8px;background:#101722;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:break-all}
+  .drvlist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06);color:#D1FAE5}
+  .drvlist li.err{border-color:rgba(248,113,113,.42);background:rgba(248,113,113,.07);color:#FCA5A5}
+  .drvlist a{color:var(--gold);font-weight:900}
+  .pkgbox{margin:11px 0 0;padding:11px;border-radius:11px;border:1px solid rgba(250,204,21,.4);background:linear-gradient(180deg,rgba(250,204,21,.1),rgba(250,204,21,.02))}
+  .pkgbox .ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--gold)}
+  .pkgbox .ph .badge2{margin-left:auto}
+  .pkgtext{width:100%;min-height:150px;margin-top:7px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0B111B;color:#DDE7F5;font-size:11.5px;line-height:1.65;font-family:inherit;resize:vertical;word-break:keep-all}
+  .pkgbox .copyrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .pkgbox .copyrow .btn{flex:1 1 130px}
+  .upcard{margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1px solid rgba(250,204,21,.5);background:linear-gradient(180deg,rgba(250,204,21,.13),rgba(250,204,21,.03));display:none}
+  .upcard.on{display:block}
+  .upcard .uh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--gold)}
+  .upcard .uh .badge2{margin-left:auto}
+  .upcard p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .upcard p b{color:var(--gold)}
+  .upcard .row{margin-top:8px}
+  .aivoff.top{margin:0 0 12px;padding:11px 12px;border-style:solid;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.11);color:var(--ink);font-size:12.5px;font-weight:800}
+  @media (max-width:520px){
+    .presetgrid{grid-template-columns:minmax(0,1fr)}
+    .thumbs{grid-template-columns:minmax(0,1fr)}
+    .teamstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -529,7 +600,7 @@
     </a>
     <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
     <span class="assign" id="assignTop" title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">A 총괄</b></span>
-    <span class="ver" id="verTag">v3.0</span>
+    <span class="ver" id="verTag">v3.1</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
@@ -663,6 +734,13 @@
       <section data-panel="2" id="panel2" aria-labelledby="ph2" hidden>
         <div class="phead"><span class="badge gold">2단계</span><h2 id="ph2">이미지</h2></div>
         <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나 <b>드라이브에서 가져오거나</b>, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
+        <div class="presetbox" id="presetBox">
+          <div class="ah">🎨 기본 배경 4종<span class="badge2" id="presetBadge">내장 · 네트워크 0</span></div>
+          <p>외부 연결 없이 바로 깔리는 <b>기본 배경 4종</b>입니다. 카드를 누르면 <b>지금 고른 장면</b>에 바로 들어가고, 아래 버튼은 장면 전체에 고루 깝니다. 사진을 올리면 그 장면은 사진이 우선입니다.</p>
+          <div class="presetgrid" id="presetGrid"></div>
+          <div class="row"><button type="button" class="btn sm" id="presetAllBtn">4종을 전 장면에 고루 깔기</button></div>
+          <p class="hint" id="presetNote">무드 카드는 배색만 바꾸고, 기본 배경은 바다·실내·뉴스룸처럼 <b>장면의 그림</b>을 그립니다. 둘 다 사진이 없는 장면에만 쓰입니다.</p>
+        </div>
         <div class="drivebox" id="driveBox">
           <div class="dh"><b>📁 팀 드라이브 Korea25c@gmail.com · 4팀 보관실</b><span class="badge2" id="driveBadge">미연결</span></div>
           <p>장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>팀 드라이브(Korea25c@gmail.com)</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
@@ -694,6 +772,7 @@
       <section data-panel="3" id="panel3" aria-labelledby="ph3" hidden>
         <div class="phead"><span class="badge gold">3단계</span><h2 id="ph3">영상</h2></div>
         <p class="pdesc">사진에 천천히 확대·이동하는 카메라 모션(<b>Ken Burns</b>)을 넣습니다. 이건 무료이고, 장면마다 다르게 고를 수 있습니다.</p>
+        <p class="aivoff top" id="aiVidOff">💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
         <label class="fl">비율</label>
         <div class="seg" id="ratioSeg" role="group" aria-label="영상 비율">
           <button type="button" data-ratio="9:16" class="on" aria-pressed="true">9:16<small>1080×1920</small></button>
@@ -710,7 +789,6 @@
           <div class="costline"><span>1순위 Pika</span><b>720p $0.04/초 · 1080p $0.06/초</b></div>
           <div class="costline"><span>2순위 Kling</span><b>$0.11~$0.17/초</b><span class="badge2">나중에 켜짐</span></div>
           <p class="envline">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 업스케일합니다 · AI 영상 API 키는 서버에만</p>
-          <p class="aivoff" id="aiVidOff" hidden>💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
           <p class="costline" id="aiVidCost">지정 0장면 — 지금 $0.00</p>
           <p class="aiwarn" id="aiVidNote" hidden></p>
         </div>
@@ -824,6 +902,12 @@
       <section data-panel="5" id="panel5" aria-labelledby="ph5" hidden>
         <div class="phead"><span class="badge gold">5단계</span><h2 id="ph5">음악</h2></div>
         <p class="pdesc">BGM(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 줄어들고(<b>덕킹</b>), 마지막 1초는 페이드아웃합니다.</p>
+        <div class="bgmkit" id="bgmKit">
+          <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge">내장 생성 · CDN 0</span></div>
+          <p>외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다(Web Audio). <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 BGM 이 있으면 그 자리를 바꿉니다.</p>
+          <div class="bgmgrid" id="bgmGrid"></div>
+          <p class="hint" id="bgmKitNote">만들어진 음악도 올린 파일과 똑같이 덕킹·페이드아웃·녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
+        </div>
         <div class="atbox">
           <div class="at-head"><b>🎵 배경음악</b><span class="at-meta" id="bgmMeta">파일 없음</span></div>
           <div class="row">
@@ -869,6 +953,60 @@
           <span class="recbar"><i id="recBar"></i></span>
         </div>
         <div class="saved" id="savedInfo" role="status" aria-live="polite"></div>
+
+        <!-- v3.1 — 480p 초안 저장 뒤 무료 업스케일 연계 동선 -->
+        <div class="upcard" id="upCard" role="status" aria-live="polite">
+          <div class="uh">🔍 480p 초안 저장됨 — 이제 무료 업스케일<span class="badge2" id="upCardBadge">초안 검수용</span></div>
+          <p><b>토큰·크레딧을 아끼는 순서</b>입니다: 초안(480p)으로 장면·자막·소리를 먼저 확인하고, 마음에 들 때만 1080p로 한 번 더 저장하세요. 같은 렌더를 두 번 하지 않아 시간과 비용이 줄어듭니다.</p>
+          <p>이 브라우저에서 바로 <b>1080p로 다시 녹화</b>하거나, 외부 무료 업스케일러에 초안 파일을 올려 키우는 방법도 있습니다.</p>
+          <div class="row">
+            <button type="button" class="btn sm primary" id="upCardFinalBtn">🎬 1080p 내장 업스케일로 저장</button>
+            <a class="btn sm ghost" id="upCardExtLink" href="https://tohd.video/" target="_blank" rel="noopener">외부 무료 업스케일러 열기 ↗</a>
+          </div>
+          <p class="hint" style="margin-top:7px">외부 도구는 그 사이트의 무료 범위·파일 길이·해상도 제한을 따릅니다(사이트 안내에 WebM 입력·브라우저 처리·무료 1080p가 적혀 있습니다). 저희 화면은 <b>후보 안내만</b> 하며 파일을 자동으로 보내지 않습니다.</p>
+        </div>
+
+        <!-- v3.1 — 원스톱 마무리 카드: 썸네일 16:9/9:16 + 최종 영상 확인 + 배포 패키지 -->
+        <div class="finishbox" id="finishBox">
+          <h3>🚀 원스톱 마무리 — 드라이브 저장 · 배포 문안<span class="badge2" id="finBadge">v3.1</span></h3>
+          <p>썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>팀 보관실</b>에 올린 뒤, 유튜브·블로그 문안을 <b>한 번에 복사</b>해 끝냅니다.</p>
+          <div class="thumbs">
+            <div class="thcell"><span>16:9 썸네일 (유튜브·블로그)</span><canvas id="finThumb169" width="480" height="270" aria-label="16:9 썸네일 미리보기"></canvas></div>
+            <div class="thcell"><span>9:16 썸네일 (쇼츠·릴스)</span><canvas id="finThumb916" width="270" height="480" aria-label="9:16 썸네일 미리보기"></canvas></div>
+          </div>
+          <div class="finvid" id="finVidBox">
+            <video id="finVideo" controls playsinline preload="metadata" hidden></video>
+            <div class="vm" id="finVidMeta">아직 저장한 영상이 없습니다 — 아래 <b>480p 초안</b>이나 <b>1080p 최종</b>을 저장하면 여기서 바로 확인할 수 있습니다.</div>
+          </div>
+          <label class="fl" for="drvWhere">올릴 곳</label>
+          <select class="inp" id="drvWhere">
+            <option value="team">팀 보관실 (지금 팀 폴더)</option>
+            <option value="root">내 드라이브 루트</option>
+          </select>
+          <p class="hint" id="drvWhereNote">B 기획 → 02_B기획_보관실 · A 총괄 → 01_A총괄_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실</p>
+          <div class="drvrow">
+            <button type="button" class="btn sm gold" id="drvConnectBtn">🔗 구글 드라이브 연결하기</button>
+            <button type="button" class="btn sm" id="drvUploadBtn">☁ 드라이브에 올리기 (영상·SRT·포스터)</button>
+          </div>
+          <p class="drvstat" id="drvStat" role="status" aria-live="polite" hidden></p>
+          <ul class="drvlist" id="drvList"></ul>
+          <div class="pkgbox">
+            <div class="ph">📦 배포 패키지 — 자동 문안<span class="badge2" id="pkgBadge">제목·대본 기준</span></div>
+            <label class="fl" for="pkgYt">유튜브용 (제목·설명란·해시태그·고정댓글)</label>
+            <textarea class="pkgtext" id="pkgYt" rows="9" readonly aria-label="유튜브용 문안"></textarea>
+            <div class="copyrow">
+              <button type="button" class="btn sm gold" id="pkgYtCopy">유튜브 문안 복사</button>
+            </div>
+            <label class="fl" for="pkgWp">워드프레스 블로그용 (제목·도입 요약·이미지 캡션)</label>
+            <textarea class="pkgtext" id="pkgWp" rows="9" readonly aria-label="블로그용 문안"></textarea>
+            <div class="copyrow">
+              <button type="button" class="btn sm gold" id="pkgWpCopy">블로그 문안 복사</button>
+              <button type="button" class="btn sm ghost" id="pkgAllCopy">전체 복사</button>
+              <button type="button" class="btn sm ghost" id="pkgRefreshBtn">문안 다시 만들기</button>
+            </div>
+            <p class="hint" id="pkgNote">제목·한 줄 문구·대본·장면 자막으로 만듭니다. 마음에 안 드는 줄은 그대로 고쳐 쓰셔도 됩니다(복사한 뒤 붙여넣기).</p>
+          </div>
+        </div>
         <div class="hubbox">
           <h3>5호 상황판에 기록하기</h3>
           <p>제목·날짜·길이·썸네일·장면 정보를 <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">상황판(/hub/)</a>의 기록 형식 그대로 보냅니다. 상황판 파일은 건드리지 않고 기록만 넘깁니다. 지금 팀(<b id="hubTeamName">A 총괄</b>) 이름이 함께 붙어 상황판에서 <b>팀별로 골라 볼 수</b> 있습니다.</p>
@@ -899,7 +1037,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.0 (3단계) · 2026.12.11</span>
+      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.1 (1단계 완성판) · 2026.12.12</span>
       <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -979,7 +1117,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.0";
+  var VERSION = "3.1";
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -1256,7 +1394,7 @@
     var total = n || SCENES_SHORT;
     for (var i = 0; i < total; i++){
       out.push({ sub:"", narr:"", mood:"", dur:10, motion: MOTIONS[i % 4][0], seed: i + 1, variant: 0, img:null, imgName:"",
-                 imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false });   /* v2.0 — AI 영상·프롬프트·저장본 표시 */
+                 imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false, preset:"" });   /* v3.1 — 기본 배경 4종 */
     }
     return out;
   }
@@ -1963,6 +2101,8 @@
     var m = motionParams(info.scene.motion, info.p);
     if (info.scene.img && info.scene.img.complete !== false){
       drawPhotoCover(g, info.scene.img, W, H, m);
+    } else if (info.scene.preset && presetValid(info.scene.preset)){
+      paintPresetScene(g, W, H, info.scene, m);      /* v3.1 — 기본 배경 4종 */
     } else {
       paintMood(g, W, H, info.scene, m);
     }
@@ -2017,6 +2157,7 @@
     var d = draftDims();
     paint(ctx, d.w, d.h, sceneStart(state.scene), { guides: state.safe });
     updateTimeLabel(sceneStart(state.scene));
+    try { syncPresetCards(); } catch (e){}      /* v3.1 — 지금 장면에 적용된 기본 배경 표시 */
   }
 
   function stopPlay(){
@@ -2149,6 +2290,7 @@
     }
     updateFormatNotice();
     updateVoiceFit();      /* v3.0.5 — 성우 음성을 바꿔도 무음 안내를 다시 계산 */
+    try { syncBgmKit(); } catch (e){}   /* v3.1 — 기본 BGM 카드의 '사용 중' 표시 */
   }
 
   function setAudioBuffer(slot, buf, name, blob, keepParts){
@@ -2553,6 +2695,9 @@
       return;
     }
     download(blob, name);
+    rememberSavedVideo(blob, name, mode, mime, dims);     /* v3.1 — 마무리 카드·드라이브 업로드용 */
+    var upc = $("#upCard");
+    if (upc) upc.classList.toggle("on", mode !== "final");  /* v3.1 — 초안이면 무료 업스케일 동선 */
     var note = isMp4(mime)
       ? "MP4 (이 브라우저가 MP4 녹화를 지원합니다)"
       : "WebM (이 브라우저가 MP4 녹화를 지원하지 않아 WebM으로 저장했습니다)";
@@ -2743,7 +2888,7 @@
       var el = $("#main");
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth", block:"start" });
     }
-    if (n === 6) refreshHubThumb();   /* v2.0 — 6단계를 열면 이번 편 썸네일을 만든다 */
+    if (n === 6){ refreshHubThumb(); refreshFinish(true); }   /* v2.0 — 썸네일 · v3.1 — 마무리 카드 */
     if (n === 4) updateVoiceFit();    /* v3.0.5 — 4단계를 열면 음성 길이·무음 안내를 바로 보여 준다 */
   }
 
@@ -2935,6 +3080,7 @@
         sc.imgName = "";
         sc.imgBlob = null;
         sc.hasImgFlag = false;
+        sc.preset = "";            /* v3.1 — 다시 만들면 기본 배경도 함께 해제 */
         syncImageCard(i);
         refreshAll();
         dropAsset("img", i);
@@ -2951,10 +3097,12 @@
         state.scenes[i].imgName = "";
         state.scenes[i].imgBlob = null;
         state.scenes[i].hasImgFlag = false;
+        state.scenes[i].preset = "";   /* v3.1 — 기본 배경도 함께 뺀다 */
         syncImageCard(i);
         refreshAll();
         dropAsset("img", i);
         saveState();
+        syncPresetCards();
         toast((i + 1) + "장면 사진을 뺐습니다 — 무드 카드로 돌아갑니다.");
       });
     });
@@ -3017,11 +3165,11 @@
     var sc = state.scenes[i];
     var tag = document.querySelector('[data-tag="' + i + '"]');
     if (tag){
-      tag.textContent = sc.img ? "내 사진" : "무드 카드";
-      tag.classList.toggle("photo", !!sc.img);
+      tag.textContent = sc.img ? "내 사진" : (sc.preset && PRESET_NAME[sc.preset] ? "기본 배경 · " + PRESET_NAME[sc.preset] : "무드 카드");
+      tag.classList.toggle("photo", !!(sc.img || sc.preset));
     }
     var clr = document.querySelector('[data-clear="' + i + '"]');
-    if (clr) clr.hidden = !sc.img;
+    if (clr){ clr.hidden = !(sc.img || sc.preset); clr.textContent = sc.img ? "사진 빼기" : "배경 빼기"; }
     var pe = document.querySelector('[data-promptedit="' + i + '"]');
     if (pe && document.activeElement !== pe){
       var own = (sc.imgPrompt || "").trim();
@@ -3319,7 +3467,8 @@
       voiceDurs: (state.voiceDurs || []).map(function(x){ return Math.round((Number(x) || 0) * 100) / 100; }),
       scenes: state.scenes.map(function(s){
         return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, seed:s.seed, variant:s.variant,
-                 aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", imgPrompt: s.imgPrompt || "", hasImg: !!s.img };
+                 aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", imgPrompt: s.imgPrompt || "",
+                 hasImg: !!s.img, preset: presetValid(s.preset) ? s.preset : "" };
       })
     };
   }
@@ -3355,7 +3504,7 @@
     PROJ.lastAt = Date.now();
     setChip(ok ? "ok" : "err");
     renderProjList();
-    if (state.step === 6) refreshHubThumb();
+    if (state.step === 6){ refreshHubThumb(); try { refreshPackages(); } catch (e){} }
   }
 
   function renderProjList(){
@@ -4263,6 +4412,7 @@
         state.scenes[i].imgName = String(s.imgName || "");
         state.scenes[i].imgPrompt = String(s.imgPrompt || "");
         state.scenes[i].hasImgFlag = !!s.hasImg;
+        state.scenes[i].preset = presetValid(s.preset) ? s.preset : "";   /* v3.1 — 기본 배경 */
       });
     }
     if (!state.text.script && !state.scenes.some(function(s){ return (s.sub || "").trim(); })){
@@ -6183,6 +6333,7 @@
     /* v2.0 — 2단계: 입력 연결·저장 상태·AI 패널·프로젝트 목록·저장본 복원 */
     bindV2();
     bindV3();
+    bindV31();        /* v3.1 — 기본 배경·기본 BGM·드라이브 업로드·배포 패키지 */
     syncQual();
     syncModeUI();
     syncTeamUsage();
@@ -6207,17 +6358,931 @@
     proxyHealth({ silent: true });
   }
 
+  /* ══════════════════════════════════════════════════════════
+     v3.1 — 2단계 기본 배경 4종 (내장 · 외부 네트워크 0)
+     · 사진이 없는 장면에만 쓰인다. 장면마다 하나 고를 수 있고, 없으면 무드 카드.
+     · 캔버스 벡터로 그려서 480p 미리보기부터 1080p 녹화까지 같은 그림이 나온다.
+     ══════════════════════════════════════════════════════════ */
+  var PRESETS = [
+    { id:"gwangalli", name:"광안리 · 바다", note:"밤바다 · 다리 불빛" },
+    { id:"indoor",    name:"따뜻한 실내",   note:"촛불 · 램프 온기" },
+    { id:"newsroom",  name:"시니어 뉴스룸", note:"차분한 스튜디오" },
+    { id:"gold",      name:"골드 포인트",   note:"검정 + 금색 여백" }
+  ];
+  var PRESET_NAME = {};
+  PRESETS.forEach(function(p){ PRESET_NAME[p.id] = p.name; });
+  function presetValid(id){ return !!PRESET_NAME[id]; }
+
+  function presetDot(g, x, y, r, color){
+    g.fillStyle = color;
+    g.beginPath(); g.arc(x, y, Math.max(0.6, r), 0, Math.PI * 2); g.fill();
+  }
+  function presetSetup(g, W, H, m){
+    m = m || {};
+    g.save();
+    g.translate(W / 2 + (m.dx || 0) * W, H / 2 + (m.dy || 0) * H);
+    g.scale(m.z || 1, m.z || 1);
+    g.translate(-W / 2, -H / 2);
+  }
+
+  /* 광안리 · 밤바다 — 수평선, 도시 실루엣, 다리 불빛, 물결 반사 */
+  function drawPresetGwangalli(g, W, H){
+    var rnd = mulberry32(20261212);
+    var X = -W * 0.3, Y = -H * 0.3, WW = W * 1.6, HH = H * 1.6, hz = H * 0.58, i;
+    var sky = g.createLinearGradient(X, Y, X + WW * 0.25, hz);
+    sky.addColorStop(0, "#04060E"); sky.addColorStop(0.45, "#0A1A31"); sky.addColorStop(1, "#1B4168");
+    g.fillStyle = sky; g.fillRect(X, Y, WW, HH);
+    var hg = g.createRadialGradient(W * 0.62, hz, 0, W * 0.62, hz, W * 0.62);
+    hg.addColorStop(0, "rgba(250,204,21,.22)"); hg.addColorStop(0.55, "rgba(250,204,21,.06)"); hg.addColorStop(1, "rgba(250,204,21,0)");
+    g.fillStyle = hg; g.fillRect(X, Y, WW, HH);
+    var sea = g.createLinearGradient(0, hz, 0, Y + HH);
+    sea.addColorStop(0, "#0B2239"); sea.addColorStop(0.5, "#071523"); sea.addColorStop(1, "#03070D");
+    g.fillStyle = sea; g.fillRect(X, hz, WW, Y + HH - hz);
+    /* 도시 실루엣 */
+    g.fillStyle = "#050810";
+    var bx = X + WW * 0.03;
+    while (bx < W * 0.66){
+      var bw = W * (0.028 + 0.05 * rnd()), bh = H * (0.045 + 0.17 * rnd());
+      g.fillRect(bx, hz - bh, bw, bh + 1);
+      if (rnd() > 0.55){ g.fillStyle = "rgba(250,204,21,.35)"; g.fillRect(bx + bw * 0.2, hz - bh * 0.7, bw * 0.18, Math.max(1, H * 0.004)); g.fillStyle = "#050810"; }
+      bx += bw + W * 0.006;
+    }
+    /* 다리 케이블 */
+    g.strokeStyle = "rgba(147,197,253,.38)"; g.lineWidth = Math.max(1, W * 0.0035);
+    g.beginPath(); g.moveTo(W * 0.30, hz); g.quadraticCurveTo(W * 0.64, hz - H * 0.21, W * 1.04, hz - H * 0.02); g.stroke();
+    g.strokeStyle = "rgba(203,225,255,.55)"; g.lineWidth = Math.max(1, W * 0.0022);
+    g.beginPath(); g.moveTo(W * 0.34, hz - H * 0.004); g.quadraticCurveTo(W * 0.68, hz - H * 0.05, W * 1.04, hz - H * 0.014); g.stroke();
+    for (i = 0; i <= 18; i++){
+      var t = i / 18, it = 1 - t;
+      var lx = it * it * W * 0.30 + 2 * it * t * W * 0.64 + t * t * W * 1.04;
+      var ly = it * it * hz + 2 * it * t * (hz - H * 0.21) + t * t * (hz - H * 0.02);
+      presetDot(g, lx, ly, Math.max(1.1, W * 0.0042), "rgba(255,228,140,.9)");
+    }
+    /* 물결 반사 */
+    for (i = 0; i < 46; i++){
+      var rx = X + WW * rnd(), ry = hz + H * (0.03 + 0.36 * rnd());
+      g.fillStyle = "rgba(250,204,21," + (0.05 + 0.15 * rnd()).toFixed(3) + ")";
+      g.fillRect(rx, ry, W * (0.012 + 0.05 * rnd()), Math.max(1, H * 0.0042));
+    }
+    /* 아래쪽 따뜻한 산책로 불빛 */
+    var wg = g.createRadialGradient(W * 0.2, H * 1.02, 0, W * 0.2, H * 1.02, W * 0.6);
+    wg.addColorStop(0, "rgba(245,158,11,.30)"); wg.addColorStop(1, "rgba(245,158,11,0)");
+    g.fillStyle = wg; g.fillRect(X, hz, WW, Y + HH - hz);
+  }
+
+  /* 따뜻한 실내 — 창가의 밤, 펜던트 램프, 선반 위 촛불 */
+  function drawPresetIndoor(g, W, H){
+    var rnd = mulberry32(7788);
+    var X = -W * 0.3, Y = -H * 0.3, WW = W * 1.6, HH = H * 1.6, i;
+    var bg = g.createLinearGradient(X, Y, X + WW * 0.45, Y + HH);
+    bg.addColorStop(0, "#251708"); bg.addColorStop(0.42, "#301E11"); bg.addColorStop(1, "#140C07");
+    g.fillStyle = bg; g.fillRect(X, Y, WW, HH);
+    /* 창 — 밤하늘과 달 */
+    var wx = W * 0.06, wy = H * 0.10, ww = W * 0.30, wh = H * 0.30;
+    var wg = g.createLinearGradient(wx, wy, wx + ww * 0.45, wy + wh);
+    wg.addColorStop(0, "#3A6188"); wg.addColorStop(0.52, "#1E3854"); wg.addColorStop(1, "#101E30");
+    g.fillStyle = wg; roundRect(g, wx, wy, ww, wh, W * 0.02); g.fill();
+    g.save(); roundRect(g, wx, wy, ww, wh, W * 0.02); g.clip();
+    var mg = g.createRadialGradient(wx + ww * 0.72, wy + wh * 0.26, 0, wx + ww * 0.72, wy + wh * 0.26, ww * 0.55);
+    mg.addColorStop(0, "rgba(232,244,255,.52)"); mg.addColorStop(1, "rgba(232,244,255,0)");
+    g.fillStyle = mg; g.fillRect(wx, wy, ww, wh);
+    presetDot(g, wx + ww * 0.72, wy + wh * 0.26, Math.max(2, W * 0.014), "rgba(240,248,255,.78)");
+    presetDot(g, wx + ww * 0.22, wy + wh * 0.18, Math.max(0.9, W * 0.004), "rgba(240,248,255,.55)");
+    presetDot(g, wx + ww * 0.40, wy + wh * 0.34, Math.max(0.8, W * 0.0035), "rgba(240,248,255,.45)");
+    g.restore();
+    g.strokeStyle = "rgba(168,116,68,.96)"; g.lineWidth = Math.max(3, W * 0.013);
+    roundRect(g, wx, wy, ww, wh, W * 0.02); g.stroke();
+    g.lineWidth = Math.max(2, W * 0.007);
+    g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh);
+    g.moveTo(wx, wy + wh * 0.46); g.lineTo(wx + ww, wy + wh * 0.46); g.stroke();
+    g.fillStyle = "rgba(146,99,58,.95)";
+    g.fillRect(wx - W * 0.014, wy + wh, ww + W * 0.028, Math.max(2, H * 0.012));
+    /* 펜던트 램프 (오른쪽 위) */
+    var lx = W * 0.76, ly = H * 0.22;
+    var halo = g.createRadialGradient(lx, ly, 0, lx, ly, W * 0.46);
+    halo.addColorStop(0, "rgba(255,226,152,.55)"); halo.addColorStop(0.30, "rgba(245,158,11,.19)"); halo.addColorStop(1, "rgba(245,158,11,0)");
+    g.fillStyle = halo; g.fillRect(X, Y, WW, HH);
+    g.strokeStyle = "rgba(42,27,15,.9)"; g.lineWidth = Math.max(1.5, W * 0.005);
+    g.beginPath(); g.moveTo(lx, Y); g.lineTo(lx, ly - H * 0.05); g.stroke();
+    g.fillStyle = "rgba(40,25,13,.95)";
+    g.beginPath();
+    g.moveTo(lx - W * 0.075, ly); g.lineTo(lx + W * 0.075, ly);
+    g.lineTo(lx + W * 0.042, ly - H * 0.052); g.lineTo(lx - W * 0.042, ly - H * 0.052);
+    g.closePath(); g.fill();
+    presetDot(g, lx, ly + H * 0.010, Math.max(2, W * 0.016), "rgba(255,242,196,.92)");
+    /* 선반 + 화분 + 촛불 */
+    var sy = H * 0.50;
+    g.fillStyle = "rgba(96,63,34,.96)"; g.fillRect(X, sy, WW, Math.max(3, H * 0.016));
+    g.fillStyle = "rgba(255,214,140,.14)"; g.fillRect(X, sy, WW, Math.max(1, H * 0.003));
+    g.strokeStyle = "rgba(26,34,20,.92)"; g.lineWidth = Math.max(2, W * 0.005);
+    for (i = 0; i < 5; i++){
+      var bx = W * (0.275 + i * 0.013);
+      g.beginPath(); g.moveTo(bx, sy);
+      g.quadraticCurveTo(bx - W * 0.018, sy - H * 0.045, bx + W * (0.028 - i * 0.011), sy - H * (0.065 + 0.02 * i));
+      g.stroke();
+    }
+    g.fillStyle = "rgba(42,29,17,.96)";
+    roundRect(g, W * 0.252, sy - H * 0.034, W * 0.072, H * 0.034, W * 0.008); g.fill();
+    g.fillStyle = "#F6E7CF";
+    roundRect(g, W * 0.565, sy - H * 0.076, W * 0.046, H * 0.076, W * 0.008); g.fill();
+    var fg = g.createRadialGradient(W * 0.588, sy - H * 0.098, 0, W * 0.588, sy - H * 0.098, W * 0.13);
+    fg.addColorStop(0, "rgba(255,248,214,.96)"); fg.addColorStop(0.30, "rgba(250,204,21,.42)"); fg.addColorStop(1, "rgba(250,204,21,0)");
+    g.fillStyle = fg; g.beginPath(); g.ellipse(W * 0.588, sy - H * 0.096, W * 0.033, H * 0.025, 0, 0, Math.PI * 2); g.fill();
+    /* 아래쪽 테이블 */
+    var ty = H * 0.74;
+    var tg = g.createLinearGradient(0, ty, 0, Y + HH);
+    tg.addColorStop(0, "rgba(122,76,39,.55)"); tg.addColorStop(1, "rgba(32,19,10,.95)");
+    g.fillStyle = tg; g.fillRect(X, ty, WW, Y + HH - ty);
+    g.fillStyle = "rgba(255,214,140,.13)"; g.fillRect(X, ty, WW, Math.max(1, H * 0.004));
+    /* 보케 */
+    for (i = 0; i < 16; i++){
+      presetDot(g, X + WW * rnd(), Y + HH * 0.52 * rnd(), W * (0.006 + 0.028 * rnd()), "rgba(253,230,138," + (0.05 + 0.13 * rnd()).toFixed(3) + ")");
+    }
+    var vig = g.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.18, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+    vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.38)");
+    g.fillStyle = vig; g.fillRect(X, Y, WW, HH);
+  }
+
+  /* 시니어 뉴스룸 — 차분한 패널, 링라이트, 데스크와 마이크 */
+  function drawPresetNewsroom(g, W, H){
+    var X = -W * 0.3, Y = -H * 0.3, WW = W * 1.6, HH = H * 1.6, i;
+    var bg = g.createLinearGradient(X, Y, X + WW, Y + HH);
+    bg.addColorStop(0, "#080E17"); bg.addColorStop(0.5, "#14202F"); bg.addColorStop(1, "#080E17");
+    g.fillStyle = bg; g.fillRect(X, Y, WW, HH);
+    var px = W * 0.11, py = H * 0.10, pw = W * 0.78, ph = H * 0.46;
+    var pg = g.createLinearGradient(px, py, px + pw, py + ph);
+    pg.addColorStop(0, "rgba(30,58,95,.94)"); pg.addColorStop(0.55, "rgba(21,42,70,.94)"); pg.addColorStop(1, "rgba(12,24,40,.94)");
+    g.fillStyle = pg; roundRect(g, px, py, pw, ph, W * 0.02); g.fill();
+    g.strokeStyle = "rgba(96,165,250,.34)"; g.lineWidth = Math.max(1, W * 0.003); g.stroke();
+    g.save(); g.beginPath(); roundRect(g, px, py, pw, ph, W * 0.02); g.clip();
+    g.strokeStyle = "rgba(147,197,253,.10)"; g.lineWidth = Math.max(1, W * 0.002);
+    for (i = 1; i < 9; i++){
+      g.beginPath(); g.moveTo(px + pw * i / 9, py); g.lineTo(px + pw * i / 9, py + ph); g.stroke();
+    }
+    for (i = 1; i < 6; i++){
+      g.beginPath(); g.moveTo(px, py + ph * i / 6); g.lineTo(px + pw, py + ph * i / 6); g.stroke();
+    }
+    g.restore();
+    /* 패널의 금색 표식 */
+    g.fillStyle = "rgba(250,204,21,.85)";
+    roundRect(g, px + pw * 0.055, py + ph * 0.10, W * 0.052, Math.max(2, H * 0.008), W * 0.004); g.fill();
+    g.fillStyle = "rgba(226,236,250,.55)";
+    roundRect(g, px + pw * 0.055, py + ph * 0.20, pw * 0.30, Math.max(2, H * 0.006), W * 0.003); g.fill();
+    roundRect(g, px + pw * 0.055, py + ph * 0.27, pw * 0.22, Math.max(2, H * 0.006), W * 0.003); g.fill();
+    /* 링라이트 */
+    var rg = g.createRadialGradient(W * 0.17, H * 0.30, 0, W * 0.17, H * 0.30, W * 0.30);
+    rg.addColorStop(0, "rgba(79,255,208,.30)"); rg.addColorStop(0.4, "rgba(79,255,208,.08)"); rg.addColorStop(1, "rgba(79,255,208,0)");
+    g.fillStyle = rg; g.fillRect(X, Y, WW, H * 0.7);
+    /* 데스크 */
+    var ty = H * 0.70;
+    var tg = g.createLinearGradient(0, ty, 0, Y + HH);
+    tg.addColorStop(0, "#243044"); tg.addColorStop(0.25, "#18222F"); tg.addColorStop(1, "#0A0F17");
+    g.fillStyle = tg; g.fillRect(X, ty, WW, Y + HH - ty);
+    g.fillStyle = "rgba(147,197,253,.28)"; g.fillRect(X, ty, WW, Math.max(1, H * 0.005));
+    /* 마이크 */
+    g.fillStyle = "rgba(9,13,20,.95)";
+    roundRect(g, W * 0.62, ty - H * 0.045, W * 0.016, H * 0.05, W * 0.006); g.fill();
+    presetDot(g, W * 0.628, ty - H * 0.062, W * 0.028, "rgba(9,13,20,.95)");
+    g.strokeStyle = "rgba(147,197,253,.20)"; g.lineWidth = Math.max(1, W * 0.0035);
+    g.beginPath(); g.arc(W * 0.628, ty - H * 0.062, W * 0.038, Math.PI * 0.15, Math.PI * 0.85); g.stroke();
+    /* 데스크 위 은은한 반사 */
+    var dg = g.createRadialGradient(W * 0.5, ty + H * 0.02, 0, W * 0.5, ty + H * 0.02, W * 0.5);
+    dg.addColorStop(0, "rgba(96,165,250,.14)"); dg.addColorStop(1, "rgba(96,165,250,0)");
+    g.fillStyle = dg; g.fillRect(X, ty, WW, Y + HH - ty);
+  }
+
+  /* 골드 포인트 — 검정 여백 + 금색 빛, 글자가 잘 보이는 저자극 배경 */
+  function drawPresetGold(g, W, H){
+    var rnd = mulberry32(4242), i;
+    var X = -W * 0.3, Y = -H * 0.3, WW = W * 1.6, HH = H * 1.6;
+    var bg = g.createLinearGradient(X, Y, X + WW * 0.55, Y + HH);
+    bg.addColorStop(0, "#05060A"); bg.addColorStop(0.55, "#0C0F15"); bg.addColorStop(1, "#08090D");
+    g.fillStyle = bg; g.fillRect(X, Y, WW, HH);
+    var rg = g.createRadialGradient(W * 0.84, H * 0.86, 0, W * 0.84, H * 0.86, W * 0.95);
+    rg.addColorStop(0, "rgba(250,204,21,.50)"); rg.addColorStop(0.30, "rgba(234,179,8,.18)"); rg.addColorStop(1, "rgba(234,179,8,0)");
+    g.fillStyle = rg; g.fillRect(X, Y, WW, HH);
+    var rg2 = g.createRadialGradient(W * 0.12, H * 0.12, 0, W * 0.12, H * 0.12, W * 0.55);
+    rg2.addColorStop(0, "rgba(167,139,250,.20)"); rg2.addColorStop(1, "rgba(167,139,250,0)");
+    g.fillStyle = rg2; g.fillRect(X, Y, WW, HH);
+    /* 금색 원호 — 오른쪽 아래에서 올라오는 빛 */
+    for (i = 0; i < 5; i++){
+      g.strokeStyle = "rgba(250,204,21," + (0.30 - i * 0.05).toFixed(2) + ")";
+      g.lineWidth = Math.max(1, W * (0.004 - i * 0.0005));
+      g.beginPath();
+      g.arc(W * 0.86, H * 0.90, W * (0.18 + i * 0.10), Math.PI * 1.02, Math.PI * 1.72);
+      g.stroke();
+    }
+    /* 금색 대각 헤어라인 */
+    g.strokeStyle = "rgba(250,204,21,.16)"; g.lineWidth = Math.max(1, W * 0.0022);
+    g.beginPath(); g.moveTo(X + WW * 0.02, H * 0.36); g.lineTo(W * 0.64, Y + HH * 0.02); g.stroke();
+    g.beginPath(); g.moveTo(X + WW * 0.02, H * 0.44); g.lineTo(W * 0.86, Y + HH * 0.04); g.stroke();
+    /* 모서리 표식 */
+    g.strokeStyle = "rgba(250,204,21,.42)"; g.lineWidth = Math.max(1.5, W * 0.004);
+    g.beginPath(); g.moveTo(W * 0.09, H * 0.20); g.lineTo(W * 0.09, H * 0.135); g.lineTo(W * 0.155, H * 0.135); g.stroke();
+    g.beginPath(); g.moveTo(W * 0.91, H * 0.86); g.lineTo(W * 0.91, H * 0.925); g.lineTo(W * 0.845, H * 0.925); g.stroke();
+    /* 금가루 */
+    for (i = 0; i < 44; i++){
+      var sx = X + WW * rnd(), sy = Y + HH * rnd(), sr = W * (0.0016 + 0.0042 * rnd());
+      presetDot(g, sx, sy, sr, "rgba(253,230,138," + (0.14 + 0.42 * rnd()).toFixed(3) + ")");
+    }
+    /* 비네트 */
+    var vg = g.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.2, W * 0.5, H * 0.5, Math.max(W, H) * 0.86);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)");
+    g.fillStyle = vg; g.fillRect(X, Y, WW, HH);
+  }
+
+  function drawPresetBg(g, W, H, id){
+    if (id === "gwangalli") return drawPresetGwangalli(g, W, H);
+    if (id === "indoor") return drawPresetIndoor(g, W, H);
+    if (id === "newsroom") return drawPresetNewsroom(g, W, H);
+    return drawPresetGold(g, W, H);
+  }
+
+  /* 사진·무드 카드와 같은 자리에 같은 카메라 모션으로 그린다 */
+  function paintPresetScene(g, W, H, scene, m){
+    presetSetup(g, W, H, m);
+    drawPresetBg(g, W, H, scene.preset);
+    g.restore();
+  }
+
+  function presetThumb(id, w, h){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var g = cv.getContext("2d");
+    g.fillStyle = "#0B0F16"; g.fillRect(0, 0, w, h);
+    presetSetup(g, w, h, { z:1, dx:0, dy:0 });
+    drawPresetBg(g, w, h, id);
+    g.restore();
+    return cv;
+  }
+
+  /* 장면에 기본 배경을 적용한다(사진이 있으면 사진을 그대로 두고 안내만) */
+  function applyPresetToScene(i, id, silent){
+    var sc = state.scenes[i];
+    if (!sc || !presetValid(id)) return false;
+    if (sc.img){
+      if (!silent) toast((i + 1) + "장면에는 사진이 있어 기본 배경을 쓰지 않습니다 — 사진을 빼면 적용됩니다.");
+      return false;
+    }
+    sc.preset = id;
+    syncImageCard(i);
+    refreshAll();
+    if (!silent){ saveState(); toast((i + 1) + "장면 배경 — " + PRESET_NAME[id]); }
+    return true;
+  }
+  function applyPresetAll(){
+    var ids = PRESETS.map(function(p){ return p.id; });
+    var k = 0, used = 0;
+    state.scenes.forEach(function(sc, i){
+      if (sc.img) return;
+      sc.preset = ids[k % ids.length];
+      k++;
+      used++;
+      syncImageCard(i);
+    });
+    refreshAll();
+    saveState();
+    if (!used) toast("모든 장면에 사진이 있어 기본 배경을 깔 자리가 없습니다.");
+    else toast("장면 " + used + "개에 기본 배경 4종을 고루 깔았습니다.");
+  }
+  function buildPresetGrid(){
+    var host = $("#presetGrid");
+    if (!host) return;
+    host.innerHTML = "";
+    PRESETS.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "presetcard";
+      b.setAttribute("data-preset", p.id);
+      b.title = p.name + " — 지금 고른 장면(" + (state.scene + 1) + "장면)에 적용";
+      b.innerHTML = '<span>' + escHtml(p.name) + '</span><small>' + escHtml(p.note) + ' · 지금 장면에 적용</small>';
+      var cv = presetThumb(p.id, 176, 99);
+      b.insertBefore(cv, b.firstChild);
+      b.addEventListener("click", function(){
+        applyPresetToScene(state.scene, p.id);
+        syncPresetCards();
+      });
+      host.appendChild(b);
+    });
+    syncPresetCards();
+  }
+  function syncPresetCards(){
+    $all("#presetGrid .presetcard").forEach(function(b){
+      var on = (state.scenes[state.scene] || {}).preset === b.getAttribute("data-preset");
+      b.classList.toggle("on", on);
+    });
+    var badge = $("#presetBadge");
+    var n = state.scenes.filter(function(s){ return !!s.preset && !s.img; }).length;
+    if (badge) badge.textContent = n ? n + "장면 적용" : "내장 · 네트워크 0";
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v3.1 — 5단계 기본 BGM 3종 (Web Audio 로 그 자리에서 생성 · 외부 CDN 0)
+     ══════════════════════════════════════════════════════════ */
+  var BGMKIT = {
+    items: [
+      { id:"lofi",     name:"잔잔한 Lo-Fi",   note:"느린 4화음 패드 · 낮은 아르페지오", sec:20 },
+      { id:"acoustic", name:"따뜻한 어쿠스틱", note:"기타 같은 플럭 · 포근한 화음", sec:18 },
+      { id:"news",     name:"밝은 정보·뉴스",  note:"마림바 8분음표 · 가벼운 셰이커", sec:16 }
+    ],
+    cache: {}, src: null
+  };
+  function bgmItem(id){
+    for (var i = 0; i < BGMKIT.items.length; i++){ if (BGMKIT.items[i].id === id) return BGMKIT.items[i]; }
+    return BGMKIT.items[0];
+  }
+  function bgmChords(id){
+    if (id === "lofi") return [
+      [110.00, 220.00, 261.63, 329.63, 392.00],
+      [87.31, 174.61, 220.00, 261.63, 329.63],
+      [130.81, 196.00, 261.63, 329.63, 392.00],
+      [98.00, 196.00, 246.94, 293.66, 329.63]
+    ];
+    if (id === "acoustic") return [
+      [98.00, 196.00, 246.94, 392.00],
+      [73.42, 146.83, 220.00, 293.66],
+      [82.41, 164.81, 246.94, 329.63],
+      [65.41, 130.81, 196.00, 261.63]
+    ];
+    return [
+      [261.63, 329.63, 392.00],
+      [349.23, 440.00, 523.25],
+      [392.00, 493.88, 587.33],
+      [261.63, 329.63, 392.00]
+    ];
+  }
+  /* 결정적(항상 같은) 소리를 만든다 — 두 번 눌러도 같은 곡 */
+  function makeBgmPreset(id){
+    if (BGMKIT.cache[id]) return BGMKIT.cache[id];
+    var c = ensureAudio();
+    if (!c){ toast("이 브라우저는 소리 기능을 지원하지 않습니다."); return null; }
+    var item = bgmItem(id), sec = item.sec, sr = c.sampleRate, n = Math.floor(sr * sec);
+    var buf = c.createBuffer(2, n, sr);
+    var L = buf.getChannelData(0), R = buf.getChannelData(1);
+    var chords = bgmChords(id), bars = chords.length, barSec = sec / bars;
+    var rnd = mulberry32(id === "lofi" ? 101 : (id === "acoustic" ? 202 : 303));
+    var noise = new Float32Array(4096), i, k;
+    for (i = 0; i < 4096; i++) noise[i] = rnd() * 2 - 1;
+    var peak = 0;
+    for (i = 0; i < n; i++){
+      var t = i / sr;
+      var bi = Math.floor(t / barSec); if (bi >= bars) bi = bars - 1;
+      var local = t - bi * barSec;
+      var ch = chords[bi];
+      var s = 0;
+      if (id === "lofi"){
+        var padEnv = Math.min(1, local / 0.9) * Math.min(1, Math.max(0, barSec - local) / 1.1);
+        for (k = 0; k < ch.length; k++){
+          var vib = 1 + 0.0016 * Math.sin(2 * Math.PI * 0.13 * t + k);
+          s += Math.sin(2 * Math.PI * ch[k] * vib * t) * (k === 0 ? 0.50 : 0.21);
+        }
+        s *= padEnv * 0.5;
+        var ai = Math.floor(t / 0.5) % ch.length, at = t % 0.5;
+        s += Math.sin(2 * Math.PI * ch[(ai + 1) % ch.length] * 2 * t) * Math.exp(-at * 3.4) * 0.11;
+      } else if (id === "acoustic"){
+        var bEnv = Math.min(1, local / 0.04) * Math.exp(-local * 1.5);
+        s += Math.sin(2 * Math.PI * ch[0] * t) * bEnv * 0.34;
+        var step = Math.floor(t / 0.4), st = t % 0.4;
+        var note = ch[1 + (step % (ch.length - 1))];
+        var pEnv = Math.min(1, st / 0.006) * Math.exp(-st * 4.2);
+        s += (Math.sin(2 * Math.PI * note * t) + 0.35 * Math.sin(2 * Math.PI * note * 2 * t) + 0.12 * Math.sin(2 * Math.PI * note * 3 * t)) * pEnv * 0.20;
+      } else {
+        var mStep = Math.floor(t / 0.25), mt = t % 0.25;
+        var mNote = ch[mStep % ch.length] * 2;
+        var mEnv = Math.min(1, mt / 0.004) * Math.exp(-mt * 7.5);
+        s += (Math.sin(2 * Math.PI * mNote * t) + 0.3 * Math.sin(2 * Math.PI * mNote * 3 * t)) * mEnv * 0.26;
+        var bassEnv = Math.min(1, local / 0.05) * Math.exp(-local * 1.1);
+        s += Math.sin(2 * Math.PI * ch[0] * t) * bassEnv * 0.16;
+        var shStep = Math.floor(t / 0.5), sht = t % 0.5;
+        if (sht < 0.035){
+          var nz = noise[Math.floor(t * sr) % 4096] * Math.exp(-sht * 90) * 0.055;
+          s += nz;
+        }
+      }
+      if (s > peak) peak = s;
+      if (-s > peak) peak = -s;
+      /* 스테레오에 아주 약한 지연·음량차를 준다 */
+      L[i] = s;
+      R[i] = s * 0.94 + (id === "lofi" ? 0.02 * Math.sin(2 * Math.PI * 0.07 * t) : 0);
+    }
+    var g = peak > 0.0001 ? 0.82 / peak : 1;
+    for (i = 0; i < n; i++){ L[i] *= g; R[i] *= g; }
+    BGMKIT.cache[id] = buf;
+    return buf;
+  }
+  function bgmPreviewPreset(id){
+    var c = ensureAudio();
+    if (!c){ toast("이 브라우저는 소리 기능을 지원하지 않습니다."); return; }
+    try { if (c.state === "suspended") c.resume(); } catch (e){}
+    var buf = makeBgmPreset(id);
+    if (!buf) return;
+    if (BGMKIT.src){ try { BGMKIT.src.stop(); } catch (e){} BGMKIT.src = null; }
+    var s = c.createBufferSource(), g = c.createGain();
+    s.buffer = buf;
+    g.gain.value = 0.9;
+    s.connect(g); g.connect(c.destination);
+    try { s.start(c.currentTime + 0.03); } catch (e){ return; }
+    BGMKIT.src = s;
+    setTimeout(function(){ try { s.stop(); } catch (e){} if (BGMKIT.src === s) BGMKIT.src = null; }, 5000);
+    toast("기본 BGM 미리듣기 — " + bgmItem(id).name + " (5초)");
+  }
+  function bgmApplyPreset(id){
+    var buf = makeBgmPreset(id);
+    if (!buf) return;
+    setAudioBuffer("bgm", buf, "기본 BGM · " + bgmItem(id).name);
+    syncBgmKit();
+  }
+  function buildBgmKit(){
+    var host = $("#bgmGrid");
+    if (!host) return;
+    host.innerHTML = "";
+    BGMKIT.items.forEach(function(it){
+      var card = document.createElement("div");
+      card.className = "bgmcard";
+      card.setAttribute("data-bgmcard", it.id);
+      card.innerHTML = '<div class="bh"><span>' + escHtml(it.name) + '</span><span class="badge2">약 ' + it.sec + '초</span></div>' +
+        '<small>' + escHtml(it.note) + '</small>' +
+        '<div class="brow"><button type="button" class="btn sm gold" data-bgmapply="' + it.id + '">적용</button>' +
+        '<button type="button" class="btn sm ghost" data-bgmpreview="' + it.id + '">▶ 미리듣기</button></div>';
+      host.appendChild(card);
+    });
+    host.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute("data-bgmapply")) bgmApplyPreset(t.getAttribute("data-bgmapply"));
+      else if (t.getAttribute("data-bgmpreview")) bgmPreviewPreset(t.getAttribute("data-bgmpreview"));
+    });
+    syncBgmKit();
+  }
+  function syncBgmKit(){
+    $all("[data-bgmcard]").forEach(function(card){
+      var on = String(AU.bgmName || "").indexOf("기본 BGM · " + bgmItem(card.getAttribute("data-bgmcard")).name) === 0;
+      card.classList.toggle("on", !!AU.bgmBuf && on);
+    });
+    var badge = $("#bgmKitBadge");
+    if (badge){
+      var cur = String(AU.bgmName || "");
+      badge.textContent = cur.indexOf("기본 BGM · ") === 0 ? cur.replace("기본 BGM · ", "") + " 사용 중" : "내장 생성 · CDN 0";
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     v3.1 — 6단계 원스톱 마무리: 실제 드라이브 업로드 · 배포 패키지
+     · 이미 연결된 OAuth(drive.readonly + drive.file) 토큰을 그대로 쓴다.
+     · 업로드 주소는 https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart
+     · access_token 은 이 화면 메모리(DRIVE.token)에만. 소스에 키·시크릿 0.
+     ══════════════════════════════════════════════════════════ */
+  var LAST = { video: null, videoName: "", videoMode: "", videoType: "", videoUrl: "", bytes: 0, at: 0 };
+  var DRVU = {
+    busy: false, folders: { B: "1m0mYjHFLkg_4rx57ckUYX8fqn885JDPz" }, resolved: {},
+    lastStatus: "", lastKind: "", items: [], uploaded: 0, failed: 0
+  };
+
+  function finishBaseName(){
+    var s = String(state.text.topic || state.text.title || "AiKingDom")
+      .replace(/^\s*\[[^\]]*\]\s*/, "")
+      .replace(/[\\/:*?"<>|]+/g, " ")
+      .replace(/\s+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
+    if (!s) s = "AiKingDom";
+    return "AiKingDom_" + state.team + "_" + s.slice(0, 40) + "_" + String(state.ratio).replace(":", "x") + "_" + stamp();
+  }
+  function dataUrlToBlob(url){
+    try {
+      var parts = String(url).split(","), mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      var bin = atob(parts[1]), len = bin.length, arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e){ return null; }
+  }
+  function paintAs(g, W, H, t, ratio){
+    var keep = state.ratio;
+    state.ratio = ratio;
+    try { paint(g, W, H, t, { guides:false }); }
+    finally { state.ratio = keep; }
+  }
+  function renderFinishThumbs(){
+    var t = sceneStart(state.scene) + 0.001, i;
+    var c169 = $("#finThumb169"), c916 = $("#finThumb916");
+    if (c169 && c169.getContext){
+      var g1 = c169.getContext("2d");
+      paintAs(g1, c169.width, c169.height, t, "16:9");
+    }
+    if (c916 && c916.getContext){
+      var g2 = c916.getContext("2d");
+      paintAs(g2, c916.width, c916.height, t, "9:16");
+    }
+    return true;
+  }
+  function buildPosterBlob(){
+    return new Promise(function(resolve){
+      try {
+        var d = finalDims();
+        var cv = getRecCanvas(d.w, d.h), g = cv.getContext("2d");
+        paint(g, d.w, d.h, sceneStart(state.scene) + 0.001, { guides:false });
+        if (cv.toBlob){ cv.toBlob(function(b){ resolve(b || null); }, "image/png"); return; }
+        resolve(dataUrlToBlob(cv.toDataURL("image/png")));
+      } catch (e){ resolve(null); }
+    });
+  }
+  function fmBytes(n){ return n > 1048576 ? (n / 1048576).toFixed(2) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB"; }
+  function syncFinishVideo(){
+    var v = $("#finVideo"), m = $("#finVidMeta");
+    if (!v || !m) return;
+    if (!LAST.video){
+      v.hidden = true;
+      if (v.getAttribute("src")){ try { URL.revokeObjectURL(v.getAttribute("src")); } catch (e){} v.removeAttribute("src"); }
+      m.innerHTML = "아직 저장한 영상이 없습니다 — 위 <b>480p 초안</b>이나 <b>1080p 최종</b>을 저장하면 여기서 바로 확인할 수 있습니다.";
+      return;
+    }
+    if (v.getAttribute("src") !== LAST.videoUrl && LAST.videoUrl){
+      v.setAttribute("src", LAST.videoUrl);
+    }
+    v.hidden = false;
+    m.innerHTML = "<b>" + escHtml(LAST.videoName) + "</b> · " + (LAST.videoMode === "final" ? "1080p 최종" : "480p 초안") +
+      " · " + fmBytes(LAST.bytes) + " · " + (isMp4(LAST.videoType) ? "MP4" : "WebM") +
+      " — 마음에 들면 아래에서 드라이브로 올리고 문안을 복사하세요.";
+  }
+  function rememberSavedVideo(blob, name, mode, mime, dims){
+    if (LAST.videoUrl){ try { URL.revokeObjectURL(LAST.videoUrl); } catch (e){} }
+    LAST.video = blob; LAST.videoName = name; LAST.videoMode = mode;
+    LAST.videoType = String(mime || "").split(";")[0] || "video/webm";
+    LAST.bytes = blob ? blob.size : 0; LAST.at = Date.now();
+    LAST.videoUrl = blob ? URL.createObjectURL(blob) : "";
+    syncFinishVideo();
+    refreshFinish(true);
+  }
+
+  /* ── 배포 패키지 문안 ── */
+  function pkgClean(s){
+    return String(s == null ? "" : s).replace(/^\s*\[[^\]]*\]\s*/, "").replace(/\s+/g, " ").trim();
+  }
+  function pkgSentences(txt){
+    var t = pkgClean(txt), out = [], last = 0, m, re = /[.!?。？！]/g;
+    while ((m = re.exec(t))){
+      var s = t.slice(last, m.index + 1).trim();
+      if (s) out.push(s);
+      last = m.index + 1;
+    }
+    var tail = t.slice(last).trim();
+    if (tail) out.push(tail);
+    return out;
+  }
+  function pkgTags(){
+    var SKIP = { "예시":1, "샘플":1, "테스트":1, "초안":1, "영상":1, "홍보용":1 };
+    var topic = pkgClean(state.text.topic).replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
+    var all = topic + " " + pkgClean(state.text.script);
+    var words = topic.split(/[^0-9A-Za-z가-힣]+/)
+      .filter(function(w){ return w.length >= 2 && !SKIP[w]; }).slice(0, 4);
+    var tags = ["#AiKingDom", state.mode === "long" ? "#롱폼" : "#쇼츠"];
+    words.forEach(function(w){ tags.push("#" + w); });
+    if (/수영구/.test(all)) tags.push("#수영구");
+    if (/부산|광안|해운대|수영/.test(all)) tags.push("#부산");
+    var seen = {}, out = [];
+    tags.forEach(function(x){ if (!seen[x]){ seen[x] = 1; out.push(x); } });
+    return out.slice(0, 8);
+  }
+  function buildPackages(){
+    var t = state.text, n = state.scenes.length, total = Math.round(totalSec());
+    var title = pkgClean(t.title) || pkgClean(t.topic) || "Ai KingDom 영상";
+    var topic = pkgClean(t.topic) || title;
+    var tagline = pkgClean(t.tagline), price = pkgClean(t.price);
+    var subs = state.scenes.map(function(s){ return pkgClean(s.sub); }).filter(Boolean);
+    var narr = state.scenes.map(function(s){ return pkgClean(s.narr || s.sub); }).filter(Boolean);
+    var sents = pkgSentences(narr.join(" "));
+    var intro = sents.slice(0, 2).join(" ");
+    var tags = pkgTags();
+    var team = TEAMS[state.team] || "A 총괄";
+    var which = state.mode === "long" ? "롱폼" : "숏폼";
+    var ratioTxt = state.ratio + " · " + which + " " + total + "초 · " + n + "장면";
+
+    var yt = [];
+    yt.push("[제목]");
+    yt.push(title);
+    yt.push("");
+    yt.push("[설명란]");
+    if (tagline) yt.push(tagline);
+    if (price) yt.push(price);
+    yt.push("");
+    if (intro) yt.push(intro);
+    yt.push("");
+    yt.push("영상 정보 : " + ratioTxt + " · " + team + " 제작");
+    yt.push("");
+    yt.push("[장면 흐름]");
+    (subs.length ? subs : narr).forEach(function(s, i){ yt.push((i + 1) + ". " + s); });
+    yt.push("");
+    yt.push("[해시태그]");
+    yt.push(tags.join(" "));
+    yt.push("");
+    yt.push("[고정댓글]");
+    yt.push((tagline ? tagline + " " : "") + (topic ? topic + " 영상입니다." : "영상입니다.") +
+      " 궁금한 점은 댓글로 남겨 주세요 — 다음 영상에서 하나씩 답해 드리겠습니다." + (price ? " (" + price + ")" : ""));
+
+    var wp = [];
+    wp.push("[제목]");
+    wp.push(title);
+    wp.push("");
+    wp.push("[도입 요약]");
+    var summary = [];
+    if (tagline) summary.push(tagline);
+    if (intro) summary.push(intro);
+    if (!summary.length) summary.push(topic + " 이야기를 " + total + "초 영상으로 정리했습니다.");
+    wp.push(summary.join(" "));
+    wp.push("");
+    wp.push("[이미지 캡션]");
+    state.scenes.forEach(function(s, i){
+      var cap = pkgClean(s.sub) || pkgClean(s.narr);
+      wp.push((i + 1) + "장면 — " + (cap || "(자막 없음)"));
+    });
+    wp.push("");
+    wp.push("[본문에 붙일 첫 문단]");
+    wp.push((tagline ? tagline + " " : "") + (intro || topic + " 이야기를 준비했습니다.") +
+      " " + which + " " + total + "초로 장면 " + n + "개에 담았습니다." + (price ? " " + price : ""));
+    wp.push("");
+    wp.push("[태그]");
+    wp.push(tags.join(" "));
+    return { yt: yt.join("\n"), wp: wp.join("\n"), tags: tags, title: title };
+  }
+  function refreshPackages(){
+    var pk;
+    try { pk = buildPackages(); } catch (e){ return; }
+    var y = $("#pkgYt"), w = $("#pkgWp"), b = $("#pkgBadge");
+    if (y) y.value = pk.yt;
+    if (w) w.value = pk.wp;
+    if (b) b.textContent = pk.tags.length + "개 태그 · " + (state.mode === "long" ? "롱폼" : "숏폼") + " " + Math.round(totalSec()) + "초";
+    DRVU.pkg = pk;
+  }
+  function copyText(txt, label){
+    txt = String(txt || "");
+    if (!txt){ toast("복사할 문안이 없습니다 — [문안 다시 만들기]를 먼저 눌러 주세요."); return; }
+    var ok = function(){ toast(label + " 복사했습니다 — 붙여넣기 하세요."); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, txt.length);
+        var done = document.execCommand && document.execCommand("copy");
+        ta.parentNode.removeChild(ta);
+        if (done) ok();
+        else toast("이 브라우저가 자동 복사를 막았습니다 — 문안을 길게 눌러 직접 복사해 주세요.");
+      } catch (e){ toast("복사하지 못했습니다 — 문안을 길게 눌러 직접 복사해 주세요."); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, fallback);
+    } else fallback();
+  }
+
+  /* ── 드라이브 연결·폴더 확인·업로드 ── */
+  function drvSetStatus(msg, kind){
+    DRVU.lastStatus = msg || ""; DRVU.lastKind = kind || "";
+    var el = $("#drvStat");
+    if (!el) return;
+    if (!msg){ el.hidden = true; el.textContent = ""; el.className = "drvstat"; return; }
+    el.hidden = false;
+    el.textContent = msg;
+    el.className = "drvstat" + (kind ? " " + kind : "");
+  }
+  function drvSync(){
+    var badge = $("#finBadge");
+    if (badge) badge.textContent = driveTokenValid() ? "드라이브 연결됨" : "v3.1";
+    var cb = $("#drvConnectBtn");
+    if (cb) cb.textContent = driveTokenValid() ? "🔗 드라이브 다시 연결" : "🔗 구글 드라이브 연결하기";
+    var note = $("#drvWhereNote");
+    if (note){
+      var team = state.team;
+      note.innerHTML = TEAMS[team] + " → <b>" + FOOT_DRIVE[team] + "</b>" +
+        (DRVU.folders[team] ? " (폴더 ID <code>" + DRVU.folders[team] + "</code>)" : " (연결하면 폴더를 찾아 올립니다)") +
+        " · A 총괄 → 01_A총괄_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실";
+    }
+    syncBgmKit();
+  }
+  function drvShowConnect(){
+    drvSetStatus("구글 드라이브에 연결되어 있지 않습니다. 위의 [구글 드라이브 연결하기]를 먼저 눌러 주세요. (연결 전에는 아무 요청도 보내지 않습니다)", "err");
+    var cb = $("#drvConnectBtn");
+    if (cb) cb.classList.add("gold");
+    if (cb && cb.scrollIntoView) cb.scrollIntoView({ block:"center", behavior:"smooth" });
+    toast("구글 드라이브 연결이 필요합니다 — [구글 드라이브 연결하기]를 눌러 주세요.");
+  }
+  function drvConnect(){
+    if (DRVU.busy) return;
+    DRVU.busy = true;
+    drvSetStatus("구글 드라이브 로그인 창을 여는 중…", "wait");
+    driveSignIn().then(function(){
+      DRVU.busy = false;
+      drvSync();
+      drvSetStatus("구글 드라이브에 연결되었습니다 — 이제 [드라이브에 올리기]를 누르면 됩니다.", "ok");
+      setBadge("driveBadge", "연결됨", "ok");
+      toast("구글 드라이브에 연결되었습니다.");
+    }).catch(function(e){
+      DRVU.busy = false;
+      var m = (e && e.message) || "";
+      var msg = (!driveOnline() || m === "offline") ? MSG_DRIVE_NET
+        : (m === "popup_closed" || m === "popup_closed_by_user") ? "로그인 창을 닫았습니다 — 다시 눌러 주세요."
+        : "로그인하지 못했습니다 — 팝업이 차단되면 주소창의 팝업 허용을 켜고 다시 눌러 주세요.";
+      drvSetStatus(msg, "err");
+      toast(msg);
+    });
+  }
+  function driveFindFolder(token, name){
+    var q = "name='" + String(name).replace(/\\/g, "").replace(/'/g, "") + "' and mimeType='application/vnd.google-apps.folder' and trashed=false";
+    var url = "https://www.googleapis.com/drive/v3/files?pageSize=5&spaces=drive&fields=" +
+      encodeURIComponent("files(id,name)") + "&q=" + encodeURIComponent(q);
+    return fetch(url, { headers: { Authorization: "Bearer " + token } }).then(function(r){
+      if (r.status === 401){ driveDropToken(); var e = new Error("auth"); e.auth = true; throw e; }
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function(j){
+      return (j && j.files && j.files.length) ? j.files[0] : null;
+    }).catch(function(e){
+      if (e && e.auth) throw e;
+      return null;
+    });
+  }
+  function drvTarget(token){
+    var sel = $("#drvWhere");
+    var mode = (sel && sel.value) || "team";
+    if (mode === "root") return Promise.resolve({ id:"", label:"내 드라이브 루트" });
+    var team = state.team, name = FOOT_DRIVE[team], known = DRVU.folders[team];
+    if (known) return Promise.resolve({ id:known, label:name, known:true });
+    return driveFindFolder(token, name).then(function(f){
+      if (f && f.id){ DRVU.folders[team] = f.id; return { id:f.id, label:name, found:true }; }
+      return { id:"", label:"내 드라이브 루트", missing:true, want:name };
+    });
+  }
+  function driveUploadOne(token, job, parentId){
+    var boundary = "ak" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    var meta = { name: job.name, mimeType: job.mime };
+    if (parentId) meta.parents = [parentId];
+    var head = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" +
+      JSON.stringify(meta) + "\r\n--" + boundary + "\r\nContent-Type: " + job.mime + "\r\n\r\n";
+    var tail = "\r\n--" + boundary + "--\r\n";
+    var body = new Blob([head, job.blob, tail]);
+    var url = "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=" +
+      encodeURIComponent("id,name,size,webViewLink");
+    return fetch(url, {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "multipart/related; boundary=" + boundary },
+      body: body
+    }).then(function(r){
+      if (r.status === 401){ driveDropToken(); var e = new Error("auth"); e.auth = true; throw e; }
+      return r.text().then(function(txt){
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e2){}
+        if (!r.ok){
+          var err = new Error("http-" + r.status);
+          err.status = r.status;
+          err.detail = (j && j.error && j.error.message) || String(txt).slice(0, 160);
+          throw err;
+        }
+        return j || {};
+      });
+    }, function(){ var e = new Error("net"); e.net = true; throw e; });
+  }
+  function drvItemRow(kind, text, cls){
+    var host = $("#drvList");
+    if (!host) return;
+    var li = document.createElement("li");
+    if (cls) li.className = cls;
+    li.innerHTML = text;
+    host.appendChild(li);
+  }
+  function drvUploadStart(){
+    if (DRVU.busy) return;
+    if (!driveTokenValid()){ drvShowConnect(); return; }
+    if (!driveOnline()){ drvSetStatus(MSG_DRIVE_NET, "err"); toast(MSG_DRIVE_NET); return; }
+    DRVU.busy = true;
+    DRVU.items = []; DRVU.uploaded = 0; DRVU.failed = 0;
+    var host = $("#drvList"); if (host) host.innerHTML = "";
+    var token = DRIVE.token;
+    drvSetStatus("올릴 파일을 준비하는 중…", "wait");
+    buildPosterBlob().then(function(pb){
+      var jobs = [], base = finishBaseName();
+      if (LAST.video) jobs.push({ kind:"영상", blob:LAST.video, mime:LAST.videoType || "video/webm",
+        name: base + (LAST.videoMode === "final" ? "_1080p" : "_480p") + (isMp4(LAST.videoType) ? ".mp4" : ".webm") });
+      var srt = buildSRT();
+      if (String(srt).trim()) jobs.push({ kind:"자막", blob:new Blob(["\ufeff" + srt], { type:"text/plain;charset=utf-8" }), mime:"text/plain", name: base + ".srt" });
+      if (pb) jobs.push({ kind:"포스터", blob:pb, mime:"image/png", name: base + "_poster.png" });
+      DRVU.items = jobs;
+      if (!jobs.length){
+        DRVU.noJobs = true;
+        DRVU.busy = false;
+        drvSetStatus("올릴 파일이 없습니다 — 먼저 480p 초안이나 1080p 최종을 저장해 주세요.", "err");
+        return;
+      }
+      return drvTarget(token).then(function(target){
+        var parent = target.id;
+        drvSetStatus("올리는 중 — " + target.label + (jobs.length ? " · " + jobs.length + "개 파일" : ""), "wait");
+        if (target.missing) drvItemRow("note", "‘" + escHtml(target.want || "") + "’ 폴더를 찾지 못해 <b>내 드라이브 루트</b>에 올립니다.", "");
+        var chain = Promise.resolve();
+        jobs.forEach(function(job, k){
+          chain = chain.then(function(){
+            drvSetStatus("올리는 중 (" + (k + 1) + "/" + jobs.length + ") — " + job.kind, "wait");
+            return driveUploadOne(token, job, parent).catch(function(e){
+              if (e && e.auth) throw e;
+              if (e && e.net) throw e;
+              /* 보관실 폴더에 쓸 권한이 없으면(403·404) 루트에 다시 올린다 */
+              if (parent && (e.status === 403 || e.status === 404)){
+                return driveUploadOne(token, job, "").then(function(f){ if (f) f.__root = true; return f; });
+              }
+              throw e;
+            }).then(function(f){
+              if (!f) return;
+              var link = f.webViewLink ? ' · <a href="' + escHtml(f.webViewLink) + '" target="_blank" rel="noopener">파일 열기 ↗</a>' : "";
+              driveUploadRemember(job.kind, f, link, f.__root ? "보관실 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다" : "");
+            });
+          });
+        });
+        return chain;
+      });
+    }).then(function(){
+      DRVU.busy = false;
+      if (DRVU.noJobs){ DRVU.noJobs = false; return; }
+      DRVU.lastDone = Date.now();
+      var miss = Math.max(0, DRVU.items.length - DRVU.uploaded);
+      if (DRVU.uploaded && !miss){
+        drvSetStatus("드라이브 업로드 완료 — " + DRVU.uploaded + "개 파일을 올렸습니다. 위 목록의 [파일 열기]로 확인하세요.", "ok");
+        toast("드라이브에 " + DRVU.uploaded + "개 파일을 올렸습니다.");
+      } else if (DRVU.uploaded){
+        drvSetStatus("일부만 올렸습니다 — 성공 " + DRVU.uploaded + "개 · 실패 " + miss + "개. 다시 눌러 재시도할 수 있습니다.", "err");
+      } else {
+        drvSetStatus("업로드하지 못했습니다 — 인터넷 연결과 로그인 상태를 확인한 뒤 다시 눌러 주세요.", "err");
+      }
+    }).catch(function(e){
+      DRVU.busy = false;
+      var m = (e && e.message) || "";
+      if (e && e.auth){
+        drvSetStatus("로그인이 만료되었습니다 — [구글 드라이브 연결하기]를 다시 눌러 주세요.", "err");
+        drvSync();
+      } else if (e && e.net){
+        drvSetStatus(MSG_DRIVE_NET, "err");
+      } else {
+        drvSetStatus("업로드하지 못했습니다" + (m ? " (" + m + ")" : "") + " — 다시 눌러 재시도해 주세요.", "err");
+      }
+    });
+  }
+  function driveUploadRemember(kind, f, link, note){
+    DRVU.uploaded++;
+    var size = f.size ? " · " + fmBytes(Number(f.size)) : "";
+    drvItemRow(kind, "✔ <b>" + kind + "</b> · " + escHtml(f.name || "") + size +
+      " · ID <code>" + escHtml(String(f.id || "")) + "</code>" + (link || "") + (note ? " — " + note : ""), "ok");
+  }
+  function refreshFinish(withThumbs){
+    try { refreshPackages(); } catch (e){}
+    if (withThumbs !== false) { try { renderFinishThumbs(); } catch (e){} }
+    try { syncFinishVideo(); } catch (e){}
+    try { drvSync(); } catch (e){}
+  }
+  function bindV31(){
+    var al = $("#presetAllBtn");
+    if (al) al.addEventListener("click", applyPresetAll);
+    var where = $("#drvWhere");
+    if (where) where.addEventListener("change", function(){ drvSync(); });
+    var cb = $("#drvConnectBtn");
+    if (cb) cb.addEventListener("click", drvConnect);
+    var ub = $("#drvUploadBtn");
+    if (ub) ub.addEventListener("click", drvUploadStart);
+    var yc = $("#pkgYtCopy");
+    if (yc) yc.addEventListener("click", function(){ copyText(($("#pkgYt") || {}).value || (DRVU.pkg && DRVU.pkg.yt), "유튜브 문안"); });
+    var wc = $("#pkgWpCopy");
+    if (wc) wc.addEventListener("click", function(){ copyText(($("#pkgWp") || {}).value || (DRVU.pkg && DRVU.pkg.wp), "블로그 문안"); });
+    var ac = $("#pkgAllCopy");
+    if (ac) ac.addEventListener("click", function(){
+      var y = ($("#pkgYt") || {}).value || "", w = ($("#pkgWp") || {}).value || "";
+      copyText("== 유튜브용 ==\n" + y + "\n\n== 워드프레스 블로그용 ==\n" + w, "배포 패키지 전체");
+    });
+    var rf = $("#pkgRefreshBtn");
+    if (rf) rf.addEventListener("click", function(){ refreshPackages(); toast("배포 문안을 다시 만들었습니다."); });
+    var uf = $("#upCardFinalBtn");
+    if (uf) uf.addEventListener("click", function(){ startSave("final"); });
+    buildPresetGrid();
+    buildBgmKit();
+    refreshFinish(true);
+  }
+
+  function canvasHash(cv){
+    if (!cv || !cv.getContext) return 0;
+    try {
+      var g = cv.getContext("2d"), w = Math.min(64, cv.width), h = Math.min(64, cv.height);
+      var d = g.getImageData(0, 0, w, h).data, out = 0;
+      for (var i = 0; i < d.length; i += 17) out = (out * 31 + d[i]) >>> 0;
+      return out;
+    } catch (e){ return 0; }
+  }
+
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.0.6",         /* v3.0.6 — A총괄 P2 보완 3건(AI 영상 405 제거·버튼 터치 높이·샘플 캐시) */
+    patch: "3.1",           /* v3.1 — 1단계 완성판(드라이브 업로드·마무리 카드·기본 배경/BGM·업스케일 동선) */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
         draft: draftDims(), final: finalDims(),
         totalSec: totalSec(),
         scenes: state.scenes.map(function(s){
-          return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, bg:(s.img ? "photo" : "mood"), seed:s.seed, variant:s.variant };
+          return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion,
+                   bg:(s.img ? "photo" : (s.preset ? "preset:" + s.preset : "mood")), preset:s.preset || "", seed:s.seed, variant:s.variant };
         }),
         text: state.text, shape: state.cfg.shape, strength: state.cfg.strength, safe: state.safe,
         fit: !!state.fit, estimate: estimateInfo(),
@@ -6423,6 +7488,64 @@
         }
       };
     },
+    /* ── v3.1 검증용 (읽기·제어) — 1단계 완성판 ── */
+    v31: function(){
+      var yt = $("#pkgYt"), wp = $("#pkgWp"), fb = $("footer.foot");
+      return {
+        version: VERSION, patch: "3.1",
+        verTag: $("#verTag") ? $("#verTag").textContent.trim() : "",
+        footer: fb ? fb.querySelector("span").textContent.replace(/\s+/g, " ").trim() : "",
+        presets: {
+          items: PRESETS.map(function(p){ return p.id; }),
+          cards: $all("#presetGrid .presetcard").length,
+          scenePresets: state.scenes.map(function(s){ return s.preset || ""; }),
+          badge: $("#presetBadge") ? $("#presetBadge").textContent : "",
+          tagAt: state.scene
+        },
+        bgmKit: {
+          items: BGMKIT.items.map(function(i){ return { id:i.id, name:i.name, sec:i.sec }; }),
+          cards: $all(".bgmcard").length,
+          current: AU.bgmName || "",
+          currentSec: AU.bgmBuf ? Math.round(AU.bgmBuf.duration * 10) / 10 : 0,
+          generated: Object.keys(BGMKIT.cache),
+          applied: $all(".bgmcard.on").map(function(c){ return c.getAttribute("data-bgmcard"); }),
+          badge: $("#bgmKitBadge") ? $("#bgmKitBadge").textContent : ""
+        },
+        finish: {
+          thumbs: { has169: !!$("#finThumb169"), has916: !!$("#finThumb916"),
+                    h169: canvasHash($("#finThumb169")), h916: canvasHash($("#finThumb916")) },
+          video: !!LAST.video, videoName: LAST.videoName, videoMode: LAST.videoMode,
+          videoBytes: LAST.bytes, videoShown: $("#finVideo") ? !$("#finVideo").hidden : false,
+          upCard: $("#upCard") ? $("#upCard").classList.contains("on") : false,
+          pkg: { ytLen: yt ? yt.value.length : 0, wpLen: wp ? wp.value.length : 0,
+                 ytHead: yt ? yt.value.split("\n").slice(0, 4).join(" | ") : "",
+                 wpHead: wp ? wp.value.split("\n").slice(0, 4).join(" | ") : "",
+                 badge: $("#pkgBadge") ? $("#pkgBadge").textContent : "" },
+          copyBtns: ["#pkgYtCopy", "#pkgWpCopy", "#pkgAllCopy"].filter(function(q){ return !!$(q); }).length
+        },
+        drive: {
+          connected: driveTokenValid(), busy: DRVU.busy,
+          badge: $("#finBadge") ? $("#finBadge").textContent : "",
+          status: DRVU.lastStatus, kind: DRVU.lastKind,
+          list: $all("#drvList li").length, uploaded: DRVU.uploaded,
+          folderB: DRVU.folders.B || "", where: $("#drvWhere") ? $("#drvWhere").value : "",
+          scope: DRIVE_SCOPE, uploadUrl: "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",
+          tokenInStorage: false, tokenInMemory: !!DRIVE.token
+        }
+      };
+    },
+    v31Preset: function(i, id){ return applyPresetToScene(Number(i) || 0, id); },
+    v31PresetAll: function(){ applyPresetAll(); return state.scenes.map(function(s){ return s.preset || ""; }); },
+    v31BgmApply: function(id){ bgmApplyPreset(id); return { name: AU.bgmName, sec: AU.bgmBuf ? Math.round(AU.bgmBuf.duration * 10) / 10 : 0 }; },
+    v31BgmPreview: function(id){ bgmPreviewPreset(id); return true; },
+    v31BgmMake: function(id){ var b = makeBgmPreset(id); return b ? { sec: Math.round(b.duration * 10) / 10, ch: b.numberOfChannels, rate: b.sampleRate } : null; },
+    v31Pkg: buildPackages,
+    v31PkgRefresh: function(){ refreshPackages(); return true; },
+    v31Upload: function(){ drvUploadStart(); return true; },
+    v31Connect: function(){ drvConnect(); return true; },
+    v31Finish: function(){ refreshFinish(true); return true; },
+    v31Copy: copyText,
+    v31Status: function(){ return { text: DRVU.lastStatus, kind: DRVU.lastKind, busy: DRVU.busy }; },
     v2Save: function(){ saveStateNow(); return true; },
     v2Thumb: makeThumb,
     v2Record: hubRecord,
