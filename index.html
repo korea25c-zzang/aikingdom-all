@@ -1,17 +1,30 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="mode-public" data-mode="public">
 <head>
 <meta charset="UTF-8">
+<script>
+/* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부) */
+(function(){ "use strict";
+  try{
+    var m = String((new URLSearchParams(location.search)).get("mode") || "").toLowerCase();
+    var team = (m === "team" || m === "internal" || m === "1");
+    var d = document.documentElement;
+    d.classList.remove("mode-public", "mode-team");
+    d.classList.add(team ? "mode-team" : "mode-public");
+    d.setAttribute("data-mode", team ? "internal" : "public");
+  }catch(e){ document.documentElement.classList.add("mode-public"); document.documentElement.setAttribute("data-mode", "public"); }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#12161F">
 <meta name="robots" content="noindex, nofollow">
-<title>Ai KingDom 올인원 3단계 · all.korea24c.com</title>
-<meta name="description" content="Ai KingDom 올인원 스튜디오 3단계 — 숏폼 50초·롱폼 110초, 배치 생성, 4팀 공용. 텍스트·이미지·영상·음성·음악·완성을 한 화면에서. all.korea24c.com">
+<title>Ai KingDom 스튜디오 · 글만 넣으면 50초 숏폼 · 110초 롱폼 영상</title>
+<meta name="description" content="글만 넣으면 50초 숏폼·110초 롱폼 영상이 완성됩니다. 사진·음성은 내 브라우저에서만 처리하고, 480p 초안으로 확인한 뒤 1080p로 저장하세요. all.korea24c.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ai KingDom 올인원">
-<meta property="og:title" content="Ai KingDom 올인원 · all.korea24c.com">
-<meta property="og:description" content="텍스트 → 이미지 → 영상 → 음성 → 음악 → 완성. 5장면 50초를 돈 거의 안 들이고 만드는 올인원 스튜디오 1단계.">
+<meta property="og:title" content="Ai KingDom 스튜디오 · all.korea24c.com">
+<meta property="og:description" content="글만 넣으면 50초 숏폼·110초 롱폼 영상이 완성됩니다. 가입 없이, 사진·음성은 내 브라우저 안에서만 처리합니다.">
 <meta property="og:url" content="https://all.korea24c.com/">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
@@ -89,7 +102,7 @@
   }
   a{color:inherit}
   img,canvas,svg{display:block}
-  button,input,textarea,select{font-family:inherit;font-size:15px;color:inherit}
+  button,input,textarea,select{font-family:inherit;font-size:15px;line-height:1.55;color:inherit}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
   .skip{position:absolute;left:-9999px;top:0}
   .skip:focus{position:fixed;left:12px;top:12px;z-index:99;background:var(--gold);color:#1A1500;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none}
@@ -102,14 +115,14 @@
   .mark{width:36px;height:36px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#1A1500;background:linear-gradient(140deg,var(--gold),#FDE68A);box-shadow:0 6px 16px rgba(250,204,21,.2)}
   .btxt b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
   .btxt b .g{color:var(--gold)}
-  .btxt .sub{display:block;font-size:11px;color:var(--muted);letter-spacing:.10em;font-weight:800;line-height:1.3}
-  .adv{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(250,204,21,.11);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:11.5px;font-weight:800;white-space:nowrap}
-  .ver{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800}
+  .btxt .sub{display:block;font-size:13px;color:var(--muted);letter-spacing:.10em;font-weight:800;line-height:1.3}
+  .adv{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(250,204,21,.11);border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}
+  .ver{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800}
   /* v3.0.2 — 지금 배정된 팀을 머리 막대에서 바로 보여 준다(꼬리말은 고정) */
-  .assign{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(79,255,208,.13);border:1px solid rgba(79,255,208,.45);color:var(--mint);font-size:11.5px;font-weight:900;white-space:nowrap}
+  .assign{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(79,255,208,.13);border:1px solid rgba(79,255,208,.45);color:var(--mint);font-size:13px;font-weight:900;white-space:nowrap}
   .assign b{color:#CFFCF1;letter-spacing:.01em}
   /* v1.3 — 타입캐스트 서버 프록시 연결 상태 (어느 기기에서나 동일) */
-  .tcstat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;max-width:100%}
+  .tcstat{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800;white-space:nowrap;max-width:100%}
   .tcstat .hdot{width:7px;height:7px;border-radius:50%;background:#64748B;flex:0 0 auto}
   .tcstat.on{background:rgba(79,255,208,.13);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .tcstat.on .hdot{background:var(--mint);box-shadow:0 0 0 3px rgba(79,255,208,.16)}
@@ -128,35 +141,35 @@
 
   /* 왼쪽 6단계 */
   aside.nav{padding:14px 12px}
-  .nav h2{margin:0 0 2px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800}
-  .nav p.navsub{margin:0 0 12px;font-size:12px;color:var(--muted)}
+  .nav h2{margin:0 0 2px;font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .nav p.navsub{margin:0 0 12px;font-size:13px;color:var(--muted)}
   ol.navlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
   .navi{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:var(--tap);padding:9px 10px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink-soft);text-align:left;cursor:pointer;font-weight:700}
-  .navi .n{flex:0 0 auto;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--muted)}
+  .navi .n{flex:0 0 auto;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--muted)}
   .navi .t{min-width:0;flex:1}
   .navi .t b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
-  .navi .t em{display:none;font-style:normal;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.4}
-  .navi .fold{flex:0 0 auto;font-size:11px;color:#5B6A82;margin-top:2px}
+  .navi .t em{display:none;font-style:normal;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.4}
+  .navi .fold{flex:0 0 auto;font-size:13px;color:#5B6A82;margin-top:2px}
   .navi:hover{background:#1A2130;border-color:var(--line);color:var(--ink)}
   .navi[aria-current="step"]{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.42);color:var(--ink)}
   .navi[aria-current="step"] .n{background:var(--gold);border-color:var(--gold);color:#1A1500}
   .navi[aria-current="step"] .t em{display:block;color:var(--gold)}
   .navi[aria-current="step"] .fold{color:var(--gold)}
   .navi .done{color:var(--mint);font-weight:900}
-  .sidenote{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.55}
+  .sidenote{margin:12px 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.55}
 
   /* 가운데 미리보기 */
   section.stage-wrap{padding:14px}
   .shead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .shead .ttl{font-size:13px;font-weight:800;color:var(--ink)}
-  .shead .ttl small{font-weight:700;color:var(--muted);font-size:11.5px;margin-left:5px}
+  .shead .ttl small{font-weight:700;color:var(--muted);font-size:13px;margin-left:5px}
   .shead .rail{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-  .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--card-2);border:1px solid var(--line);color:var(--ink-soft)}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:15px;line-height:1.55;font-weight:800;background:var(--card-2);border:1px solid var(--line);color:var(--ink-soft)}
   .pill.gold{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.4);color:var(--gold)}
   .pill.mint{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .pvframe{position:relative;border-radius:14px;background:#0A0E15;border:1px solid var(--line);padding:10px;display:grid;place-items:center;min-height:220px}
   #stage{max-width:100%;width:auto;height:auto;max-height:min(56vh,520px);border-radius:8px;background:#070A10;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-  .recflag{position:absolute;left:14px;top:14px;display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(220,38,38,.9);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
+  .recflag{position:absolute;left:14px;top:14px;display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(220,38,38,.9);color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em}
   .recflag.on{display:inline-flex}
   .recflag .dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.2}}
@@ -166,19 +179,19 @@
   .mini.on{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.45);color:var(--gold)}
   .mini.play{background:var(--gold);border-color:var(--gold);color:#1A1500}
   .mini:disabled{opacity:.5;cursor:not-allowed}
-  .tcode{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tcode{margin-left:auto;font-size:15px;line-height:1.55;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
   .scenechips{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
-  .schip{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);font-size:11.5px;font-weight:800;cursor:pointer}
+  .schip{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer}
   .schip.on{border-color:rgba(79,255,208,.45);background:rgba(79,255,208,.12);color:var(--mint)}
   .stepnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   .stepnav .btn{flex:1 1 130px}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .1s ease,border-color .1s ease}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .1s ease,border-color .1s ease}
   .btn:hover{transform:translateY(-1px);border-color:var(--line-2)}
   .btn.primary{background:linear-gradient(140deg,var(--gold),#FDE68A);border-color:transparent;color:#1A1500;box-shadow:0 10px 22px rgba(250,204,21,.2)}
   .btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1500}
   .btn.ghost{background:transparent}
-  .btn.sm{min-height:46px;padding:0 14px;font-size:13px;border-radius:11px}   /* v3.0.6 — 시니어·모바일 터치 높이 36 → 46px(권장 44px 이상) */
+  .btn.sm{min-height:46px;padding:0 14px;font-size:14px;border-radius:11px}   /* v3.0.6 — 시니어·모바일 터치 높이 36 → 46px(권장 44px 이상) */
   .btn.sm.ghost{padding:0 13px}
   @media (max-width:520px){ .btn.sm{min-height:46px;padding:0 12px} }
   .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -188,23 +201,23 @@
   aside.panel::-webkit-scrollbar{width:8px}
   aside.panel::-webkit-scrollbar-thumb{background:#2C3548;border-radius:8px}
   .phead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px}
-  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(79,255,208,.12);border:1px solid rgba(79,255,208,.4);color:var(--mint)}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:15px;line-height:1.55;font-weight:800;background:rgba(79,255,208,.12);border:1px solid rgba(79,255,208,.4);color:var(--mint)}
   .badge.gold{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.4);color:var(--gold)}
   .badge.gray{background:#202839;border-color:var(--line);color:var(--muted)}
   .phead h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em}
-  .pdesc{margin:6px 0 14px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .pdesc{margin:6px 0 14px;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .pdesc b{color:var(--gold)}
-  .fl{display:block;margin:13px 0 5px;font-size:12px;font-weight:800;color:var(--ink-soft)}
+  .fl{display:block;margin:13px 0 5px;font-size:13px;font-weight:800;color:var(--ink-soft)}
   .fl:first-child{margin-top:0}
-  .fl .cnt{float:right;font-weight:700;color:var(--muted);font-size:11.5px}
-  .inp{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#0E141E;color:var(--ink);font-size:14px;line-height:1.55;resize:vertical}
+  .fl .cnt{float:right;font-weight:700;color:var(--muted);font-size:13px}
+  .inp{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#0E141E;color:var(--ink);font-size:15px;line-height:1.55;line-height:1.55;resize:vertical}
   .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.14)}
   textarea.inp{min-height:74px}
-  .hint{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .hint{margin:7px 0 0;font-size:15px;line-height:1.55;color:var(--muted);line-height:1.55}
   .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
   .row .btn{flex:1 1 auto}
 
-  .notebox{margin:12px 0 0;padding:11px 13px;border-radius:11px;background:linear-gradient(180deg,rgba(250,204,21,.09),rgba(250,204,21,.03));border:1px solid rgba(250,204,21,.3);font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .notebox{margin:12px 0 0;padding:11px 13px;border-radius:11px;background:linear-gradient(180deg,rgba(250,204,21,.09),rgba(250,204,21,.03));border:1px solid rgba(250,204,21,.3);font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .notebox b{color:var(--gold)}
   .notebox.mint{background:rgba(79,255,208,.07);border-color:rgba(79,255,208,.28)}
   .notebox.mint b{color:var(--mint)}
@@ -213,57 +226,57 @@
 
   .scenelist{margin-top:12px;display:flex;flex-direction:column;gap:9px}
   .srow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:9px;border-radius:11px;background:var(--card-2);border:1px solid var(--line)}
-  .srow .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--gold)}
-  .srow textarea{min-height:46px;font-size:12.5px;padding:7px 9px}
-  .srow .sctl{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;color:var(--muted);font-weight:800}
+  .srow .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:15px;line-height:1.55;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--gold)}
+  .srow textarea{min-height:46px;font-size:15px;line-height:1.55;padding:7px 9px}
+  .srow .sctl{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted);font-weight:800}
   .srow input[type=range]{flex:1;min-width:0;accent-color:var(--gold);height:22px}
   .srow output{font-variant-numeric:tabular-nums;color:var(--gold);min-width:34px;text-align:right}
 
   .imgcard{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:9px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-top:9px}
   .imgcard canvas{border-radius:8px;border:1px solid var(--line);background:#0A0E15;width:76px;height:auto}
-  .imgcard .ih{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800}
-  .imgcard .ih .tagm{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted)}
+  .imgcard .ih{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.55;font-weight:800}
+  .imgcard .ih .tagm{font-size:15px;line-height:1.55;font-weight:800;padding:1px 7px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted)}
   .imgcard .ih .tagm.photo{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .imgcard .ibtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
   .btn.sm.drive{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.42);color:var(--mint)}
   .btn.sm.drive:hover{border-color:rgba(79,255,208,.7)}
   /* ── v1.2 드라이브 가져오기 ── */
-  .drivebox{margin:12px 0 4px;padding:12px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.10),rgba(79,255,208,.03));border:1px solid rgba(79,255,208,.35);font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .drivebox{margin:12px 0 4px;padding:12px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.10),rgba(79,255,208,.03));border:1px solid rgba(79,255,208,.35);font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .drivebox .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
-  .drivebox .dh b{font-size:13.5px;color:var(--mint)}
+  .drivebox .dh b{font-size:15px;line-height:1.55;color:var(--mint)}
   .drivebox .dh .badge2{margin-left:auto}
   .drivebox p{margin:0 0 6px}
   .drivebox p:last-child{margin-bottom:0}
   .drivebox b{color:var(--mint)}
-  .drivebox .dnote{color:var(--muted);font-size:11.5px}
-  .drivebox .dstat{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:12px;font-weight:800;color:var(--gold)}
+  .drivebox .dnote{color:var(--muted);font-size:15px;line-height:1.55}
+  .drivebox .dstat{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;font-weight:800;color:var(--gold)}
   .drivebox .dstat.err{color:#FCA5A5;border-color:rgba(248,113,113,.45)}
   .drivebox .dstat.ok{color:var(--mint);border-color:rgba(79,255,208,.4)}
-  .drivebox .dhint{margin-top:7px;font-size:11.5px;color:#FBBF24;background:rgba(250,204,21,.08);border:1px dashed rgba(250,204,21,.35);border-radius:8px;padding:7px 9px}
-  .imgcard details{margin-top:6px;font-size:11px;color:var(--muted)}
+  .drivebox .dhint{margin-top:7px;font-size:15px;line-height:1.55;color:#FBBF24;background:rgba(250,204,21,.08);border:1px dashed rgba(250,204,21,.35);border-radius:8px;padding:7px 9px}
+  .imgcard details{margin-top:6px;font-size:15px;line-height:1.55;color:var(--muted)}
   .imgcard details summary{cursor:pointer;font-weight:800;color:var(--ink-soft)}
-  .imgcard .pr{margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  .imgcard .pr{margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
 
   .seg{display:flex;gap:6px;flex-wrap:wrap}
-  .seg button{flex:1 1 auto;min-height:40px;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:12.5px;font-weight:800;cursor:pointer}
-  .seg button small{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px}
+  .seg button{flex:1 1 auto;min-height:44px;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:13.5px;font-weight:800;cursor:pointer}
+  .seg button small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:1px}
   .seg button.on{background:rgba(250,204,21,.13);border-color:rgba(250,204,21,.45);color:var(--gold)}
   .seg button.on small{color:rgba(250,204,21,.8)}
 
   .mrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;padding:7px 8px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);margin-top:7px}
-  .mrow .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--gold)}
+  .mrow .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--gold)}
   .mrow .mseg{display:flex;gap:4px;flex-wrap:wrap}
-  .mrow .mseg button{flex:1 1 60px;min-height:32px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:#101722;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}
+  .mrow .mseg button{flex:1 1 60px;min-height:32px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:#101722;color:var(--muted);font-size:13px;font-weight:800;cursor:pointer}
   .mrow .mseg button.on{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.4);color:var(--mint)}
 
   .atbox{margin-top:10px;padding:10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line)}
-  .at-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800}
-  .at-meta{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .at-head{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.55;font-weight:800}
+  .at-meta{margin-left:auto;font-size:15px;line-height:1.55;font-weight:700;color:var(--muted);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .at-meta.has{color:var(--mint)}
-  .shead2{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:var(--muted);font-weight:800}
+  .shead2{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:15px;line-height:1.55;color:var(--muted);font-weight:800}
   .shead2 output{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}
   input[type=range]{accent-color:var(--gold)}
-  .swrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .swrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;line-height:1.55;font-weight:700;color:var(--ink-soft)}
   .switch{position:relative;display:inline-flex;flex:0 0 auto;width:40px;height:23px;margin-left:auto;cursor:pointer}
   .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
   .switch .tr{position:absolute;inset:0;border-radius:999px;background:#2A3245;transition:background .15s;pointer-events:none}
@@ -273,33 +286,33 @@
   .switch input:focus-visible + .tr{outline:2px solid var(--mint);outline-offset:2px}
 
   .shapegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-  .shapegrid button{padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:10.5px;font-weight:800;cursor:pointer}
+  .shapegrid button{padding:5px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:13px;line-height:1.35;font-weight:800;cursor:pointer}
   .shapegrid button canvas{width:100%;height:auto;pointer-events:none}
   .shapegrid button.on{border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.1);color:var(--gold)}
 
-  .fmtnotice{margin:12px 0 0;padding:10px 12px;border-radius:11px;border:1px dashed rgba(79,255,208,.4);background:rgba(79,255,208,.06);font-size:12px;font-weight:800;color:var(--ink);line-height:1.55}
+  .fmtnotice{margin:12px 0 0;padding:10px 12px;border-radius:11px;border:1px dashed rgba(79,255,208,.4);background:rgba(79,255,208,.06);font-size:15px;line-height:1.55;font-weight:800;color:var(--ink);line-height:1.55}
   .fmtnotice b{color:var(--mint)}
-  .fmtnotice span{display:block;font-weight:700;color:var(--muted);margin-top:3px;font-size:11.5px}
+  .fmtnotice span{display:block;font-weight:700;color:var(--muted);margin-top:3px;font-size:15px;line-height:1.55}
   .savegrid{display:grid;gap:7px;margin-top:10px}
-  .savebtn{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer;text-align:left}
-  .savebtn small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:1px}
+  .savebtn{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font-weight:800;font-size:15px;line-height:1.55;cursor:pointer;text-align:left}
+  .savebtn small{display:block;font-size:15px;line-height:1.55;font-weight:700;color:var(--muted);margin-top:1px}
   .savebtn .ico{font-size:16px}
   .savebtn.main{background:linear-gradient(140deg,var(--gold),#FDE68A);border-color:transparent;color:#1A1500}
   .savebtn.main small{color:rgba(26,21,0,.72)}
   .savebtn:disabled{opacity:.55;cursor:not-allowed}
   .recbox{margin-top:10px;padding:10px;border-radius:11px;background:#161C28;border:1px solid var(--line);display:none}
   .recbox.on{display:block}
-  .recbox .rt{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--mint)}
+  .recbox .rt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mint)}
   .recbox .rt .btn{margin-left:auto}
   .recbar{display:block;height:7px;border-radius:999px;background:#0B1017;border:1px solid var(--line);margin-top:8px;overflow:hidden}
   .recbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .2s linear}
-  .saved{margin-top:10px;font-size:12px;line-height:1.65;color:var(--ink-soft);display:none;padding:10px 12px;border-radius:11px;border:1px solid rgba(79,255,208,.32);background:rgba(79,255,208,.06)}
+  .saved{margin-top:10px;font-size:15px;line-height:1.55;line-height:1.65;color:var(--ink-soft);display:none;padding:10px 12px;border-radius:11px;border:1px solid rgba(79,255,208,.32);background:rgba(79,255,208,.06)}
   .saved.on{display:block}
   .saved b{color:var(--mint)}
   .hubbox{margin-top:12px;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--card-2)}
-  .hubbox h3{margin:0 0 5px;font-size:12.5px;font-weight:900}
-  .hubbox p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
-  .loglist{list-style:none;margin:8px 0 0;padding:0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+  .hubbox h3{margin:0 0 5px;font-size:15px;line-height:1.55;font-weight:900}
+  .hubbox p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);line-height:1.55}
+  .loglist{list-style:none;margin:8px 0 0;padding:0;font-size:15px;line-height:1.55;color:var(--muted);display:flex;flex-direction:column;gap:3px}
   .loglist li{padding:5px 7px;border-radius:7px;background:#101722;border:1px solid var(--line)}
 
   /* ── v1.1 API 연결 (키 설정 모달 · 보이스 선택 · 미리듣기) ── */
@@ -311,35 +324,35 @@
   .modal.on{display:flex}
   .dialog{width:100%;max-width:580px;background:var(--card);border:1px solid var(--line-2);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.62);padding:18px}
   .dialog h3{margin:0 0 5px;font-size:17px;font-weight:900}
-  .dialog .dsub{margin:0 0 13px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .dialog .dsub{margin:0 0 13px;font-size:15px;line-height:1.55;color:var(--muted);line-height:1.65}
   .dialog .dsub b{color:var(--ink-soft)}
   .keyrow{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);margin-bottom:10px}
   .keyrow .kh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
   .keyrow .kh b{font-size:13.5px}
-  .badge2{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#202839;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .badge2{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:800;background:#202839;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
   .keyrow .kh .badge2{margin-left:auto}
   .badge2.ok{background:rgba(79,255,208,.13);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .badge2.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.42);color:#FCA5A5}
   .badge2.wait{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.38);color:var(--gold)}
-  .keyrow .inp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;font-size:13px}
+  .keyrow .inp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;font-size:15px;line-height:1.55}
   .keyrow .krow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .keyrow .kmask{font-size:11.5px;color:var(--muted);margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .keyrow .vmeta{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+  .keyrow .kmask{font-size:15px;line-height:1.55;color:var(--muted);margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .keyrow .vmeta{font-size:15px;line-height:1.55;color:var(--muted);margin:8px 0 0;line-height:1.6}
   .dlgfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .dlgfoot .btn{flex:1 1 150px}
   .aibox{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(167,139,250,.42);background:linear-gradient(180deg,rgba(167,139,250,.13),rgba(167,139,250,.03))}
-  .aibox .ah{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;margin-bottom:6px;flex-wrap:wrap}
+  .aibox .ah{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.55;font-weight:900;margin-bottom:6px;flex-wrap:wrap}
   .aibox .ah .badge2{margin-left:auto}
-  .aibox p{margin:0 0 8px;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .aibox p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .aibox .row{margin-top:6px}
   .chips{display:flex;gap:5px;flex-wrap:wrap}
-  .chip{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:12px;font-weight:800;cursor:pointer}
+  .chip{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--ink-soft);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer}
   .chip.on{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.45);color:var(--gold)}
   .chip:disabled{opacity:.45;cursor:not-allowed}
-  .vmeta{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+  .vmeta{font-size:15px;line-height:1.55;color:var(--muted);margin:6px 0 0;line-height:1.55}
   .vrow{display:flex;justify-content:flex-end;margin-top:5px}
   .vrow .btn{flex:0 0 auto}
-  .credit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-radius:10px;background:#0E141E;border:1px dashed var(--line-2);font-size:11.5px;color:var(--ink-soft);margin-top:9px}
+  .credit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-radius:10px;background:#0E141E;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;color:var(--ink-soft);margin-top:9px}
   .credit b{color:var(--gold)}
   .prog{height:6px;border-radius:999px;background:#0E141E;border:1px solid var(--line);overflow:hidden;margin-top:8px;display:none}
   .prog.on{display:block}
@@ -347,35 +360,35 @@
   .plr{margin-top:10px;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);display:none}
   .plr.on{display:block}
   .plr audio{width:100%;height:40px;display:block}
-  .plr .pm{font-size:11px;color:var(--muted);margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .plr .pm{font-size:13px;color:var(--muted);margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
   .spin{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid rgba(250,204,21,.35);border-top-color:var(--gold);animation:sp .8s linear infinite;vertical-align:-2px}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .srow .srlab{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin:4px 0 3px;letter-spacing:.04em}
+  .srow .srlab{display:block;font-size:15px;line-height:1.55;font-weight:800;color:var(--muted);margin:4px 0 3px;letter-spacing:.04em}
   .srow textarea.narr{min-height:38px;background:#0B111B;border-style:dashed}
-  .srow .moodline{margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+  .srow .moodline{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--muted);line-height:1.5}
   /* v1.4 — 예상 음성 길이 · 40/60초 경고 · 장면 길이 자동 맞춤 */
-  .estline{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.55}
-  .estline b{font-size:13px;font-weight:900;color:var(--mint)}
+  .estline{margin:8px 0 0;font-size:15px;line-height:1.55;font-weight:700;color:var(--ink-soft);line-height:1.55}
+  .estline b{font-size:15px;line-height:1.55;font-weight:900;color:var(--mint)}
   .estline span{font-weight:700;color:var(--muted)}
-  .estline.scenes{font-size:11.5px;color:var(--muted)}
-  .lenwarn{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);color:var(--gold);font-size:12px;font-weight:800;line-height:1.5}
-  .fitbox{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.13),rgba(79,255,208,.04));border:1px solid rgba(79,255,208,.55);color:var(--ink-soft);font-size:12.5px;line-height:1.6}
+  .estline.scenes{font-size:15px;line-height:1.55;color:var(--muted)}
+  .lenwarn{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);color:var(--gold);font-size:15px;line-height:1.55;font-weight:800;line-height:1.5}
+  .fitbox{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(79,255,208,.13),rgba(79,255,208,.04));border:1px solid rgba(79,255,208,.55);color:var(--ink-soft);font-size:15px;line-height:1.55;line-height:1.6}
   .fitbox .fh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .fitbox .fh b{color:var(--mint);font-size:13.5px;font-weight:900}
-  .fitbox .fh .tag{padding:2px 8px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.5);color:var(--gold);font-size:11px;font-weight:900;white-space:nowrap}
+  .fitbox .fh b{color:var(--mint);font-size:15px;line-height:1.55;font-weight:900}
+  .fitbox .fh .tag{padding:2px 8px;border-radius:999px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.5);color:var(--gold);font-size:15px;line-height:1.55;font-weight:900;white-space:nowrap}
   .fitbox p{margin:6px 0 8px}
-  .fitbox .hintline{margin:6px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .fitbox .hintline{margin:6px 0 0;font-size:15px;line-height:1.55;font-weight:700;color:var(--muted)}
   .srow .sctl .est{color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
   .srow .moodline b{color:var(--purple);font-weight:800}
 
-  footer.foot{margin-top:22px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer.foot{margin-top:22px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.55}
   .footin{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-  .footin .fav{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3);color:var(--gold);font-size:11.5px;font-weight:800}
+  .footin .fav{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3);color:var(--gold);font-size:13px;font-weight:800}
   .foot .flinks{display:flex;gap:10px;flex-wrap:wrap}
   .foot a{text-decoration:none;font-weight:700}
   .foot a:hover{color:var(--ink)}
 
-  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;max-width:min(92vw,520px);padding:11px 16px;border-radius:12px;background:#0B1220;border:1px solid var(--line-2);box-shadow:0 14px 30px rgba(0,0,0,.5);color:var(--ink);font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;max-width:min(92vw,520px);padding:11px 16px;border-radius:12px;background:#0B1220;border:1px solid var(--line-2);box-shadow:0 14px 30px rgba(0,0,0,.5);color:var(--ink);font-size:15px;line-height:1.55;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:1240px){
@@ -386,17 +399,17 @@
   @media (max-width:900px){
     header.top{position:static}
     .topin{gap:6px 8px;min-height:0;padding-block:7px}
-    .mark{width:30px;height:30px;border-radius:9px;font-size:12px}
+    .mark{width:30px;height:30px;border-radius:9px;font-size:13px}
     .brand{gap:7px;flex:1 1 auto}
     .btxt b{font-size:15px}
-    .btxt .sub{font-size:10px;letter-spacing:.08em}
-    .adv{font-size:10.5px;padding:4px 8px;order:1;max-width:100%}
-    .assign{font-size:10.5px;padding:4px 8px;order:0;max-width:100%}
+    .btxt .sub{font-size:13px;letter-spacing:.08em}
+    .adv{font-size:13px;padding:4px 8px;order:1;max-width:100%}
+    .assign{font-size:13px;padding:4px 8px;order:0;max-width:100%}
     .ver{display:none}
-    .tcstat{font-size:10px;padding:3px 7px;gap:4px}
+    .tcstat{font-size:13px;padding:3px 7px;gap:4px}
     .topin{flex-wrap:wrap}
     .topnav{order:2;width:100%;margin-left:0;gap:6px}
-    .topnav .lnk{flex:1 1 0;justify-content:center;min-height:48px;font-size:12.5px;padding:0 8px}
+    .topnav .lnk{flex:1 1 0;justify-content:center;min-height:48px;font-size:13px;padding:0 8px}
     .app{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}
     aside.nav{padding:11px 10px}
     /* 6단계를 3×2 그리드로 — 3~6단계가 한눈에 보인다 */
@@ -414,96 +427,96 @@
     .shapegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   /* ── v2.0 2단계: 자동 저장 · AI 이미지/영상 · 업스케일 · 상황판 기록 ── */
-  .savechip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;min-height:26px}
+  .savechip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;min-height:26px}
   .savechip.on{background:rgba(79,255,208,.13);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .savechip.ing{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.38);color:var(--gold)}
   .savechip.err{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.42);color:#FCA5A5}
   .aibox2{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(96,165,250,.42);background:linear-gradient(180deg,rgba(96,165,250,.13),rgba(96,165,250,.03))}
-  .aibox2 .ah{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;flex-wrap:wrap}
+  .aibox2 .ah{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.55;font-weight:900;flex-wrap:wrap}
   .aibox2 .ah .badge2{margin-left:auto}
-  .aibox2 p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .aibox2 p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .aibox2 .row{margin-top:8px}
-  .aibox2 .inp{min-height:40px;font-size:12.5px}
-  .costline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-radius:10px;background:#0E141E;border:1px dashed var(--line-2);font-size:11.5px;color:var(--ink-soft);margin-top:8px}
+  .aibox2 .inp{min-height:40px;font-size:15px;line-height:1.55}
+  .costline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-radius:10px;background:#0E141E;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;color:var(--ink-soft);margin-top:8px}
   .costline b{color:var(--blue)}
-  .envline{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+  .envline{margin:8px 0 0;font-size:15px;line-height:1.55;line-height:1.6;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
   .envline b{color:var(--ink-soft)}
-  .aiwarn{margin-top:8px;padding:9px 10px;border-radius:9px;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.1);font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.55}
+  .aiwarn{margin-top:8px;padding:9px 10px;border-radius:9px;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.1);font-size:15px;line-height:1.55;font-weight:700;color:var(--gold);line-height:1.55}
   /* v3.0.6 — AI 영상 서버 미연결 상시 안내(요청을 보내지 않는다) */
-  .aivoff{margin:6px 0 0;padding:9px 10px;border-radius:9px;border:1px dashed rgba(250,204,21,.45);background:rgba(250,204,21,.07);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .aivoff{margin:6px 0 0;padding:9px 10px;border-radius:9px;border:1px dashed rgba(250,204,21,.45);background:rgba(250,204,21,.07);font-size:15px;line-height:1.55;font-weight:700;color:var(--ink-soft);line-height:1.6}
   .aivoff b{color:var(--gold)}
-  .imgcard .aiimgstat{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--gold);line-height:1.5}
-  .imgcard textarea.pr{width:100%;resize:vertical;min-height:70px;margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:10.5px;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+  .imgcard .aiimgstat{margin:6px 0 0;font-size:15px;line-height:1.55;font-weight:800;color:var(--gold);line-height:1.5}
+  .imgcard textarea.pr{width:100%;resize:vertical;min-height:70px;margin:5px 0 0;padding:7px 8px;border-radius:8px;background:#0D1420;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;line-height:1.5;color:#BFD0EA;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
   .prow{display:flex;justify-content:flex-end;margin-top:5px}
-  .prow .btn{min-height:44px;font-size:12px}   /* v3.0.6 — 터치 높이 28 → 44px(권장 최소) */
+  .prow .btn{min-height:44px;font-size:13px}   /* v3.0.6 — 터치 높이 28 → 44px(권장 최소) */
   .btn.sm.aiimg{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.42);color:#BFDBFE}
   .aivrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;padding:7px 8px;border-radius:10px;background:#101722;border:1px dashed var(--line-2)}
-  .aivrow .sn2{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;background:#1B2434;border:1px solid var(--line);color:var(--blue)}
+  .aivrow .sn2{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:15px;line-height:1.55;font-weight:900;background:#1B2434;border:1px solid var(--line);color:var(--blue)}
   .aivrow .aivmain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
   .aivrow .aivmain .btn{flex:0 0 auto}
-  .aivrow .aivstat{font-size:11px;font-weight:800;color:var(--muted)}
+  .aivrow .aivstat{font-size:15px;line-height:1.55;font-weight:800;color:var(--muted)}
   .aivrow.on{background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.45);border-style:solid}
   .aivrow.on .aivstat{color:#93C5FD}
   .aivrow.fail{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.42);border-style:solid}
   .aivrow.fail .aivstat{color:#FCA5A5}
-  .aivrow .aivnote{margin:2px 0 0;font-size:11px;color:#FCA5A5;font-weight:800;line-height:1.55;grid-column:1/-1}
+  .aivrow .aivnote{margin:2px 0 0;font-size:15px;line-height:1.55;color:#FCA5A5;font-weight:800;line-height:1.55;grid-column:1/-1}
   .aivfix{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
   .projbox{margin-top:12px;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--card-2)}
-  .projbox h3{margin:0 0 6px;font-size:12.5px;font-weight:900;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .projbox h3{margin:0 0 6px;font-size:13.5px;font-weight:900;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .projbox h3 .badge2{margin-left:auto}
-  .projbox p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .projbox p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
   .projlist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
-  .projlist li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 8px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:11.5px}
+  .projlist li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 8px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:15px;line-height:1.55}
   .projlist li.cur{border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.08)}
   .projlist .pnm{font-weight:800;color:var(--ink);min-width:0;flex:1 1 130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .projlist .pmeta{color:var(--muted);font-size:10.5px;font-weight:700}
-  .hubstat{margin-top:8px;font-size:11.5px;line-height:1.6;color:var(--ink-soft);padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#101722}
+  .projlist .pmeta{color:var(--muted);font-size:15px;line-height:1.55;font-weight:700}
+  .hubstat{margin-top:8px;font-size:15px;line-height:1.55;line-height:1.6;color:var(--ink-soft);padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#101722}
   .hubstat.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.07);color:var(--mint);font-weight:800}
   .hubstat.err{border-color:rgba(248,113,113,.42);background:rgba(248,113,113,.08);color:#FCA5A5;font-weight:800}
   .hubstat a{color:var(--gold);font-weight:900}
-  .thumbpw{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:11px;color:var(--muted)}
+  .thumbpw{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
   .thumbpw img{border-radius:6px;border:1px solid var(--line);background:#0A0E15;width:auto;height:80px}
-  .qualnote{margin:7px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+  .qualnote{margin:7px 0 0;font-size:15px;line-height:1.55;color:var(--muted);line-height:1.6}
   .qualnote b{color:var(--gold)}
 
   /* v3.0 — 3단계: 4팀 공용 · 길이 · 배치 · 목소리 정책 */
   .teambox{margin:0 0 12px;padding:11px;border-radius:12px;border:1px solid rgba(250,204,21,.42);background:linear-gradient(180deg,rgba(250,204,21,.1),rgba(250,204,21,.02))}
-  .teambox .th{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:900;margin-bottom:7px}
+  .teambox .th{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900;margin-bottom:7px}
   .teambox .th .badge2{margin-left:auto}
   .teamseg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .teamseg button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-height:44px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:11.5px;font-weight:900;cursor:pointer;text-align:left}
-  .teamseg button small{font-size:9.5px;font-weight:700;color:var(--muted)}
+  .teamseg button{display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-height:44px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:15px;line-height:1.55;font-weight:900;cursor:pointer;text-align:left}
+  .teamseg button small{font-size:15px;line-height:1.55;font-weight:700;color:var(--muted)}
   .teamseg button.on{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.15);color:var(--gold)}
   .teamseg button.on small{color:#E8D27A}
-  .teamuse{margin-top:8px;padding:8px 10px;border-radius:9px;background:#0E141E;border:1px dashed var(--line-2);font-size:11.5px;font-weight:800;color:var(--ink-soft);line-height:1.55}
+  .teamuse{margin-top:8px;padding:8px 10px;border-radius:9px;background:#0E141E;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;font-weight:800;color:var(--ink-soft);line-height:1.55}
   .teamuse b{color:var(--gold)}
   .teamuse.over{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08);color:#FCA5A5}
   .teamuse.over b{color:#FCA5A5}
-  .teamlimit{margin:6px 0 0;font-size:11.5px;font-weight:900;color:#FCA5A5}
+  .teamlimit{margin:6px 0 0;font-size:13px;font-weight:900;color:#FCA5A5}
   /* v3.0.1 — 지금 팀·독립 저장소·프로젝트 수를 한 줄로, 4팀 현황을 미니 스트립으로 */
-  .teamscope{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#0B111B;border:1px solid var(--line-2);font-size:11.5px;font-weight:800;color:var(--ink-soft);line-height:1.55}
+  .teamscope{margin:7px 0 0;padding:7px 9px;border-radius:9px;background:#0B111B;border:1px solid var(--line-2);font-size:15px;line-height:1.55;font-weight:800;color:var(--ink-soft);line-height:1.55}
   .teamscope b{color:var(--gold)}
   .teamscope code{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.3);color:var(--gold);font-size:.96em}
   /* v3.0.3 — 최종 보관(팀별 Google 드라이브 폴더)과 이 브라우저 작업 공간을 구분해 보여 준다 */
-  .teamstore{margin:7px 0 0;padding:9px 11px;border-radius:9px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.34);font-size:12.5px;font-weight:800;color:#D1FAE5;line-height:1.65}
+  .teamstore{margin:7px 0 0;padding:9px 11px;border-radius:9px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.34);font-size:15px;line-height:1.55;font-weight:800;color:#D1FAE5;line-height:1.65}
   .teamstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
-  .teamstrip button{display:flex;flex-direction:column;gap:1px;align-items:center;padding:5px 2px;border-radius:8px;border:1px solid var(--line);background:#0E141E;color:var(--muted);font-size:10px;font-weight:800;cursor:pointer;line-height:1.25;text-align:center}
-  .teamstrip button small{font-size:10px;font-weight:900;color:var(--ink-soft)}
+  .teamstrip button{display:flex;flex-direction:column;gap:1px;align-items:center;padding:5px 2px;border-radius:8px;border:1px solid var(--line);background:#0E141E;color:var(--muted);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer;line-height:1.25;text-align:center}
+  .teamstrip button small{font-size:15px;line-height:1.55;font-weight:900;color:var(--ink-soft)}
   .teamstrip button.on{border-color:rgba(250,204,21,.65);background:rgba(250,204,21,.14);color:var(--gold)}
   .teamstrip button.on small{color:var(--gold)}
   .batchlist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .batchlist li{padding:8px 9px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:11.5px;line-height:1.55}
+  .batchlist li{padding:8px 9px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:15px;line-height:1.55;line-height:1.55}
   .batchlist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06)}
   .batchlist li.fail{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.07)}
   .batchlist li.run{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.08)}
   .batchlist .bhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:900;color:var(--ink)}
-  .batchlist .bno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#1B2434;border:1px solid var(--line);font-size:10.5px;color:var(--gold)}
-  .batchlist .bmeta{color:var(--muted);font-size:10.5px;font-weight:700}
-  .batchlist .berr{color:#FCA5A5;font-weight:800;font-size:11px;margin-top:3px}
+  .batchlist .bno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#1B2434;border:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--gold)}
+  .batchlist .bmeta{color:var(--muted);font-size:15px;line-height:1.55;font-weight:700}
+  .batchlist .berr{color:#FCA5A5;font-weight:800;font-size:15px;line-height:1.55;margin-top:3px}
   .batchlist .bbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
   .vpolicy{margin:0 0 12px;padding:10px;border-radius:11px;border:1px solid rgba(167,139,250,.42);background:rgba(167,139,250,.08)}
   .vpolicy b{color:#C4B5FD}
-  .vpolicy p{margin:5px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .vpolicy p{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .vpolicy .plock{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
   .vpolicy .btn[disabled]{opacity:.62;cursor:not-allowed}
 
@@ -511,8 +524,8 @@
     body{font-size:15px}
     .wrap{padding:0 12px}
     .btxt b{font-size:15.5px}
-    .adv{font-size:10.5px;padding:4px 9px}
-    .assign{font-size:10.5px;padding:4px 9px}
+    .adv{font-size:13px;padding:4px 9px}
+    .assign{font-size:13px;padding:4px 9px}
     .ver{display:none}
     aside.panel{padding:12px}
     .imgcard{grid-template-columns:64px minmax(0,1fr)}
@@ -521,65 +534,149 @@
   }
   /* ── v3.1 1단계 완성판: 기본 배경 4종 · 기본 BGM 3종 · 드라이브 업로드 · 배포 패키지 ── */
   .presetbox,.bgmkit{margin:11px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(167,139,250,.42);background:linear-gradient(180deg,rgba(167,139,250,.13),rgba(167,139,250,.03))}
-  .presetbox .ah,.bgmkit .ah{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:900}
+  .presetbox .ah,.bgmkit .ah{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900}
   .presetbox .ah .badge2,.bgmkit .ah .badge2{margin-left:auto}
-  .presetbox p,.bgmkit p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .presetbox p,.bgmkit p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .presetgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
-  .presetcard{display:flex;flex-direction:column;gap:5px;min-width:0;padding:7px;border-radius:11px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:11.5px;font-weight:800;cursor:pointer;text-align:left}
+  .presetcard{display:flex;flex-direction:column;gap:5px;min-width:0;padding:7px;border-radius:11px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:15px;line-height:1.55;font-weight:800;cursor:pointer;text-align:left}
   .presetcard:hover{border-color:rgba(167,139,250,.6)}
   .presetcard.on{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.1);color:var(--gold)}
   .presetcard canvas{width:100%;height:auto;border-radius:7px;border:1px solid var(--line);background:#0A0E15}
-  .presetcard small{font-size:10px;font-weight:700;color:var(--muted)}
+  .presetcard small{font-size:15px;line-height:1.55;font-weight:700;color:var(--muted)}
   .presetcard.on small{color:#E8D27A}
   .bgmgrid{display:grid;gap:7px;margin-top:9px}
   .bgmcard{padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:#101722}
   .bgmcard.on{border-color:rgba(79,255,208,.5);background:rgba(79,255,208,.07)}
-  .bgmcard .bh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--ink)}
+  .bgmcard .bh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900;color:var(--ink)}
   .bgmcard .bh .badge2{margin-left:auto}
-  .bgmcard small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5}
+  .bgmcard small{display:block;margin-top:3px;font-size:15px;line-height:1.55;font-weight:700;color:var(--muted);line-height:1.5}
   .bgmcard .brow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
   .bgmcard .brow .btn{flex:1 1 110px}
   .finishbox{margin:12px 0 0;padding:12px;border-radius:13px;border:1px solid rgba(79,255,208,.45);background:linear-gradient(180deg,rgba(79,255,208,.11),rgba(79,255,208,.02))}
-  .finishbox h3{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:900}
+  .finishbox h3{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900}
   .finishbox h3 .badge2{margin-left:auto}
-  .finishbox p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .finishbox p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .finishbox b{color:var(--mint)}
   .fintabs{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
   .thumbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
   .thcell{min-width:0;padding:7px;border-radius:10px;border:1px solid var(--line);background:#0C1219}
-  .thcell span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .thcell span{display:block;font-size:15px;line-height:1.55;font-weight:800;color:var(--muted);margin-bottom:5px}
   .thcell canvas,.thcell img{width:100%;height:auto;border-radius:7px;border:1px solid var(--line);background:#0A0E15}
   .finvid{margin-top:8px;padding:8px;border-radius:10px;border:1px dashed var(--line-2);background:#0C1219}
   .finvid video{width:100%;max-height:260px;border-radius:8px;background:#000}
-  .finvid .vm{font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.5}
+  .finvid .vm{font-size:15px;line-height:1.55;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.5}
   .drvrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
   .drvrow .btn{flex:1 1 150px}
-  .drvstat{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:12px;font-weight:800;color:var(--gold);line-height:1.55}
+  .drvstat{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#0D1420;border:1px dashed var(--line-2);font-size:15px;line-height:1.55;font-weight:800;color:var(--gold);line-height:1.55}
   .drvstat.ok{color:var(--mint);border-color:rgba(79,255,208,.42);background:rgba(79,255,208,.07)}
   .drvstat.err{color:#FCA5A5;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.07)}
   .drvlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
-  .drvlist li{padding:7px 9px;border-radius:8px;background:#101722;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:break-all}
+  .drvlist li{padding:7px 9px;border-radius:8px;background:#101722;border:1px solid var(--line);font-size:15px;line-height:1.55;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:break-all}
   .drvlist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06);color:#D1FAE5}
   .drvlist li.err{border-color:rgba(248,113,113,.42);background:rgba(248,113,113,.07);color:#FCA5A5}
   .drvlist a{color:var(--gold);font-weight:900}
   .pkgbox{margin:11px 0 0;padding:11px;border-radius:11px;border:1px solid rgba(250,204,21,.4);background:linear-gradient(180deg,rgba(250,204,21,.1),rgba(250,204,21,.02))}
-  .pkgbox .ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--gold)}
+  .pkgbox .ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900;color:var(--gold)}
   .pkgbox .ph .badge2{margin-left:auto}
-  .pkgtext{width:100%;min-height:150px;margin-top:7px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0B111B;color:#DDE7F5;font-size:11.5px;line-height:1.65;font-family:inherit;resize:vertical;word-break:keep-all}
+  .pkgtext{width:100%;min-height:150px;margin-top:7px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0B111B;color:#DDE7F5;font-size:15px;line-height:1.55;line-height:1.65;font-family:inherit;resize:vertical;word-break:keep-all}
   .pkgbox .copyrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
   .pkgbox .copyrow .btn{flex:1 1 130px}
   .upcard{margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1px solid rgba(250,204,21,.5);background:linear-gradient(180deg,rgba(250,204,21,.13),rgba(250,204,21,.03));display:none}
   .upcard.on{display:block}
-  .upcard .uh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--gold)}
+  .upcard .uh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15px;line-height:1.55;font-weight:900;color:var(--gold)}
   .upcard .uh .badge2{margin-left:auto}
-  .upcard p{margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .upcard p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);line-height:1.6}
   .upcard p b{color:var(--gold)}
   .upcard .row{margin-top:8px}
-  .aivoff.top{margin:0 0 12px;padding:11px 12px;border-style:solid;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.11);color:var(--ink);font-size:12.5px;font-weight:800}
+  .aivoff.top{margin:0 0 12px;padding:11px 12px;border-style:solid;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.11);color:var(--ink);font-size:15px;line-height:1.55;font-weight:800}
   @media (max-width:520px){
     .presetgrid{grid-template-columns:minmax(0,1fr)}
     .thumbs{grid-template-columns:minmax(0,1fr)}
     .teamstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  /* ══════════════════════════════════════════════════════════════
+     v3.2 (2단계) — ① 내·외부 모드 분리 ② 시니어 가독성/UX ③ 6단계 5개국어 배포
+     ══════════════════════════════════════════════════════════════ */
+  /* ① 모드: public(기본·대외) / mode=team(내부) */
+  html.mode-public [data-team-only]{display:none!important}
+  html.mode-team [data-public-only]{display:none!important}
+  html.mode-public .btxt .sub{font-size:13px;letter-spacing:.01em;white-space:normal;line-height:1.35;max-width:34ch}
+  html.mode-public header.top .topin{gap:8px 12px}
+
+  /* ② 시니어 가독성 — 1차 CTA 16px 굵게 · 일반 15px (small·code 기본 축소 방지) */
+  small{font-size:max(13px,.9em)}
+  code,.teamscope code{font-size:max(13px,.96em)}
+  .btn{font-size:15px}
+  .btn.sm{font-size:14px}
+  .btn.primary,.btn.gold,.savebtn.main{font-size:16px;font-weight:700}
+  .savebtn{font-size:15px}
+  .savebtn small{font-size:14px}
+  .inp,textarea.inp,.pkgtext{font-size:15px;line-height:1.55}
+  .pill,.badge,.badge2{font-size:13px}
+  .schip{min-height:44px;min-width:68px;padding:8px 12px;font-size:13px}
+  .mini{font-size:14px}
+  .fl{font-size:13.5px}
+  .fl .cnt{font-size:13px}
+  .hint,.pdesc,.notebox,.drivebox,.aibox p,.aibox2 p,.presetbox p,.bgmkit p,.finishbox p,.upcard p,.vpolicy p,.fitbox,.estline,.drivebox .dnote{font-size:15px;line-height:1.55}
+  /* PC 미리보기 캔버스 확대 — 9:16 기준 360×640 (max-width:100%; height:auto 유지) */
+  @media (min-width:1024px){
+    /* 9:16 → 360×640, 16:9 → 가로폭에 맞춰 크게, 1:1 → 640×640 (비율 유지) */
+    html[data-ratio="9:16"] #stage{height:min(74vh,640px);max-height:min(74vh,640px);width:auto;max-width:100%}
+    html[data-ratio="16:9"] #stage{width:100%;height:auto;max-width:100%;max-height:min(74vh,640px)}
+    html[data-ratio="1:1"]  #stage{height:min(74vh,640px);max-height:min(74vh,640px);width:auto;max-width:100%}
+    section.stage-wrap{padding:16px}
+    .pvframe{padding:12px}
+  }
+
+  /* 대외 온보딩 3줄 */
+  .onboard{margin:0 0 12px;padding:12px 13px;border-radius:12px;border:1px solid rgba(79,255,208,.42);background:linear-gradient(180deg,rgba(79,255,208,.1),rgba(79,255,208,.02));font-size:15px;line-height:1.55;color:var(--ink-soft)}
+  .onboard b{color:var(--mint)}
+  .onboard>ul{margin:7px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .onboard li{list-style:disc}
+  /* 대외 내 프로젝트 바 */
+  .pubproj{margin:0 0 12px;padding:12px;border-radius:12px;border:1px solid rgba(250,204,21,.42);background:linear-gradient(180deg,rgba(250,204,21,.1),rgba(250,204,21,.02))}
+  .pubproj .pph{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:900;color:var(--gold)}
+  .pubproj .pph .badge2{margin-left:auto}
+  .pubproj .pprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .pubproj .pprow .btn{flex:1 1 140px}
+  .pubproj .hint{margin:7px 0 0}
+
+  /* ③ 5개국어 배포 문안 */
+  .langseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .langseg button{min-height:46px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:#101722;color:var(--ink-soft);font-size:14px;font-weight:800;cursor:pointer;line-height:1.25}
+  .langseg button.on{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.15);color:var(--gold)}
+  .checklist,.warnlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .checklist li,.warnlist li{display:flex;gap:7px;align-items:flex-start;padding:7px 9px;border-radius:9px;background:#101722;border:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .checklist li .ck{flex:0 0 auto;font-weight:900;width:18px;text-align:center}
+  .checklist li.ok{border-color:rgba(79,255,208,.4);background:rgba(79,255,208,.06);color:#D1FAE5}
+  .checklist li.ok .ck{color:var(--mint)}
+  .checklist li.no{border-color:rgba(248,113,113,.42);background:rgba(248,113,113,.07);color:#FCA5A5}
+  .checklist li.no .ck{color:#F87171}
+  .checklist li.warn{border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.08);color:var(--gold)}
+  .checklist li.warn .ck{color:var(--gold)}
+  .warnlist li{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.1);color:#FDE68A;font-weight:700}
+  .warnlist li b{color:#FCA5A5}
+  .planbox{margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(96,165,250,.45);background:linear-gradient(180deg,rgba(96,165,250,.12),rgba(96,165,250,.03));font-size:15px;line-height:1.55;color:var(--ink-soft)}
+  .planbox>b{color:#BFDBFE}
+  .planbox ul{margin:7px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .planbox li{list-style:disc}
+  #pubPlanBtn{margin-top:9px}
+  #pkgBox .pkgtext{min-height:0}
+  #pkgTitle{font-size:15px}
+  html.mode-public #drvUploadBtn{background:linear-gradient(140deg,var(--gold),#FDE68A);border-color:transparent;color:#1A1500;min-height:48px;font-weight:700}
+  html.mode-public .drvrow{flex-direction:column}
+  html.mode-public .drvrow .btn{flex:0 0 auto;width:100%;min-height:48px}
+
+  /* 모바일(≤768px) 화면 압축 — 6단계 썸네일 280px · 헤더 칩 정리 */
+  @media (max-width:768px){
+    .adv,.assign,.lnk.key,.ver{display:none!important}
+    .topin{gap:6px 8px}
+    .btxt b{font-size:16px}
+    #finThumb916{max-height:280px;width:auto;object-fit:contain;margin:0 auto}
+    .thumbs{gap:10px}
+    .langseg{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .onboard,.pubproj{padding:11px}
+    section.stage-wrap{padding:11px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -594,19 +691,19 @@
     <a class="brand" href="#main">
       <span class="mark" aria-hidden="true">Ai</span>
       <span class="btxt">
-        <b>Ai KingDom <span class="g">올인원</span></b>
-        <span class="sub">all.korea24c.com</span>
+        <b data-pub="Ai KingDom <span class='g'>스튜디오</span>">Ai KingDom <span class="g">올인원</span></b>
+        <span class="sub" data-pub="글만 넣으면 50초 숏폼 · 110초 롱폼">all.korea24c.com</span>
       </span>
     </a>
-    <span class="adv" id="advTop" title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
-    <span class="assign" id="assignTop" title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">A 총괄</b></span>
-    <span class="ver" id="verTag">v3.1</span>
+    <span class="adv" id="advTop" data-team-only title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
+    <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">A 총괄</b></span>
+    <span class="ver" id="verTag" data-team-only>v3.2</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
-    <span class="tcstat wait" id="tcHead" title="타입캐스트 서버 프록시 연결 상태 — 어느 기기에서나 같습니다"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
+    <span class="tcstat wait" id="tcHead" title="성우 음성 연결 상태"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
-      <button type="button" class="lnk key" id="apiBtn" aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
-      <a class="lnk" href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
-      <a class="lnk gold" href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">5호 상황판 ↗</a>
+      <button type="button" class="lnk key" id="apiBtn" data-team-only aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
+      <a class="lnk" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
+      <a class="lnk gold" data-team-only href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">5호 상황판 ↗</a>
     </nav>
   </div>
 </header>
@@ -646,7 +743,7 @@
       <div class="stepnav">
         <button type="button" class="btn ghost" id="prevStepBtn">← 이전</button>
         <button type="button" class="btn primary" id="nextStepBtn">다음 단계 →</button>
-        <a class="btn ghost" href="https://studio.korea24c.com/" target="_blank" rel="noopener">포털로</a>
+        <a class="btn ghost" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener">포털로</a>
       </div>
       <p class="hint" id="stageNote">장면 글자는 캔버스에서 조판합니다 — 사진 안에 한글을 굽지 않아 글자가 왜곡되지 않습니다.</p>
     </section>
@@ -657,9 +754,25 @@
       <!-- 1 텍스트 -->
       <section data-panel="1" id="panel1" aria-labelledby="ph1">
         <div class="phead"><span class="badge gold">1단계</span><h2 id="ph1">텍스트</h2></div>
-        <p class="pdesc" id="p1desc">주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼</b>(11장면 · 110초) 중에 고를 수 있습니다.</p>
+        <div class="onboard" data-public-only>
+          <b>처음이세요? 세 줄만 읽으면 바로 됩니다</b>
+          <ul>
+            <li><b>안전</b> — 올린 사진·음성은 <b>내 브라우저 안에서만</b> 처리되고 서버에 저장되지 않습니다.</li>
+            <li><b>4단계</b> — ① 글 넣기 → ② 사진 넣기 → ③ 자막·음성 확인 → ④ 480p로 확인하고 1080p로 저장.</li>
+            <li><b>저장</b> — 작업은 <b>이 기기</b>에 자동 저장되고, 완성 영상은 <b>내 Google 드라이브</b>에 올릴 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="pubproj" data-public-only id="pubProjBar">
+          <div class="pph">📁 내 프로젝트 <span class="badge2" id="pubProjBadge">자동 저장</span></div>
+          <div class="pprow">
+            <button type="button" class="btn sm" id="pubNewBtn">＋ 새 프로젝트</button>
+            <button type="button" class="btn sm ghost" id="pubOpenBtn">불러오기</button>
+          </div>
+          <p class="hint" id="pubProjNote">작업은 이 기기에 자동 저장됩니다. 완성본은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다.</p>
+        </div>
+        <p class="pdesc" id="p1desc" data-pub="주제와 대본을 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼 110초</b>(11장면) 중에 고를 수 있습니다.">주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼</b>(11장면 · 110초) 중에 고를 수 있습니다.</p>
 
-        <div class="teambox" id="teamBox">
+        <div class="teambox" id="teamBox" data-team-only>
           <div class="th">👥 4팀 공용 <span class="badge2" id="teamBadge">A 총괄</span></div>
           <div class="teamseg" id="teamSeg" role="group" aria-label="팀 선택">
             <button type="button" data-team="A" class="on" aria-pressed="true">A 총괄<small>전체 총괄실</small></button>
@@ -689,7 +802,7 @@
 
         <label class="fl" for="topic">주제 <span class="cnt" id="topicTag">프로젝트 이름으로 저장</span></label>
         <input class="inp" id="topic" type="text" autocomplete="off" placeholder="예) 12월 매장 홍보">
-        <p class="hint" id="topicNote" style="margin:5px 0 8px">이 주제가 <b>프로젝트 이름</b>(목록·5호 상황판 기록)이 됩니다. 예시 그대로 두면 <b>제목·대본·내보내기</b>에 맞춰 팀 이름과 함께 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.</p>
+        <p class="hint" id="topicNote" style="margin:5px 0 8px" data-pub="이 주제가 <b>프로젝트 이름</b>이 됩니다. 예시 그대로 두면 <b>제목·대본</b>에 맞춰 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.">이 주제가 <b>프로젝트 이름</b>(목록·5호 상황판 기록)이 됩니다. 예시 그대로 두면 <b>제목·대본·내보내기</b>에 맞춰 팀 이름과 함께 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.</p>
         <label class="fl" for="script">대본 <span class="cnt" id="scriptCnt">0자</span></label>
         <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 장면 수만큼 고르게 나뉩니다."></textarea>
         <p class="estline" id="voiceEst">예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.</p>
@@ -698,7 +811,8 @@
         <div class="row"><button type="button" class="btn primary" id="splitBtn">장면 나누기 (5장면 · 50초)</button></div>
         <p class="hint" id="splitNote">문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다.</p>
 
-        <div class="aibox">
+        <div class="notebox gray" data-public-only id="pubScriptTip"><b>대본이 없어도 됩니다</b><br>처음 열면 <b>예시 대본</b>이 들어 있습니다. 지우고 하고 싶은 말을 3~5문장으로 적은 뒤 <b>장면 나누기</b>를 누르면 5장면(롱폼은 11장면)으로 나뉩니다.</div>
+        <div class="aibox" data-team-only>
           <div class="ah">✨ AI 대본·장면 자동 생성<span class="badge2" id="aiBadge">키 미연결</span></div>
           <p>주제만 적고 눌러도 되고, 대본이 있으면 그것을 다듬습니다. <b>제미나이 Flash</b>가 지금 고른 길이(숏폼 5장면 · 롱폼 11장면)에 맞춰 <b>나레이션·자막·분위기</b>를 만들고 아래 칸을 채웁니다.</p>
           <input class="inp" id="aiHint" type="text" autocomplete="off" placeholder="덧붙일 요청(선택) — 예) 60대 부부가 듣기 좋게, 따뜻한 말투로">
@@ -716,7 +830,7 @@
         <p class="hint" id="fitNote">꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남는 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.</p>
         <div class="scenelist" id="sceneList"></div>
 
-        <div class="aibox2" id="batchBox">
+        <div class="aibox2" id="batchBox" data-team-only>
           <div class="ah">📦 배치 생성 — 여러 편 한 번에 <span class="badge2" id="batchBadge">0편</span></div>
           <p>주제를 <b>한 줄에 하나씩 3~5개</b> 넣고 누르면, 편마다 <b>대본·장면·이미지 프롬프트·나레이션</b>을 따로 만들어 그 팀의 프로젝트로 저장합니다. 지금 고른 길이(<b id="batchModeName">숏폼 50초</b>)로 만듭니다.</p>
           <textarea class="inp" id="batchTopics" rows="4" placeholder="예)&#10;겨울 광안리 야경 산책&#10;12월 수영구 복지 소식&#10;겨울철 전기요금 아끼는 법"></textarea>
@@ -735,28 +849,28 @@
         <div class="phead"><span class="badge gold">2단계</span><h2 id="ph2">이미지</h2></div>
         <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나 <b>드라이브에서 가져오거나</b>, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
         <div class="presetbox" id="presetBox">
-          <div class="ah">🎨 기본 배경 4종<span class="badge2" id="presetBadge">내장 · 네트워크 0</span></div>
+          <div class="ah">🎨 기본 배경 4종<span class="badge2" id="presetBadge" data-pub="외부 연결 없이 바로">내장 · 네트워크 0</span></div>
           <p>외부 연결 없이 바로 깔리는 <b>기본 배경 4종</b>입니다. 카드를 누르면 <b>지금 고른 장면</b>에 바로 들어가고, 아래 버튼은 장면 전체에 고루 깝니다. 사진을 올리면 그 장면은 사진이 우선입니다.</p>
           <div class="presetgrid" id="presetGrid"></div>
           <div class="row"><button type="button" class="btn sm" id="presetAllBtn">4종을 전 장면에 고루 깔기</button></div>
           <p class="hint" id="presetNote">무드 카드는 배색만 바꾸고, 기본 배경은 바다·실내·뉴스룸처럼 <b>장면의 그림</b>을 그립니다. 둘 다 사진이 없는 장면에만 쓰입니다.</p>
         </div>
         <div class="drivebox" id="driveBox">
-          <div class="dh"><b>📁 팀 드라이브 Korea25c@gmail.com · 4팀 보관실</b><span class="badge2" id="driveBadge">미연결</span></div>
-          <p>장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>팀 드라이브(Korea25c@gmail.com)</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
-          <p class="dnote">팀 드라이브는 <b>Korea25c@gmail.com</b> 고정 계정이고, 팀별 보관실은 01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실입니다. 사진을 고를 때만 로그인하며 <b>로그인한 계정이 열 수 있는 것만</b> 가져옵니다(다른 사람 드라이브를 몰래 보지 않습니다). 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
+          <div class="dh"><b data-pub="📁 내 Google 드라이브에서 가져오기">📁 팀 드라이브 Korea25c@gmail.com · 4팀 보관실</b><span class="badge2" id="driveBadge">미연결</span></div>
+          <p data-pub="장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.">장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>팀 드라이브(Korea25c@gmail.com)</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
+          <p class="dnote" data-pub="사진을 고를 때만 로그인하고, <b>읽기 전용</b>으로 <b>내가 열 수 있는 사진만</b> 가져옵니다. 로그인 정보는 저장하지 않으며 1시간 뒤 만료됩니다.">팀 드라이브는 <b>Korea25c@gmail.com</b> 고정 계정이고, 팀별 보관실은 01_A총괄_보관실 · 02_B기획_보관실 · 03_C홍보_보관실 · 04_D디자인_보관실입니다. 사진을 고를 때만 로그인하며 <b>로그인한 계정이 열 수 있는 것만</b> 가져옵니다(다른 사람 드라이브를 몰래 보지 않습니다). 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
           <p class="dstat" id="driveStatus" role="status" aria-live="polite" hidden></p>
           <p class="dhint" id="driveHint" hidden></p>
         </div>
         <div id="imgCards"></div>
         <div class="aibox2" id="aiImageBox">
-          <div class="ah">🖼️ AI 이미지 만들기 <span class="badge2 wait" id="aiImgBadge">결제 전 · 꺼짐</span></div>
-          <p>장면 대본과 <b>이미지 프롬프트</b>로 사진을 만듭니다. 결제가 끝나면 서버에서 <b>제미나이 Nano Banana 2.1</b>로 만들고, 지금은 버튼을 누르면 안내만 나옵니다. 프롬프트는 장면마다 <b>‘이미지 프롬프트’</b>에서 직접 고칠 수 있습니다.</p>
+          <div class="ah">🖼️ AI 이미지 만들기 <span class="badge2 wait" id="aiImgBadge">유료 플랜</span></div>
+          <p>장면 대본과 <b>이미지 프롬프트</b>로 사진을 만듭니다. <b>유료 플랜</b>에서 열리고, 지금은 버튼을 누르면 안내만 나옵니다. 프롬프트는 장면마다 <b>‘이미지 프롬프트’</b>에서 직접 고칠 수 있습니다.</p>
           <input class="inp" id="aiImgStyle" type="text" autocomplete="off" placeholder="색감·구도 지시(선택) — 예) 따뜻한 겨울 저녁, 부산 바다, 사람 없이">
           <div class="swrow"><span>이미지 안에 한글 글자 넣지 않기(왜곡 방지)</span><label class="switch"><input type="checkbox" id="swAiNoText" checked aria-label="이미지 안에 한글 글자 넣지 않기"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>같은 프로젝트 안에서 색감·캐릭터 일관성 유지</span><label class="switch"><input type="checkbox" id="swAiConsist" checked aria-label="같은 프로젝트 안에서 색감·캐릭터 일관성 유지"><span class="tr"></span><span class="kn"></span></label></div>
-          <div class="costline"><span>Nano Banana 2.1 · 1K 이미지</span><b>$0.0336 / 장</b><span id="aiImgCost">5장면 약 $0.168</span></div>
-          <p class="envline">키는 서버 환경변수 <b>GEMINI_API_KEY</b> 에만 — 브라우저 HTML·JS 노출 0건</p>
+          <div class="costline"><span>AI 이미지 1장</span><b>약 $0.0336 / 장</b><span id="aiImgCost">5장면 약 $0.168</span></div>
+          <p class="envline" data-team-only>키는 서버 환경변수 <b>GEMINI_API_KEY</b> 에만 — 브라우저 HTML·JS 노출 0건</p>
           <p class="aiwarn" id="aiImgNote" hidden></p>
         </div>
         <div class="notebox gray">
@@ -764,7 +878,7 @@
           <b>제미나이(Gemini) 앱</b>이나 나노바나나 같은 이미지 생성 도구에서 장면마다 한 장씩 만들어 <b>사진 올리기</b>로 넣거나,
           <b>드라이브에서 가져오기</b>로 이미 만들어 둔 사진을 그대로 골라 넣으면 됩니다.
           각 장면의 <b>사진 생성 프롬프트</b>를 펼쳐 그대로 복사해 쓰세요. 사진이 없는 장면은 무드 카드로도 충분합니다.
-          (이미지 생성 API는 다음 단계에서 붙입니다 — 지금은 생성된 것처럼 꾸미지 않습니다.)
+          <span data-pub="AI 이미지는 <b>유료 플랜</b>에서 열립니다 — 지금은 생성된 것처럼 꾸미지 않습니다.">(이미지 생성 API는 다음 단계에서 붙입니다 — 지금은 생성된 것처럼 꾸미지 않습니다.)</span>
         </div>
       </section>
 
@@ -772,7 +886,7 @@
       <section data-panel="3" id="panel3" aria-labelledby="ph3" hidden>
         <div class="phead"><span class="badge gold">3단계</span><h2 id="ph3">영상</h2></div>
         <p class="pdesc">사진에 천천히 확대·이동하는 카메라 모션(<b>Ken Burns</b>)을 넣습니다. 이건 무료이고, 장면마다 다르게 고를 수 있습니다.</p>
-        <p class="aivoff top" id="aiVidOff">💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
+        <p class="aivoff top" id="aiVidOff" data-pub="🎬 지금은 <b>기본 카메라 모션(무료)</b>이 전 장면에 들어갑니다. 사진이 천천히 확대·이동하고, 추가 비용은 없습니다.">💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
         <label class="fl">비율</label>
         <div class="seg" id="ratioSeg" role="group" aria-label="영상 비율">
           <button type="button" data-ratio="9:16" class="on" aria-pressed="true">9:16<small>1080×1920</small></button>
@@ -782,13 +896,13 @@
         <label class="fl">장면별 카메라 모션 <span class="cnt" id="motionTotal">총 50초</span></label>
         <div id="motionList"></div>
         <div class="notebox mint" id="motionNote"><b>미리보기 50초</b><br>가운데 <b>▶ 재생</b>을 누르면 5장면이 50초로 이어서 재생됩니다. 비율을 바꾸면 미리보기 캔버스도 바로 바뀝니다.</div>
-        <div class="notebox gray"><b>AI 이미지→영상은 2단계(v2.0)에서 켰습니다</b><br>장면마다 <b>AI 영상으로 만들기</b>를 눌러 <b>1~2개 포인트 장면만</b> AI 영상으로 바꿉니다. 나머지 장면은 지금처럼 무료 카메라 모션(Ken Burns)이 들어갑니다.</div>
+        <div class="notebox gray" data-pub="<b>AI 영상은 포인트 장면 1~2개만</b><br>전 장면을 AI 영상으로 만들면 비용이 커집니다. 유료 플랜에서 <b>1~2개 포인트 장면만</b> AI 영상으로 바꾸고, 나머지는 무료 카메라 모션으로 두는 것을 권합니다."><b>AI 이미지→영상은 2단계(v2.0)에서 켰습니다</b><br>장면마다 <b>AI 영상으로 만들기</b>를 눌러 <b>1~2개 포인트 장면만</b> AI 영상으로 바꿉니다. 나머지 장면은 지금처럼 무료 카메라 모션(Ken Burns)이 들어갑니다.</div>
         <div class="aibox2" id="aiVideoBox">
           <div class="ah">🎞️ AI 이미지→영상 (포인트 장면 1~2개) <span class="badge2" id="aiVidBadge">0 / 2 지정</span></div>
           <p>장면 아래 <b>AI 영상으로 만들기</b>를 누르면 그 장면만 AI 영상으로 바뀝니다. <b>60초를 전부 AI 영상으로 만들지 않습니다</b>(비쌉니다). 세 번째 장면을 고르면 1~2개 제한을 안내합니다.</p>
           <div class="costline"><span>1순위 Pika</span><b>720p $0.04/초 · 1080p $0.06/초</b></div>
           <div class="costline"><span>2순위 Kling</span><b>$0.11~$0.17/초</b><span class="badge2">나중에 켜짐</span></div>
-          <p class="envline">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 업스케일합니다 · AI 영상 API 키는 서버에만</p>
+          <p class="envline" data-pub="초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 키웁니다">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 업스케일합니다 · AI 영상 API 키는 서버에만</p>
           <p class="costline" id="aiVidCost">지정 0장면 — 지금 $0.00</p>
           <p class="aiwarn" id="aiVidNote" hidden></p>
         </div>
@@ -797,7 +911,7 @@
       <!-- 4 음성 -->
       <section data-panel="4" id="panel4" aria-labelledby="ph4" hidden>
         <div class="phead"><span class="badge gold">4단계</span><h2 id="ph4">음성</h2></div>
-        <p class="pdesc">성우 파일(MP3/WAV)을 올리거나 테스트 톤으로 확인합니다. 대본으로 <b>SRT 자막</b>을 만들어 받을 수 있습니다.</p>
+        <p class="pdesc">성우 파일(MP3/WAV)을 올리거나 <b>표준 한국어 성우</b>로 음성을 만들고, 대본으로 <b>SRT 자막</b>을 만들어 받을 수 있습니다.</p>
         <div class="vpolicy" id="voicePolicy">
           <b>사투리·복제 목소리는 동의·계약 뒤에 켜집니다</b>
           <p>지금은 <b>표준 한국어 보이스</b>만 씁니다. 사투리 보이스와 내 목소리 복제는 <b>동의·계약이 끝난 뒤</b>에만 켜고, 그때까지는 아래 버튼도 잠겨 있습니다.</p>
@@ -805,6 +919,7 @@
             <button type="button" class="btn sm ghost" id="dialectBtn" disabled aria-disabled="true">사투리 보이스 · 준비 중</button>
             <button type="button" class="btn sm ghost" id="cloneBtn" disabled aria-disabled="true">내 목소리 복제 · 준비 중</button>
           </div>
+          <p data-public-only>지금은 <b>표준 한국어 성우</b>와 <b>SRT 자막</b>을 씁니다. 사투리·복제 목소리는 <b>본인 동의</b>와 <b>별도 플랜 인증</b> 뒤에 열리고, 상업적 이용 범위도 그때 함께 안내합니다.</p>
         </div>
         <div class="atbox">
           <div class="at-head"><b>🎙️ 성우 음성</b><span class="at-meta" id="voiceMeta">파일 없음</span></div>
@@ -828,10 +943,10 @@
           </div>
         </div>
         <div class="atbox">
-          <div class="at-head"><b>🗣️ 타입캐스트 성우 (실제 음성)</b><span class="at-meta" id="tcState">서버 연결 확인 중…</span></div>
+          <div class="at-head"><b data-pub="🗣️ 성우 음성 (실제 목소리)">🗣️ 타입캐스트 성우 (실제 음성)</b><span class="at-meta" id="tcState">서버 연결 확인 중…</span></div>
           <div class="row">
             <button type="button" class="btn sm" id="tcLoadBtn">보이스 목록 불러오기</button>
-            <button type="button" class="btn sm ghost" id="tcKeyBtn">🔌 서버 연결 확인</button>
+            <button type="button" class="btn sm ghost" id="tcKeyBtn" data-pub="🔌 연결 상태 확인">🔌 서버 연결 확인</button>
           </div>
           <div class="chips" id="tcFilter" role="group" aria-label="보이스 용도 필터" style="margin-top:8px">
             <button type="button" class="chip on" data-vf="all" aria-pressed="true">전체</button>
@@ -848,7 +963,7 @@
           </div>
           <label class="fl" for="tcVoice">목소리 <span class="cnt" id="tcVoiceCnt">목록 대기</span></label>
           <select class="inp" id="tcVoice"><option value="">목록을 불러오면 여기에 보이스가 나옵니다</option></select>
-          <p class="vmeta" id="tcVoiceMeta">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
+          <p class="vmeta" id="tcVoiceMeta" data-pub="보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 성우 642명이 모두 한국어를 읽습니다.">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
           <div class="vrow"><button type="button" class="btn sm ghost" id="tcSample" disabled>▶ 샘플 듣기</button></div>
           <div class="row">
             <div style="flex:1 1 150px">
@@ -871,9 +986,9 @@
           </div>
           <label class="fl" for="tcSpeed">속도 <span class="cnt" id="tcSpeedOut">1.00배</span></label>
           <input id="tcSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1">
-          <div class="credit"><span>예상 크레딧</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
-          <div class="credit"><span>남은 크레딧</span><b id="tcRemain">불러오는 중…</b><span id="tcRemainNote">이 기기에서 보낸 글자 기준 · 서버 Lite 월 200,000 크레딧</span></div>
-          <div class="credit"><span>팀 사용량</span><b id="tcTeamUse">이번 달 타입캐스트 0자 사용 · 남은 약 50,000 크레딧</b><span id="tcTeamNote">A 총괄 · 팀 월 한도 50,000 크레딧</span></div>
+          <div class="credit"><span data-pub="예상 분량">예상 크레딧</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
+          <div class="credit" data-team-only><span>남은 크레딧</span><b id="tcRemain">불러오는 중…</b><span id="tcRemainNote">이 기기에서 보낸 글자 기준 · 서버 Lite 월 200,000 크레딧</span></div>
+          <div class="credit" data-team-only><span>팀 사용량</span><b id="tcTeamUse">이번 달 타입캐스트 0자 사용 · 남은 약 50,000 크레딧</b><span id="tcTeamNote">A 총괄 · 팀 월 한도 50,000 크레딧</span></div>
           <p class="teamlimit" id="tcTeamLimit" hidden>이번 달 한도를 넘었습니다</p>
           <div class="row"><button type="button" class="btn primary" id="tcMakeBtn" disabled>🎙️ 성우 음성 만들기</button></div>
           <div class="row"><button type="button" class="btn sm ghost" id="tcMp3Btn" disabled>⬇ MP3로 받기 (나레이션 한 파일)</button></div>
@@ -889,7 +1004,7 @@
             <div class="row"><button type="button" class="btn sm gold" id="tcFitBtn">음성 길이에 맞춰 장면 줄이기</button></div>
             <p class="hintline" id="tcFitHint">음성 길이에 맞춰 장면을 다시 배분합니다 — 나레이션이 있는 장면은 그 말이 잘리지 않을 만큼만 남기고, 없는 장면은 짧게 줄입니다.</p>
           </div>
-          <p class="hint" id="tcNote"><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 범위 기준(글자당 1크레딧).
+          <p class="hint" id="tcNote" data-pub="장면마다 나레이션을 <b>표준 한국어 성우 음성</b>으로 만들어 오디오에 넣고, <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 줍니다. 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 배분됩니다. 만든 음성은 <b>상업적 이용이 가능한 플랜</b>으로 만들어집니다(무료 범위 음성은 출처 표기가 필요합니다)."><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 범위 기준(글자당 1크레딧).
           키는 <b>서버(Google Apps Script)에만</b> 있어 기기마다 키를 넣을 필요가 없습니다.
           이 화면은 서버의 <b>Lite 구독(월 200,000 크레딧)</b>으로 동작하며, 만든 글자 수만큼 크레딧이 차감됩니다.
           장면마다 나레이션을 실제 성우 음성으로 만들어 <b>오디오 믹서(성우 트랙)</b>에 넣고,
@@ -903,7 +1018,7 @@
         <div class="phead"><span class="badge gold">5단계</span><h2 id="ph5">음악</h2></div>
         <p class="pdesc">BGM(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 줄어들고(<b>덕킹</b>), 마지막 1초는 페이드아웃합니다.</p>
         <div class="bgmkit" id="bgmKit">
-          <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge">내장 생성 · CDN 0</span></div>
+          <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge" data-pub="외부 음원 없이">내장 생성 · CDN 0</span></div>
           <p>외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다(Web Audio). <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 BGM 이 있으면 그 자리를 바꿉니다.</p>
           <div class="bgmgrid" id="bgmGrid"></div>
           <p class="hint" id="bgmKitNote">만들어진 음악도 올린 파일과 똑같이 덕킹·페이드아웃·녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
@@ -923,19 +1038,19 @@
           <div class="swrow"><span>미리보기 소리 켜기/끄기</span><label class="switch"><input type="checkbox" id="swMonitor" checked aria-label="미리보기 소리"><span class="tr"></span><span class="kn"></span></label></div>
           <p class="hint" id="audioStatus">소리는 <b>이 기기 안에서</b> 섞입니다 — 서버로 올라가지 않습니다. 미리보기 소리를 꺼도 <b>녹화 파일에는 소리가 들어갑니다</b>.</p>
         </div>
-        <div class="notebox mint"><b>4호 v2.4.3 검증본 그대로</b><br>성우·BGM을 따로 받아 믹싱하고, 덕킹은 성우 소리를 실제로 재어(RMS) 나올 때만 35%로 낮춥니다.</div>
+        <div class="notebox mint" data-pub="<b>자동 배경음 조절</b><br>성우와 배경음악을 따로 받아 섞고, 성우가 나올 때만 배경음이 자동으로 작아집니다. 마지막 1초는 부드럽게 줄어듭니다."><b>4호 v2.4.3 검증본 그대로</b><br>성우·BGM을 따로 받아 믹싱하고, 덕킹은 성우 소리를 실제로 재어(RMS) 나올 때만 35%로 낮춥니다.</div>
       </section>
 
       <!-- 6 완성 -->
       <section data-panel="6" id="panel6" aria-labelledby="ph6" hidden>
         <div class="phead"><span class="badge gold">6단계</span><h2 id="ph6">완성 · 업스케일</h2></div>
-        <p class="pdesc">4호의 <b>9종 글자 모양</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>과 <b>1080p 업스케일</b>로 나눠 저장합니다.</p>
+        <p class="pdesc" data-pub="<b>9종 자막 스타일</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>으로 먼저 확인한 뒤 <b>1080p 고화질</b>로 저장합니다.">4호의 <b>9종 글자 모양</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>과 <b>1080p 업스케일</b>로 나눠 저장합니다.</p>
         <label class="fl">글자 모양 9종 <span class="cnt" id="shapeName">아치형</span></label>
         <div class="shapegrid" id="shapeSeg" role="group" aria-label="글자 모양 9종"></div>
         <div class="shead2"><label for="shapeStrength">모양 세기</label><output id="shapeStrengthOut" for="shapeStrength">80%</output></div>
         <input id="shapeStrength" type="range" min="0" max="100" step="1" value="80">
         <div class="swrow"><span>세이프존 표시</span><label class="switch"><input type="checkbox" id="swSafe" checked aria-label="세이프존 표시"><span class="tr"></span><span class="kn"></span></label></div>
-        <div class="fmtnotice" id="fmtNotice"><b>초안은 480p, 최종 저장은 1080p 업스케일</b><span id="fmtDynamic">소리 없으면 MP4, 소리 있으면 이 브라우저는 WebM으로 저장됩니다</span></div>
+        <div class="fmtnotice" id="fmtNotice"><b>초안은 480p, 최종 저장은 1080p 업스케일</b><span id="fmtDynamic">영상은 WebM(VP9)으로 저장됩니다 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다</span></div>
         <label class="fl" id="qualLabel">저장 화질</label>
         <div class="seg" id="qualSeg" role="group" aria-label="저장 화질">
           <button type="button" data-qual="draft" aria-pressed="false">480p 초안<small>빠른 검수</small></button>
@@ -957,7 +1072,7 @@
         <!-- v3.1 — 480p 초안 저장 뒤 무료 업스케일 연계 동선 -->
         <div class="upcard" id="upCard" role="status" aria-live="polite">
           <div class="uh">🔍 480p 초안 저장됨 — 이제 무료 업스케일<span class="badge2" id="upCardBadge">초안 검수용</span></div>
-          <p><b>토큰·크레딧을 아끼는 순서</b>입니다: 초안(480p)으로 장면·자막·소리를 먼저 확인하고, 마음에 들 때만 1080p로 한 번 더 저장하세요. 같은 렌더를 두 번 하지 않아 시간과 비용이 줄어듭니다.</p>
+          <p data-pub="<b>480p 초안으로 먼저 확인하고, 1080p 고화질로 저장하세요.</b> 초안으로 장면·자막·소리를 먼저 보고, 마음에 들 때만 1080p로 한 번 더 저장하면 시간과 비용이 줄어듭니다."><b>토큰·크레딧을 아끼는 순서</b>입니다: 초안(480p)으로 장면·자막·소리를 먼저 확인하고, 마음에 들 때만 1080p로 한 번 더 저장하세요. 같은 렌더를 두 번 하지 않아 시간과 비용이 줄어듭니다.</p>
           <p>이 브라우저에서 바로 <b>1080p로 다시 녹화</b>하거나, 외부 무료 업스케일러에 초안 파일을 올려 키우는 방법도 있습니다.</p>
           <div class="row">
             <button type="button" class="btn sm primary" id="upCardFinalBtn">🎬 1080p 내장 업스케일로 저장</button>
@@ -968,8 +1083,8 @@
 
         <!-- v3.1 — 원스톱 마무리 카드: 썸네일 16:9/9:16 + 최종 영상 확인 + 배포 패키지 -->
         <div class="finishbox" id="finishBox">
-          <h3>🚀 원스톱 마무리 — 드라이브 저장 · 배포 문안<span class="badge2" id="finBadge">v3.1</span></h3>
-          <p>썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>팀 보관실</b>에 올린 뒤, 유튜브·블로그 문안을 <b>한 번에 복사</b>해 끝냅니다.</p>
+          <h3><span data-pub="🚀 원스톱 마무리 — 드라이브 저장 · 5개국어 배포 문안">🚀 원스톱 마무리 — 드라이브 저장 · 배포 문안</span><span class="badge2" id="finBadge">저장 준비</span></h3>
+          <p data-pub="썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>내 Google 드라이브</b>에 올린 뒤, 채널 문안을 <b>한 번에 복사</b>해 끝냅니다.">썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>팀 보관실</b>에 올린 뒤, 유튜브·블로그 문안을 <b>한 번에 복사</b>해 끝냅니다.</p>
           <div class="thumbs">
             <div class="thcell"><span>16:9 썸네일 (유튜브·블로그)</span><canvas id="finThumb169" width="480" height="270" aria-label="16:9 썸네일 미리보기"></canvas></div>
             <div class="thcell"><span>9:16 썸네일 (쇼츠·릴스)</span><canvas id="finThumb916" width="270" height="480" aria-label="9:16 썸네일 미리보기"></canvas></div>
@@ -980,34 +1095,81 @@
           </div>
           <label class="fl" for="drvWhere">올릴 곳</label>
           <select class="inp" id="drvWhere">
-            <option value="team">팀 보관실 (지금 팀 폴더)</option>
-            <option value="root">내 드라이브 루트</option>
+            <option value="team" data-team-only>팀 보관실 (지금 팀 폴더)</option>
+            <option value="root" data-pub="내 Google 드라이브">내 드라이브 루트</option>
           </select>
-          <p class="hint" id="drvWhereNote">B 기획 → 02_B기획_보관실 · A 총괄 → 01_A총괄_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실</p>
+          <p class="hint" id="drvWhereNote" data-pub="영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다.">B 기획 → 02_B기획_보관실 · A 총괄 → 01_A총괄_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실</p>
           <div class="drvrow">
             <button type="button" class="btn sm gold" id="drvConnectBtn">🔗 구글 드라이브 연결하기</button>
-            <button type="button" class="btn sm" id="drvUploadBtn">☁ 드라이브에 올리기 (영상·SRT·포스터)</button>
+            <button type="button" class="btn sm" id="drvUploadBtn" data-pub="☁ 드라이브에 저장">☁ 드라이브에 올리기 (영상·SRT·포스터)</button>
           </div>
           <p class="drvstat" id="drvStat" role="status" aria-live="polite" hidden></p>
           <ul class="drvlist" id="drvList"></ul>
-          <div class="pkgbox">
-            <div class="ph">📦 배포 패키지 — 자동 문안<span class="badge2" id="pkgBadge">제목·대본 기준</span></div>
-            <label class="fl" for="pkgYt">유튜브용 (제목·설명란·해시태그·고정댓글)</label>
-            <textarea class="pkgtext" id="pkgYt" rows="9" readonly aria-label="유튜브용 문안"></textarea>
-            <div class="copyrow">
-              <button type="button" class="btn sm gold" id="pkgYtCopy">유튜브 문안 복사</button>
+          <div class="pkgbox" id="pkgBox">
+            <div class="ph">🌏 배포 문안 · 5개국어<span class="badge2" id="pkgBadge">ko · 기본</span></div>
+            <p class="hint" id="pkgNote">한국어 원문으로 문안을 만들고, 같은 구조를 <b>영어·일본어·베트남어·스페인어</b>로도 만듭니다. <b>중국어는 넣지 않습니다.</b> 제목·장면 문장은 원문(한국어)을 그대로 두었으니, 필요하면 칸에서 직접 고쳐 쓰세요.</p>
+
+            <label class="fl">언어 <span class="cnt" id="pkgLangCnt">1 / 5</span></label>
+            <div class="langseg" id="langSeg" role="group" aria-label="배포 언어">
+              <button type="button" data-lang="ko" class="on" aria-pressed="true">한국어</button>
+              <button type="button" data-lang="en" aria-pressed="false">English</button>
+              <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+              <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+              <button type="button" data-lang="es" aria-pressed="false">Español</button>
             </div>
-            <label class="fl" for="pkgWp">워드프레스 블로그용 (제목·도입 요약·이미지 캡션)</label>
-            <textarea class="pkgtext" id="pkgWp" rows="9" readonly aria-label="블로그용 문안"></textarea>
+
+            <label class="fl" for="pkgChannel">채널</label>
+            <select class="inp" id="pkgChannel">
+              <option value="youtube_long">유튜브 롱폼 (16:9)</option>
+              <option value="youtube_shorts">유튜브 쇼츠 (9:16)</option>
+              <option value="wordpress">워드프레스 블로그</option>
+              <option value="naver_blog">네이버 블로그</option>
+              <option value="naver_clip">네이버 클립</option>
+              <option value="threads">스레드</option>
+            </select>
+
+            <label class="fl" for="srcUrl">원문 URL <span class="cnt" id="srcUrlState">필수</span></label>
+            <input class="inp" id="srcUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://blog.naver.com/... (자료 원문 주소)">
+
+            <div class="swrow"><span>금액·날짜·숫자 <b>2회 이상 대조</b> 완료</span><label class="switch"><input type="checkbox" id="swVerified" aria-label="금액 날짜 숫자 2회 이상 대조 완료"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow"><span>공공누리 제4유형(변경금지) 자료 포함</span><label class="switch"><input type="checkbox" id="swPublicNuri" aria-label="공공누리 제4유형 자료 포함"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow"><span>제휴(쿠팡·네이버) 링크 사용</span><label class="switch"><input type="checkbox" id="swAffiliate" aria-label="제휴 링크 사용"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow" data-team-only><span>UTM 파라미터 붙이기(내부용 · 대외 기본 꺼짐)</span><label class="switch"><input type="checkbox" id="swUtm" aria-label="UTM 파라미터 붙이기"><span class="tr"></span><span class="kn"></span></label></div>
+            <p class="hint" id="affNote">공공누리 제4유형을 켜면 제휴 링크는 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.</p>
+
+            <p class="fl">검증 5항목 <span class="cnt" id="pkgCheckCnt">0 / 5</span></p>
+            <ul class="checklist" id="pkgCheck"></ul>
+            <ul class="warnlist" id="pkgWarn"></ul>
+
+            <label class="fl" for="pkgTitle">제목 <span class="cnt" id="pkgTitleCnt">0자</span></label>
+            <input class="inp" id="pkgTitle" type="text" autocomplete="off">
+
+            <label class="fl" for="pkgYt">설명란 — 요약 · CTA · 원문 URL · AI 표시 · 해시태그</label>
+            <textarea class="pkgtext" id="pkgYt" rows="12" aria-label="설명란 문안"></textarea>
+
+            <label class="fl" for="pkgPinned">고정댓글</label>
+            <textarea class="pkgtext" id="pkgPinned" rows="3" aria-label="고정댓글 문안"></textarea>
+
             <div class="copyrow">
-              <button type="button" class="btn sm gold" id="pkgWpCopy">블로그 문안 복사</button>
-              <button type="button" class="btn sm ghost" id="pkgAllCopy">전체 복사</button>
+              <button type="button" class="btn sm gold" id="pkgYtCopy">이 언어 복사</button>
+              <button type="button" class="btn sm" id="pkgAllCopy">5개 언어 전체 복사</button>
               <button type="button" class="btn sm ghost" id="pkgRefreshBtn">문안 다시 만들기</button>
             </div>
-            <p class="hint" id="pkgNote">제목·한 줄 문구·대본·장면 자막으로 만듭니다. 마음에 안 드는 줄은 그대로 고쳐 쓰셔도 됩니다(복사한 뒤 붙여넣기).</p>
+            <p class="hint" id="pkgFileNote">파일명 규격 — <b>{제목}_{비율}_{해상도}_{lang}</b> · 예: <code id="pkgFileName">…</code></p>
+            <p class="hint" id="pkgSrtNote">자막 파일 — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code></p>
+            <p class="hint" id="pkgMetaNote">유튜브 제목은 60자 이내, 블로그 제목은 월·계절 + 지역 + 마감(D-Day)을 넣습니다.</p>
+          </div>
+          <button type="button" class="btn sm ghost" id="pubPlanBtn" data-public-only aria-expanded="false">유료 플랜 안내 보기</button>
+          <div class="planbox" id="pubPlanBox" data-public-only hidden>
+            <b>무료로 되는 것 / 유료 플랜에서 열리는 것</b>
+            <ul>
+              <li><b>무료</b> — 기본 배경 4종 · 기본 BGM 3종 · 카메라 모션(천천히 확대·이동) · 자막(SRT) · 480p 초안 · 1080p 저장</li>
+              <li><b>유료 플랜</b> — AI 이미지(장당 약 $0.0336) · AI 영상(포인트 1~2장면 · 초당 $0.04~) · AI 정밀 업스케일</li>
+              <li>AI 이미지·영상은 <b>누르기 전에 예상 비용</b>을 먼저 보여 드리고, 확인 없이 결제하지 않습니다.</li>
+            </ul>
           </div>
         </div>
-        <div class="hubbox">
+        <div class="hubbox" data-team-only>
           <h3>5호 상황판에 기록하기</h3>
           <p>제목·날짜·길이·썸네일·장면 정보를 <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">상황판(/hub/)</a>의 기록 형식 그대로 보냅니다. 상황판 파일은 건드리지 않고 기록만 넘깁니다. 지금 팀(<b id="hubTeamName">A 총괄</b>) 이름이 함께 붙어 상황판에서 <b>팀별로 골라 볼 수</b> 있습니다.</p>
           <div class="thumbpw"><img id="hubThumb" alt="이번 편 썸네일" width="90" height="160"><span id="hubThumbMeta">썸네일은 6단계에서 만듭니다.</span></div>
@@ -1021,9 +1183,9 @@
 
         <div class="projbox" id="projBox">
           <h3>프로젝트 자동 저장 <span class="badge2" id="projBadge">저장 준비</span></h3>
-          <p class="teamscope" id="projTeamNote">현재 팀: <b id="projTeamName">A 총괄</b> · 보관실(<code id="projTeamStore">01_A총괄_보관실</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
+          <p class="teamscope" id="projTeamNote" data-team-only>현재 팀: <b id="projTeamName">A 총괄</b> · 보관실(<code id="projTeamStore">01_A총괄_보관실</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
           <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 프로젝트 한 묶음으로 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
-          <p class="teamstore" id="projStoreNote">이 프로젝트의 저장 위치는 <b>구글 드라이브(Korea25c@gmail.com)</b> 팀별 폴더입니다 — A 총괄 → 01_A총괄_보관실 · B 기획 → 02_B기획_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실. 완성본(480p·1080p·포스터)과 제작 기록은 그 팀 폴더에 저장합니다.</p>
+          <p class="teamstore" id="projStoreNote" data-pub="작업본은 <b>이 기기(브라우저)</b>에 자동 저장됩니다. 완성본(480p·1080p·포스터)은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다.">이 프로젝트의 저장 위치는 <b>구글 드라이브(Korea25c@gmail.com)</b> 팀별 폴더입니다 — A 총괄 → 01_A총괄_보관실 · B 기획 → 02_B기획_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실. 완성본(480p·1080p·포스터)과 제작 기록은 그 팀 폴더에 저장합니다.</p>
           <ul class="projlist" id="projList"></ul>
           <div class="row">
             <button type="button" class="btn sm ghost" id="projSaveNowBtn">지금 저장</button>
@@ -1037,21 +1199,22 @@
 
   <footer class="foot">
     <div class="footin">
-      <span>Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.1 (1단계 완성판) · 2026.12.12</span>
-      <span class="fav" id="advFoot">수석자문 : "Muse AI 뽕실이"</span>
+      <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.12">Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2 · 2026.12.12</span>
+      <span class="fav" id="advFoot" data-team-only>수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
-      <span>가입 없이 즉시 사용 · 외부 라이브러리 0개 · 사진·소리는 이 브라우저 안에서만 처리 · 검색 비공개(robots 차단)</span>
-      <span class="flinks">
+      <span data-pub="가입 없이 바로 사용 · 사진·음성은 내 브라우저에서만 처리">가입 없이 즉시 사용 · 외부 라이브러리 0개 · 사진·소리는 이 브라우저 안에서만 처리 · 검색 비공개(robots 차단)</span>
+      <span class="flinks" data-team-only>
         <a href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio.korea24c.com 포털</a>
         <a href="https://studio.korea24c.com/hub/" target="_blank" rel="noopener">5호 상황판</a>
         <a href="https://all.korea24c.com/">all.korea24c.com</a>
       </span>
+      <span class="flinks"><a href="#main" data-pub="이용 안내 보기">이용 안내</a></span>
     </div>
   </footer>
 </div>
 
-<div class="modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiTitle" hidden>
+<div class="modal" id="apiModal" data-team-only role="dialog" aria-modal="true" aria-labelledby="apiTitle" hidden>
   <div class="dialog">
     <h3 id="apiTitle">🔑 API 키 연결 설정</h3>
     <p class="dsub">제미나이 키는 <b>이 기기의 브라우저(localStorage)</b>에만 저장되고 서버·로그·GitHub 소스로 가지 않습니다.
@@ -1117,7 +1280,24 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.1";
+  var VERSION = "3.2";
+  /* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부 작업실) */
+  var MODE = (document.documentElement.getAttribute("data-mode") === "internal") ? "internal" : "public";
+  var IS_TEAM = MODE === "internal";
+  function pubTx(txt){
+    /* 대외 모드에서 내부·개발 용어를 부드러운 말로 바꾼다(내부 모드는 그대로) */
+    var t = String(txt == null ? "" : txt);
+    if (IS_TEAM) return t;
+    return t.replace(/타입캐스트 서버 프록시/g, "성우 음성")
+            .replace(/타입캐스트/g, "성우 음성")
+            .replace(/서버 연결/g, "성우 연결")
+            .replace(/\bLite\b/g, "성우 플랜")
+            .replace(/프록시/g, "음성 서버");
+  }
+  function deTeam(txt){
+    var t = String(txt == null ? "" : txt);
+    return IS_TEAM ? t : t.replace(/^\s*\[[^\]]*\]\s*/, "");
+  }
   var FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif';
 
   var RATIOS = {
@@ -1143,6 +1323,15 @@
     "BGM · 덕킹 · 페이드아웃",
     "글자 9종 · 480p/1080p 저장"
   ];
+  var STEP_SUB_PUB = [
+    "주제·대본·제목·가격·장면 나누기",
+    "내 사진 · 기본 배경",
+    "카메라 모션 · 비율 3종",
+    "성우 음성 · 자막(SRT)",
+    "배경음악 · 자동 조절",
+    "자막 9종 · 480p/1080p 저장"
+  ];
+  function stepSub(i){ return IS_TEAM ? STEP_SUB[i] : STEP_SUB_PUB[i]; }
   var MOTIONS = [["in","줌인"],["out","줌아웃"],["left","좌→우"],["right","우→좌"]];
   var MOTION_NAME = { in:"줌인", out:"줌아웃", left:"좌→우", right:"우→좌" };
   var SHAPES = [
@@ -1288,9 +1477,9 @@
   function defaultTextForMode(m, team){
     var t = TEAMS[team] ? team : "A";
     var st = TEAM_STARTERS[t] && TEAM_STARTERS[t][m === "long" ? "long" : "short"];
-    if (st){ var o = JSON.parse(JSON.stringify(st)); o.topicAuto = true; return o; }
+    if (st){ var o = JSON.parse(JSON.stringify(st)); o.topicAuto = true; if (!IS_TEAM) o.topic = deTeam(o.topic); return o; }
     if (m === "long"){
-      return { topic:"[A 총괄] 12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
+      return { topic:(IS_TEAM ? "[A 총괄] " : "") + "12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
                title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나", topicAuto:true };
     }
     var d0 = JSON.parse(JSON.stringify(DEFAULT_TEXT)); d0.topicAuto = true; return d0;
@@ -1326,7 +1515,7 @@
   }
   function autoTopicName(){
     var team = TEAMS[state.team] ? state.team : "A";
-    var pref = "[" + TEAMS[team] + "] ";
+    var pref = IS_TEAM ? ("[" + TEAMS[team] + "] ") : "";
     var t = String(state.text.title || "").trim();
     if (t && !sampleTitleMap()[t]) return clipTopicName(pref + t);
     var sc = String(state.text.script || "").trim();
@@ -2125,6 +2314,7 @@
   }
   function applyCanvasSize(){
     var d = draftDims();
+    try { document.documentElement.setAttribute("data-ratio", state.ratio); } catch (e){}
     if (stage.width !== d.w || stage.height !== d.h){
       stage.width = d.w;
       stage.height = d.h;
@@ -2483,16 +2673,18 @@
 
   function supportsMime(m){ try { return !!(window.MediaRecorder && MediaRecorder.isTypeSupported(m)); } catch (e){ return false; } }
   function pickVideoMime(withAudio){
+    /* v3.2 — WebM(VP9) 우선: 길이 헤더를 직접 채워 0:00/∞ 문제를 없애고,
+       해상도를 바꿔 연속 녹화할 때 생기는 MP4(avc1) codec 경고도 피한다. WebM 미지원 브라우저만 MP4. */
     if (typeof window.MediaRecorder === "undefined") return "";
     var i;
     if (withAudio){
-      for (i = 0; i < MP4_AV_LIST.length; i++){ if (supportsMime(MP4_AV_LIST[i])) return MP4_AV_LIST[i]; }
       for (i = 0; i < WEBM_AV_LIST.length; i++){ if (supportsMime(WEBM_AV_LIST[i])) return WEBM_AV_LIST[i]; }
+      for (i = 0; i < MP4_AV_LIST.length; i++){ if (supportsMime(MP4_AV_LIST[i])) return MP4_AV_LIST[i]; }
       for (i = 0; i < MP4_LIST.length; i++){ if (supportsMime(MP4_LIST[i])) return MP4_LIST[i]; }
       return "";
     }
-    for (i = 0; i < MP4_LIST.length; i++){ if (supportsMime(MP4_LIST[i])) return MP4_LIST[i]; }
     for (i = 0; i < WEBM_LIST.length; i++){ if (supportsMime(WEBM_LIST[i])) return WEBM_LIST[i]; }
+    for (i = 0; i < MP4_LIST.length; i++){ if (supportsMime(MP4_LIST[i])) return MP4_LIST[i]; }
     return "";
   }
   function isMp4(m){ return /^video\/mp4/i.test(m || ""); }
@@ -2521,22 +2713,24 @@
     if (!el) return;
     var withAudio = hasSound();
     var mime = pickVideoMime(withAudio);
-    var head = "소리 없으면 MP4, 소리 있으면 이 브라우저는 WebM으로 저장됩니다";
+    var head = "영상은 WebM(VP9)으로 저장됩니다 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다";
     if (!mime){
       el.textContent = head + " · 이 브라우저는 녹화(MediaRecorder)를 지원하지 않습니다.";
       return;
     }
-    var now = withAudio
-      ? (isMp4(mime) ? "지금 설정: 소리 있음 → 이 브라우저는 소리 포함 MP4도 만들 수 있습니다." : "지금 설정: 소리 있음 → WebM(Opus)으로 저장됩니다.")
-      : (isMp4(mime) ? "지금 설정: 소리 없음 → MP4로 저장됩니다." : "지금 설정: 소리 없음 → 이 브라우저는 WebM으로 저장됩니다.");
+    var now = isMp4(mime)
+      ? "지금 설정: 이 브라우저는 WebM을 지원하지 않아 MP4로 저장됩니다."
+      : (withAudio ? "지금 설정: 소리 포함(Opus) · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다."
+                   : "지금 설정: 소리 없음 · 재생 시간이 0:00으로 보이지 않게 길이 정보도 함께 넣습니다.");
     el.textContent = head + " · " + now;
   }
 
   var rec = { active:false, media:null, chunks:[], mime:"", stream:null, videoStream:null,
-              canvas:null, g:null, timer:null, raf:0, t0:0, mode:"draft", canceled:false, hasAudio:false, dims:null };
+              canvas:null, g:null, timer:null, raf:0, t0:0, mode:"draft", canceled:false, hasAudio:false, dims:null, startedAt:0 };
 
-  function getRecCanvas(w, h){
+  function getRecCanvas(w, h, fresh){
     var cv = $("#recCanvas");
+    if (fresh && cv && cv.parentNode){ try { cv.parentNode.removeChild(cv); } catch (e){} cv = null; }
     if (!cv){
       cv = document.createElement("canvas");
       cv.id = "recCanvas";
@@ -2581,7 +2775,7 @@
     rec.dims = dims;
     rec.hasAudio = withAudio;
     rec.t0 = 0;
-    rec.canvas = getRecCanvas(dims.w, dims.h);
+    rec.canvas = getRecCanvas(dims.w, dims.h, true);   /* v3.2 — 녹화마다 새 캔버스 */
     rec.g = rec.canvas.getContext("2d");
 
     /* 사용자 클릭 안에서 AudioContext를 먼저 깨워 둔다(자동재생 정책) */
@@ -2636,9 +2830,11 @@
     }
 
     rec.t0 = 0;
+    rec.startedAt = Date.now();
     setTimeout(function(){
       if (!rec.active) return;
       rec.t0 = 0;
+      if (!rec.startedAt) rec.startedAt = Date.now();
       startAudioAt(0);
       rec.raf = requestAnimationFrame(recFrame);
       rec.timer = setTimeout(function(){
@@ -2672,6 +2868,126 @@
     rec.raf = requestAnimationFrame(recFrame);
   }
 
+  /* ══ v3.2 — MediaRecorder WebM 의 Duration 헤더 보완(0:00/∞ → 실제 길이) ══
+     · EBML 을 직접 읽어 Segment > Info 안에 Duration(0x4489) 을 넣는다. 실패하면 원본 그대로 쓴다.
+     · 외부 라이브러리 0개 · 네트워크 0. */
+  function ebmlReadVint(buf, off){
+    if (off >= buf.length) return null;
+    var first = buf[off], len = 1, mask = 0x80, i;
+    for (i = 0; i < 8; i++){
+      if (first & (0x80 >> i)){ len = i + 1; break; }
+    }
+    if (len > 8 || off + len > buf.length) return null;
+    var val = first & (0xFF >> len), unknown = (first === (0xFF >> (len - 1)));
+    for (i = 1; i < len; i++){ val = (val * 256) + buf[off + i]; }
+    if (unknown) return { len: len, value: -1, unknown: true, id: false };
+    return { len: len, value: val, unknown: false, id: false };
+  }
+  function ebmlReadId(buf, off){
+    if (off >= buf.length) return null;
+    var first = buf[off], len = 1, i;
+    for (i = 0; i < 4; i++){ if (first & (0x80 >> i)){ len = i + 1; break; } }
+    if (off + len > buf.length) return null;
+    var val = 0;
+    for (i = 0; i < len; i++){ val = (val * 256) + buf[off + i]; }
+    return { len: len, value: val };
+  }
+  function ebmlWriteVint(n){
+    var len = 1, i, max = 0x7E;
+    while (n > max && len < 8){ len++; max = Math.pow(2, 7 * len) - 2; }
+    var out = new Uint8Array(len);
+    var v = n;
+    for (i = len - 1; i >= 0; i--){ out[i] = v & 0xFF; v = Math.floor(v / 256); }
+    out[0] |= (0x80 >> (len - 1));
+    return out;
+  }
+  function ebmlFloat64(seconds){
+    var out = new Uint8Array(8), dv = new DataView(out.buffer);
+    dv.setFloat64(0, seconds, false);
+    return out;
+  }
+  function bytesJoin(parts){
+    var total = 0; parts.forEach(function(p){ total += p.length; });
+    var out = new Uint8Array(total), pos = 0;
+    parts.forEach(function(p){ out.set(p, pos); pos += p.length; });
+    return out;
+  }
+  function patchWebmDuration(blob, seconds){
+    return new Promise(function(resolve){
+      var sec = Number(seconds);
+      if (!blob || !(sec > 0) || !/webm/i.test(blob.type || "")){ resolve(blob); return; }
+      blob.arrayBuffer().then(function(ab){
+        try {
+          var buf = new Uint8Array(ab);
+          var id0 = ebmlReadId(buf, 0);
+          if (!id0 || id0.value !== 0x1A45DFA3){ resolve(blob); return; }
+          var hSize = ebmlReadVint(buf, id0.len);
+          if (!hSize || hSize.unknown){ resolve(blob); return; }
+          var segPos = id0.len + hSize.len + hSize.value;
+          var segId = ebmlReadId(buf, segPos);
+          if (!segId || segId.value !== 0x18538067){ resolve(blob); return; }
+          var segSizePos = segPos + segId.len;
+          var segSize = ebmlReadVint(buf, segSizePos);
+          if (!segSize){ resolve(blob); return; }
+          var segSizeEnd = segSizePos + segSize.len;
+          var p = segSizeEnd, info = null, guard = 0;
+          while (p < buf.length && guard++ < 64){
+            var eid = ebmlReadId(buf, p);
+            if (!eid) break;
+            var esz = ebmlReadVint(buf, p + eid.len);
+            if (!esz || esz.unknown) break;
+            var dataStart = p + eid.len + esz.len, dataEnd = dataStart + esz.value;
+            if (eid.value === 0x1549A966){ info = { idPos: p, dataStart: dataStart, dataEnd: dataEnd, sizePos: p + eid.len, sizeEnd: dataStart, sizeLen: esz.len, size: esz.value }; break; }
+            if (eid.value === 0x1F43B675) break;
+            p = dataEnd;
+          }
+          if (!info){ resolve(blob); return; }
+          /* Info 안의 Duration 찾기 */
+          var q = info.dataStart, durPos = -1, durSize = 0, tsScale = 1000000;
+          while (q < info.dataEnd){
+            var did = ebmlReadId(buf, q);
+            if (!did) break;
+            var dsz = ebmlReadVint(buf, q + did.len);
+            if (!dsz || dsz.unknown) break;
+            var dStart = q + did.len + dsz.len;
+            if (did.value === 0x2AD7B1){        /* TimestampScale (ns) */
+              tsScale = 0;
+              for (var ti = 0; ti < dsz.value; ti++){ tsScale = (tsScale * 256) + buf[dStart + ti]; }
+              if (!tsScale) tsScale = 1000000;
+            }
+            if (did.value === 0x4489){ durPos = dStart; durSize = dsz.value; break; }
+            q = dStart + dsz.value;
+          }
+          var durVal = sec * 1e9 / tsScale;    /* Matroska Duration 은 TimestampScale 단위 */
+          var out, delta = 0;
+          if (durPos > 0 && (durSize === 8 || durSize === 4)){
+            out = new Uint8Array(buf);
+            var dv = new DataView(out.buffer);
+            if (durSize === 8) dv.setFloat64(durPos, durVal, false);
+            else dv.setFloat32(durPos, durVal, false);
+            resolve(new Blob([out], { type: blob.type }));
+            return;
+          }
+          /* 없으면 Info 끝에 삽입 (id 44 89 · size 0x88 · float64) */
+          var elem = bytesJoin([new Uint8Array([0x44, 0x89, 0x88]), ebmlFloat64(durVal)]);
+          var newSize = info.size + elem.length;
+          var sizeBytes = ebmlWriteVint(newSize);
+          delta = elem.length + (sizeBytes.length - info.sizeLen);
+          out = bytesJoin([
+            buf.slice(0, info.sizePos), sizeBytes, buf.slice(info.sizeEnd, info.dataEnd), elem, buf.slice(info.dataEnd)
+          ]);
+          /* Segment 크기가 기록되어 있으면 함께 늘린다 */
+          if (!segSize.unknown && delta){
+            var segNew = segSize.value + delta;
+            var segBytes = ebmlWriteVint(segNew);
+            out = bytesJoin([out.slice(0, segSizePos), segBytes, out.slice(segSizeEnd)]);
+          }
+          resolve(new Blob([out], { type: blob.type }));
+        } catch (e){ resolve(blob); }
+      }, function(){ resolve(blob); });
+    });
+  }
+
   function onRecStop(){
     var canceled = rec.canceled;
     var mime = rec.mime;
@@ -2688,26 +3004,38 @@
     }
     var blob = new Blob(chunks, { type: String(mime).split(";")[0] });
     var ext = extOf(mime);
-    var name = "AiKingDom_all_" + RATIOS[state.ratio].file + "_" + (mode === "final" ? "1080p" : "480p") + "_" + stamp() + "." + ext;
+    var name = pkgFileBase(PKG.lang || "ko") + "." + ext;   /* v3.2 — {제목}_{비율}_{해상도}_{lang} */
     if (blob.size < 1000){
       toast("녹화 파일이 비어 있습니다. 한 번 더 시도해 주세요.");
       renderIdle();
       return;
     }
-    download(blob, name);
-    rememberSavedVideo(blob, name, mode, mime, dims);     /* v3.1 — 마무리 카드·드라이브 업로드용 */
+    var t0 = rec.startedAt ? (Date.now() - rec.startedAt) / 1000 : totalSec();
+    var recDur = Math.max(1, Math.min(totalSec() + 2, Math.round(t0 * 10) / 10));
+    var finish = function(blobOut){
+      download(blobOut, name);
+      rememberSavedVideo(blobOut, name, mode, mime, dims);   /* v3.1 — 마무리 카드·드라이브 업로드용 */
+      LAST.duration = recDur;
+      afterRecSaved(blobOut, name, mode, mime, dims, withAudio, ext);
+    };
+    if (!isMp4(mime)) patchWebmDuration(blob, recDur).then(finish, function(){ finish(blob); });
+    else finish(blob);
+  }
+
+  function afterRecSaved(blob, name, mode, mime, dims, withAudio, ext){
     var upc = $("#upCard");
     if (upc) upc.classList.toggle("on", mode !== "final");  /* v3.1 — 초안이면 무료 업스케일 동선 */
     var note = isMp4(mime)
-      ? "MP4 (이 브라우저가 MP4 녹화를 지원합니다)"
-      : "WebM (이 브라우저가 MP4 녹화를 지원하지 않아 WebM으로 저장했습니다)";
+      ? "MP4 (이 브라우저가 WebM 녹화를 지원하지 않아 MP4로 저장했습니다)"
+      : "WebM (VP9 — 유튜브·구글 드라이브에 그대로 올릴 수 있습니다)";
     var el = $("#savedInfo");
     el.innerHTML = "<b>" + (mode === "final" ? "1080p 최종 업스케일 저장 완료" : "480p 초안 저장 완료") + "</b> — " + name +
       "<br>형식 " + note + "<br>크기 " + fmtMB(blob.size) + " · 길이 " + totalSec().toFixed(1) + "초 · " + RATIOS[state.ratio].label +
       " " + dims.w + "×" + dims.h +
       "<br>업스케일 " + (mode === "final" ? (state.upscale ? "AI 정밀 모드 선택 — 서버 연결 전이라 기본 1080p 녹화로 저장했습니다" : "무료·기본(브라우저 1080p 녹화)") : "480p 초안 — 업스케일 없음") +
       "<br>소리 " + (withAudio ? "포함 — 올린 성우·배경음악이 섞여 들어갔습니다" : "없음 — 4·5단계에서 올리면 들어갑니다") +
-      "<br><span style='color:#93A3BA'>내려받기 폴더에서 확인하세요. 위 형식은 이 브라우저가 실제로 만든 파일 형식입니다.</span>";
+      "<br><span style='color:#93A3BA'>내려받기 폴더에서 확인하세요. 위 형식은 이 브라우저가 실제로 만든 파일 형식입니다." +
+      (isMp4(mime) ? "" : " WebM 길이 정보를 파일에 함께 넣어 재생 시간이 0:00으로 보이지 않게 했습니다.") + "</span>";
     el.classList.add("on");
     toast((mode === "final" ? "1080p 최종 업스케일 저장 완료" : "480p 초안 저장 완료") + " — " + ext.toUpperCase() + " · " + fmtMB(blob.size));
     state.scene = Math.max(0, state.scenes.length - 1);
@@ -2858,7 +3186,7 @@
       b.className = "navi";
       b.setAttribute("data-step", String(i));
       b.innerHTML = '<span class="n" aria-hidden="true">' + i + '</span>' +
-        '<span class="t"><b>' + STEP_NAME[i-1] + '</b><em>' + STEP_SUB[i-1] + '</em></span>' +
+        '<span class="t"><b>' + STEP_NAME[i-1] + '</b><em>' + stepSub(i-1) + '</em></span>' +
         '<span class="fold" aria-hidden="true">' + (i === 1 ? "▴" : "▾") + '</span>';
       b.addEventListener("click", function(ev){
         var n = Number(ev.currentTarget.getAttribute("data-step"));
@@ -2884,6 +3212,9 @@
     setText("pvStep", n + "단계 " + STEP_NAME[n-1]);
     $("#prevStepBtn").disabled = n <= 1;
     $("#nextStepBtn").textContent = n >= 6 ? "처음(1단계)으로" : "다음 단계 →";
+    /* v3.2 — 6단계에서는 '드라이브에 저장'이 1차, '처음으로'는 2차 */
+    if (n >= 6){ $("#nextStepBtn").classList.remove("primary"); $("#nextStepBtn").classList.add("ghost"); }
+    else { $("#nextStepBtn").classList.add("primary"); $("#nextStepBtn").classList.remove("ghost"); }
     if (doScroll && window.innerWidth <= 900){
       var el = $("#main");
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -3340,6 +3671,17 @@
       return o.year + "-" + o.month + "-" + o.day;
     } catch (e){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
   }
+  function kstShort(iso){
+    /* v3.2 — 저장 시각(UTC ISO)을 한국 시간 MM-DD HH:MM 으로 */
+    try {
+      var dt = new Date(String(iso));
+      if (!dt || isNaN(dt.getTime())) return String(iso || "").replace("T", " ").slice(5, 16);
+      var p = new Intl.DateTimeFormat("ko-KR", { timeZone:"Asia/Seoul", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(dt);
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      return o.month + "-" + o.day + " " + o.hour + ":" + o.minute;
+    } catch (e){ return String(iso || "").replace("T", " ").slice(5, 16); }
+  }
+  function kstNowShort(){ return kstShort(new Date().toISOString()); }
   function kstStamp(){
     try {
       var p = new Intl.DateTimeFormat("ko-KR", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
@@ -3431,7 +3773,7 @@
   }
   function setProjList(a){ try { localStorage.setItem(V2.listKey, JSON.stringify((a || []).slice(0, V2.maxProj))); } catch (e){} }
   function projName(){
-    var t = String(state.text.topic || "").trim() || String(state.text.title || "").trim();
+    var t = deTeam(String(state.text.topic || "").trim() || String(state.text.title || "").trim());
     if (!t) t = "새 프로젝트";
     if (t.length > 34) t = t.slice(0, 34) + "…";
     return t + " · " + todayKst();
@@ -3518,7 +3860,9 @@
     host.innerHTML = "";
     if (!list.length){
       var li0 = document.createElement("li");
-      li0.textContent = TEAMS[state.team] + " 팀에 저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.";
+      li0.textContent = IS_TEAM
+        ? (TEAMS[state.team] + " 팀에 저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.")
+        : "저장된 프로젝트가 없습니다. 1단계에서 글자를 넣으면 자동으로 저장됩니다.";
       host.appendChild(li0);
       syncTeamScope();
       return;
@@ -3526,9 +3870,9 @@
     list.forEach(function(p){
       var li = document.createElement("li");
       if (p && p.id === PROJ.id) li.className = "cur";
-      var d = p && p.updatedAt ? String(p.updatedAt).replace("T", " ").slice(5, 16) : "";
+      var d = p && p.updatedAt ? kstShort(p.updatedAt) : "";   /* v3.2 — UTC 9시간 오차 수정(Asia/Seoul) */
       var nSc = Math.max(5, Number(p && p.scenesTotal) || 5);
-      li.innerHTML = '<span class="pnm">' + escHtml((p && p.name) || "(이름 없음)") + '</span>' +
+      li.innerHTML = '<span class="pnm">' + escHtml(deTeam((p && p.name) || "(이름 없음)")) + '</span>' +
         '<span class="pmeta">' + escHtml(d) + ' · ' + (p && p.mode === "long" ? "롱폼 " : "숏폼 ") + nSc + '장면 · ' + Math.round(Number(p && p.totalSec) || 0) + '초 · 사진 ' + (Number(p && p.images) || 0) + '/' + nSc + '</span>' +
         '<span style="display:flex;gap:4px;flex-wrap:wrap">' +
           '<button type="button" class="btn sm ghost" data-projopen="' + escHtml(p.id) + '">열기</button>' +
@@ -4244,13 +4588,13 @@
     return {
       v: VERSION,
       src: "all.korea24c.com",
-      team: state.team,                          /* v3.0 — A 총괄 · B 기획 · C 홍보 · D 디자인 */
-      teamName: TEAMS[state.team],
+      team: IS_TEAM ? state.team : "",            /* v3.0 — A 총괄 · B 기획 · C 홍보 · D 디자인 (대외용은 비움) */
+      teamName: IS_TEAM ? TEAMS[state.team] : "",
       mode: state.mode,
       scenesTotal: state.scenes.length,
       title: state.text.title || state.text.topic || "(제목 없음)",
       topic: state.text.topic || "",
-      project: TEAMS[state.team] + " · " + projName(),
+      project: (IS_TEAM ? (TEAMS[state.team] + " · ") : "") + projName(),
       at: new Date().toISOString(),
       date: todayKst(),
       dateKst: kstStamp() + " KST",
@@ -4479,8 +4823,12 @@
   }
   function syncCredit(){
     var n = voiceChars(), el = $("#tcCredit");
-    if (el) el.textContent = n.toLocaleString("ko-KR") + "자 ≈ 최대 " + n.toLocaleString("ko-KR") + " 크레딧";
-    setText("tcCreditNote", n ? "공백 포함 글자 수 · 글자당 1크레딧 (체험 월 " + TC_FREE_CHARS.toLocaleString("ko-KR") + "자 무료)" : "장면 나레이션 글자 수 기준");
+    if (el) el.textContent = IS_TEAM
+      ? (n.toLocaleString("ko-KR") + "자 ≈ 최대 " + n.toLocaleString("ko-KR") + " 크레딧")
+      : (n.toLocaleString("ko-KR") + "자");
+    setText("tcCreditNote", IS_TEAM
+      ? (n ? "공백 포함 글자 수 · 글자당 1크레딧 (체험 월 " + TC_FREE_CHARS.toLocaleString("ko-KR") + "자 무료)" : "장면 나레이션 글자 수 기준")
+      : "공백 포함 글자 수 기준");
     var used = tcUsed(), left = Math.max(0, TC_MONTH_CREDITS - used);
     var rel = $("#tcRemain");
     if (rel) rel.textContent = "이번 달 " + used.toLocaleString("ko-KR") + " 사용 · 남은 약 " + left.toLocaleString("ko-KR") + " 크레딧";
@@ -4504,9 +4852,10 @@
   function setHead(txt, kind){
     var el = $("#tcHead");
     if (!el) return;
+    var t2 = pubTx(txt);
     el.className = "tcstat" + (kind ? " " + kind : "");
-    setText("tcHeadText", txt);
-    el.setAttribute("title", txt + " — 타입캐스트 서버 프록시 연결 상태");
+    setText("tcHeadText", t2);
+    el.setAttribute("title", t2 + " — 성우 음성 연결 상태");
   }
   function proxyPlanText(){
     var p = API.proxy.plan || "Lite";
@@ -4515,10 +4864,10 @@
   function setTcState(txt, kind){
     var el = $("#tcState");
     if (!el) return;
-    el.textContent = txt;
+    el.textContent = pubTx(txt);
     el.classList.toggle("has", kind === "ok");
     el.style.color = kind === "err" ? "#FCA5A5" : (kind === "warn" ? "#FBBF24" : "");
-    el.title = txt + (API.stateDetail ? " — " + API.stateDetail : "");
+    el.title = pubTx(txt) + (API.stateDetail ? " — " + API.stateDetail : "");
   }
   function setBadge(id, txt, kind){
     var el = $("#" + id);
@@ -6278,7 +6627,10 @@
      ══════════════════════════════════════════════════════════ */
   var restored = false;
   function init(){
+    applyModeCopy();          /* v3.2 — 대외(public) 화면 문구·팀 표시 정리 */
     restored = loadState();
+    if (!IS_TEAM){ state.text.topic = deTeam(state.text.topic); }   /* v3.2 — 팀 접두 제거 */
+    bindV32();                /* v3.2 — 대외 프로젝트 바·유료 플랜 안내·5개국어 배포 */
     syncTeamScope();          /* v3.0.1 — 저장된 팀을 꼬리말·팀 상자에 바로 반영(깜빡임 없이) */
     syncTextInputs();
     /* v3.0.5 — 예전 저장본의 주제가 예시 그대로면 열자마자 제목·대본에 맞춘다 */
@@ -6832,19 +7184,15 @@
      · 업로드 주소는 https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart
      · access_token 은 이 화면 메모리(DRIVE.token)에만. 소스에 키·시크릿 0.
      ══════════════════════════════════════════════════════════ */
-  var LAST = { video: null, videoName: "", videoMode: "", videoType: "", videoUrl: "", bytes: 0, at: 0 };
+  var LAST = { video: null, videoName: "", videoMode: "", videoType: "", videoUrl: "", bytes: 0, at: 0, videoW: 0, videoH: 0, duration: 0 };
   var DRVU = {
     busy: false, folders: { B: "1m0mYjHFLkg_4rx57ckUYX8fqn885JDPz" }, resolved: {},
     lastStatus: "", lastKind: "", items: [], uploaded: 0, failed: 0
   };
 
   function finishBaseName(){
-    var s = String(state.text.topic || state.text.title || "AiKingDom")
-      .replace(/^\s*\[[^\]]*\]\s*/, "")
-      .replace(/[\\/:*?"<>|]+/g, " ")
-      .replace(/\s+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
-    if (!s) s = "AiKingDom";
-    return "AiKingDom_" + state.team + "_" + s.slice(0, 40) + "_" + String(state.ratio).replace(":", "x") + "_" + stamp();
+    /* v3.2 — 파일명 규격 {제목}_{비율}_{해상도}_{lang} */
+    return pkgFileBase(PKG.lang || "ko");
   }
   function dataUrlToBlob(url){
     try {
@@ -6896,11 +7244,29 @@
     }
     if (v.getAttribute("src") !== LAST.videoUrl && LAST.videoUrl){
       v.setAttribute("src", LAST.videoUrl);
+      try { v.load(); } catch (e){}
     }
     v.hidden = false;
+    var dims = LAST.videoW && LAST.videoH ? (" · " + LAST.videoW + "×" + LAST.videoH) : "";
     m.innerHTML = "<b>" + escHtml(LAST.videoName) + "</b> · " + (LAST.videoMode === "final" ? "1080p 최종" : "480p 초안") +
-      " · " + fmBytes(LAST.bytes) + " · " + (isMp4(LAST.videoType) ? "MP4" : "WebM") +
-      " — 마음에 들면 아래에서 드라이브로 올리고 문안을 복사하세요.";
+      " · " + fmBytes(LAST.bytes) + " · " + (isMp4(LAST.videoType) ? "MP4" : "WebM") + dims +
+      " — 마음에 들면 아래에서 드라이브로 저장하고 문안을 복사하세요.";
+    /* v3.2 — 저장 직후 loadedmetadata 로 실제 videoWidth·videoHeight 를 바로 반영 */
+    if (v.getAttribute("src") && !v.__metaBound){
+      v.__metaBound = true;
+      v.addEventListener("loadedmetadata", function(){
+        var w = v.videoWidth || 0, h = v.videoHeight || 0;
+        if (w && h){
+          LAST.videoW = w; LAST.videoH = h;
+          if (m) m.innerHTML = "<b>" + escHtml(LAST.videoName) + "</b> · " + (LAST.videoMode === "final" ? "1080p 최종" : "480p 초안") +
+            " · " + fmBytes(LAST.bytes) + " · " + (isMp4(LAST.videoType) ? "MP4" : "WebM") + " · " + w + "×" + h +
+            " · 길이 " + (isFinite(v.duration) ? v.duration.toFixed(1) + "초" : "확인 중") +
+            " — 마음에 들면 아래에서 드라이브로 저장하고 문안을 복사하세요.";
+        }
+      });
+    }
+    if (v.getAttribute("src") && v.readyState === 0){ try { v.load(); } catch (e){} }
+    else if (v.readyState >= 1 && v.videoWidth){ LAST.videoW = v.videoWidth; LAST.videoH = v.videoHeight; }
   }
   function rememberSavedVideo(blob, name, mode, mime, dims){
     if (LAST.videoUrl){ try { URL.revokeObjectURL(LAST.videoUrl); } catch (e){} }
@@ -6912,7 +7278,7 @@
     refreshFinish(true);
   }
 
-  /* ── 배포 패키지 문안 ── */
+  /* ── 배포 패키지 문안 (v3.2 — 5개국어 · 중국 제외) ── */
   function pkgClean(s){
     return String(s == null ? "" : s).replace(/^\s*\[[^\]]*\]\s*/, "").replace(/\s+/g, " ").trim();
   }
@@ -6927,21 +7293,118 @@
     if (tail) out.push(tail);
     return out;
   }
-  function pkgTags(){
-    var SKIP = { "예시":1, "샘플":1, "테스트":1, "초안":1, "영상":1, "홍보용":1 };
-    var topic = pkgClean(state.text.topic).replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
-    var all = topic + " " + pkgClean(state.text.script);
-    var words = topic.split(/[^0-9A-Za-z가-힣]+/)
-      .filter(function(w){ return w.length >= 2 && !SKIP[w]; }).slice(0, 4);
-    var tags = ["#AiKingDom", state.mode === "long" ? "#롱폼" : "#쇼츠"];
-    words.forEach(function(w){ tags.push("#" + w); });
-    if (/수영구/.test(all)) tags.push("#수영구");
-    if (/부산|광안|해운대|수영/.test(all)) tags.push("#부산");
-    var seen = {}, out = [];
-    tags.forEach(function(x){ if (!seen[x]){ seen[x] = 1; out.push(x); } });
-    return out.slice(0, 8);
+  var PKG_LANGS = ["ko", "en", "ja", "vi", "es"];            /* 중국어(zh 계열)는 넣지 않는다 */
+  var PKG_LANG_NAME = { ko:"한국어", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" };
+  var PKG_CHANNELS = {
+    youtube_long:   { name:"유튜브 롱폼", short:"YouTube", ratio:"16:9", titleMax:60, kind:"video" },
+    youtube_shorts: { name:"유튜브 쇼츠", short:"Shorts",  ratio:"9:16", titleMax:40, kind:"video" },
+    wordpress:      { name:"워드프레스 블로그", short:"Blog", ratio:"16:9", titleMax:70, kind:"blog" },
+    naver_blog:     { name:"네이버 블로그", short:"Blog", ratio:"16:9", titleMax:50, kind:"blog" },
+    naver_clip:     { name:"네이버 클립", short:"Clip", ratio:"9:16", titleMax:40, kind:"video" },
+    threads:        { name:"스레드", short:"Threads", ratio:"9:16", titleMax:120, kind:"post" }
+  };
+  var PKG_L10N = {
+    ko: { cta:"영상이 도움이 되셨다면 구독과 좋아요 부탁드립니다.", ai:"이 영상은 AI로 제작했습니다.",
+          src:"원문", tags:["#AiKingDom", "#쇼츠"], tagsLong:["#AiKingDom", "#롱폼"],
+          pinShort:"쇼츠에서는 외부 링크가 열리지 않습니다 — 설명란의 원문 주소를 복사해 주세요. 전체 영상은 16:9 롱폼에서 보실 수 있습니다.",
+          pinLong:"궁금한 점은 댓글로 남겨 주세요 — 다음 영상에서 하나씩 답해 드리겠습니다.",
+          aff:"이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정 수수료를 받을 수 있습니다.",
+          linkNote:"마지막 이미지 아래에 원문 링크를 넣었습니다.",
+          scenes:"장면" },
+    en: { cta:"If this video helped, please subscribe and like.", ai:"This video was produced with AI.",
+          src:"Source", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#Longform"],
+          pinShort:"External links do not open on Shorts — please copy the source link from the description. The full video is in 16:9.",
+          pinLong:"Leave your questions in the comments — we answer them in the next video.",
+          aff:"This post contains affiliate links; we may receive a small commission.",
+          linkNote:"The source link is placed under the last image.",
+          scenes:"Scene" },
+    ja: { cta:"お役に立ったら、チャンネル登録と高評価をお願いします。", ai:"この動画はAIで制作しました。",
+          src:"出典", tags:["#AiKingDom", "#ショート"], tagsLong:["#AiKingDom", "#ロング"],
+          pinShort:"ショートでは外部リンクが開けません。概要欄の出典URLをご利用ください。本編は16:9の動画でご覧いただけます。",
+          pinLong:"ご質問はコメントへどうぞ。次の動画でお答えします。",
+          aff:"この記事にはアフィリエイトリンクが含まれています。",
+          linkNote:"最後の画像の下に出典リンクを置いています。",
+          scenes:"シーン" },
+    vi: { cta:"Nếu video hữu ích, hãy đăng ký kênh và nhấn thích giúp mình nhé.", ai:"Video này được tạo bằng AI.",
+          src:"Nguồn", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#VideoDai"],
+          pinShort:"Video ngắn không mở được liên kết ngoài — vui lòng sao chép liên kết nguồn trong phần mô tả. Bản đầy đủ ở dạng 16:9.",
+          pinLong:"Bạn có câu hỏi hãy để lại bình luận — mình sẽ trả lời ở video sau.",
+          aff:"Bài viết có chứa liên kết tiếp thị; mình có thể nhận hoa hồng nhỏ.",
+          linkNote:"Liên kết nguồn được đặt dưới ảnh cuối cùng.",
+          scenes:"Cảnh" },
+    es: { cta:"Si te resultó útil, suscríbete y deja tu me gusta.", ai:"Este vídeo se produjo con IA.",
+          src:"Fuente", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#FormatoLargo"],
+          pinShort:"En Shorts no se abren enlaces externos: copia la fuente desde la descripción. El vídeo completo está en 16:9.",
+          pinLong:"Deja tus preguntas en los comentarios; las respondemos en el próximo vídeo.",
+          aff:"Esta publicación incluye enlaces de afiliado; podemos recibir una comisión.",
+          linkNote:"El enlace de la fuente está bajo la última imagen.",
+          scenes:"Escena" }
+  };
+  var PKG_BANNED = ["평생 무료", "무제한", "하루 550원", "통신요금", "완전 무료", "100% 무료", "영구 무료", "반값 보장"];
+  /* 중국어 간체·중국어 전용 표현 감지(일본어 가나가 있으면 일본어로 본다) */
+  var PKG_ZH_MARK = ["视频", "免费", "无限", "订阅", "点赞", "分享", "链接", "中国", "欢迎", "这个", "我们", "韩国", "观看", "频道", "关注", "请", "无料"];
+  function pkgZhHits(txt){
+    var t = String(txt || ""), hits = [];
+    PKG_ZH_MARK.forEach(function(w){ if (t.indexOf(w) >= 0) hits.push(w); });
+    return hits;
   }
-  function buildPackages(){
+  function pkgBannedHits(txt){
+    var t = String(txt || ""), hits = [];
+    PKG_BANNED.forEach(function(w){ if (t.indexOf(w) >= 0) hits.push(w); });
+    return hits;
+  }
+  var PKG = {
+    lang: "ko", channel: "youtube_shorts", srcUrl: "", verified: false, publicnuri: false, affiliate: false,
+    utm: false, custom: {}, cache: {}, lastBuild: null
+  };
+  function pkgStoreKey(){ return "akAllPkg_v32"; }
+  function pkgLoadSettings(){
+    try {
+      var o = JSON.parse(localStorage.getItem(pkgStoreKey()) || "null");
+      if (!o) return;
+      if (PKG_LANGS.indexOf(o.lang) >= 0) PKG.lang = o.lang;
+      if (PKG_CHANNELS[o.channel]) PKG.channel = o.channel;
+      if (typeof o.srcUrl === "string") PKG.srcUrl = o.srcUrl;
+      PKG.verified = !!o.verified; PKG.publicnuri = !!o.publicnuri;
+      PKG.affiliate = !!o.affiliate; PKG.utm = !!o.utm;
+      PKG.custom = (o.custom && typeof o.custom === "object") ? o.custom : {};
+    } catch (e){}
+  }
+  function pkgSaveSettings(){
+    try {
+      localStorage.setItem(pkgStoreKey(), JSON.stringify({
+        lang: PKG.lang, channel: PKG.channel, srcUrl: PKG.srcUrl,
+        verified: PKG.verified, publicnuri: PKG.publicnuri, affiliate: PKG.affiliate, utm: PKG.utm, custom: PKG.custom
+      }));
+    } catch (e){}
+  }
+  function pkgValidUrl(u){
+    var t = String(u || "").trim();
+    if (!t) return false;
+    if (!/^https?:\/\/[^\s]+\.[^\s]{2,}/i.test(t)) return false;
+    if (pkgZhHits(t).length) return false;
+    return true;
+  }
+  function pkgAffiliateOn(){ return PKG.affiliate && !PKG.publicnuri; }   /* 공공누리 제4유형이면 강제 OFF */
+  function pkgTagsFor(lang){
+    var L = PKG_L10N[lang] || PKG_L10N.ko;
+    var longMode = state.mode === "long";
+    var base = (longMode ? L.tagsLong : L.tags).slice();
+    var topic = pkgClean(state.text.topic).replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
+    var words = topic.split(/[^0-9A-Za-z가-힣]+/).filter(function(w){ return w.length >= 2; }).slice(0, 2);
+    if (lang === "ko"){
+      words.forEach(function(w){ base.push("#" + w); });
+      if (/수영구/.test(topic)) base.push("#수영구");
+      if (/부산|광안|해운대|수영/.test(topic)) base.push("#부산");
+    } else {
+      base.push("#Korea");
+      if (/부산|광안|수영|해운대/.test(topic)) base.push("#Busan");
+    }
+    var seen = {}, out = [];
+    base.forEach(function(x){ if (x && !seen[x]){ seen[x] = 1; out.push(x); } });
+    return out.slice(0, 5);
+  }
+  function pkgContext(){
     var t = state.text, n = state.scenes.length, total = Math.round(totalSec());
     var title = pkgClean(t.title) || pkgClean(t.topic) || "Ai KingDom 영상";
     var topic = pkgClean(t.topic) || title;
@@ -6949,67 +7412,247 @@
     var subs = state.scenes.map(function(s){ return pkgClean(s.sub); }).filter(Boolean);
     var narr = state.scenes.map(function(s){ return pkgClean(s.narr || s.sub); }).filter(Boolean);
     var sents = pkgSentences(narr.join(" "));
-    var intro = sents.slice(0, 2).join(" ");
-    var tags = pkgTags();
-    var team = TEAMS[state.team] || "A 총괄";
-    var which = state.mode === "long" ? "롱폼" : "숏폼";
-    var ratioTxt = state.ratio + " · " + which + " " + total + "초 · " + n + "장면";
-
-    var yt = [];
-    yt.push("[제목]");
-    yt.push(title);
-    yt.push("");
-    yt.push("[설명란]");
-    if (tagline) yt.push(tagline);
-    if (price) yt.push(price);
-    yt.push("");
-    if (intro) yt.push(intro);
-    yt.push("");
-    yt.push("영상 정보 : " + ratioTxt + " · " + team + " 제작");
-    yt.push("");
-    yt.push("[장면 흐름]");
-    (subs.length ? subs : narr).forEach(function(s, i){ yt.push((i + 1) + ". " + s); });
-    yt.push("");
-    yt.push("[해시태그]");
-    yt.push(tags.join(" "));
-    yt.push("");
-    yt.push("[고정댓글]");
-    yt.push((tagline ? tagline + " " : "") + (topic ? topic + " 영상입니다." : "영상입니다.") +
-      " 궁금한 점은 댓글로 남겨 주세요 — 다음 영상에서 하나씩 답해 드리겠습니다." + (price ? " (" + price + ")" : ""));
-
-    var wp = [];
-    wp.push("[제목]");
-    wp.push(title);
-    wp.push("");
-    wp.push("[도입 요약]");
-    var summary = [];
-    if (tagline) summary.push(tagline);
-    if (intro) summary.push(intro);
-    if (!summary.length) summary.push(topic + " 이야기를 " + total + "초 영상으로 정리했습니다.");
-    wp.push(summary.join(" "));
-    wp.push("");
-    wp.push("[이미지 캡션]");
-    state.scenes.forEach(function(s, i){
-      var cap = pkgClean(s.sub) || pkgClean(s.narr);
-      wp.push((i + 1) + "장면 — " + (cap || "(자막 없음)"));
-    });
-    wp.push("");
-    wp.push("[본문에 붙일 첫 문단]");
-    wp.push((tagline ? tagline + " " : "") + (intro || topic + " 이야기를 준비했습니다.") +
-      " " + which + " " + total + "초로 장면 " + n + "개에 담았습니다." + (price ? " " + price : ""));
-    wp.push("");
-    wp.push("[태그]");
-    wp.push(tags.join(" "));
-    return { yt: yt.join("\n"), wp: wp.join("\n"), tags: tags, title: title };
+    return { title:title, topic:topic, tagline:tagline, price:price, subs:subs, narr:narr,
+             intro:sents.slice(0, 2).join(" "), total:total, n:n,
+             which: state.mode === "long" ? "롱폼" : "숏폼", team: IS_TEAM ? (TEAMS[state.team] || "A 총괄") : "" };
   }
-  function refreshPackages(){
-    var pk;
-    try { pk = buildPackages(); } catch (e){ return; }
-    var y = $("#pkgYt"), w = $("#pkgWp"), b = $("#pkgBadge");
-    if (y) y.value = pk.yt;
-    if (w) w.value = pk.wp;
-    if (b) b.textContent = pk.tags.length + "개 태그 · " + (state.mode === "long" ? "롱폼" : "숏폼") + " " + Math.round(totalSec()) + "초";
-    DRVU.pkg = pk;
+  function pkgFileBase(lang){
+    var c = pkgContext();
+    var base = String(c.title || "AiKingDom").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
+    if (!base) base = "AiKingDom";
+    base = base.slice(0, 40).replace(/_$/, "");
+    var ratio = String(state.ratio).replace(":", "x");
+    var res = (state.saveQual === "final") ? "1080p" : "480p";
+    return base + "_" + ratio + "_" + res + "_" + (lang || PKG.lang || "ko");
+  }
+  function pkgBlogTitle(c){
+    /* 블로그 제목 — 월·계절 + 지역 + 마감(D-Day) 규격 */
+    var base = String(c.title || "").trim();
+    var all = (c.topic + " " + c.title + " " + (state.text.script || "")).slice(0, 600);
+    var month = (todayKst().split("-")[1] || "").replace(/^0/, "");
+    var mTxt = month ? (month + "월") : "";
+    var region = /수영구/.test(all) ? (/부산/.test(all) ? "부산 수영구" : "수영구")
+      : (/광안/.test(all) ? "부산 광안리" : (/부산/.test(all) ? "부산" : ""));
+    var dday = /오늘|마감|한정|선착/.test(c.price + " " + c.tagline) ? "오늘 마감" : "";
+    var parts = [];
+    if (mTxt && base.indexOf(mTxt) < 0) parts.push(mTxt);
+    if (region && base.indexOf(region.split(" ").pop()) < 0) parts.push(region);
+    parts.push(base);
+    if (dday && base.indexOf(dday) < 0) parts.push(dday);
+    return parts.filter(Boolean).join(" · ");
+  }
+  function pkgBuildFor(lang){
+    var c = pkgContext(), L = PKG_L10N[lang] || PKG_L10N.ko, ch = PKG_CHANNELS[PKG.channel] || PKG_CHANNELS.youtube_shorts;
+    var tags = pkgTagsFor(lang);
+    var aff = pkgAffiliateOn();
+    var affLink = aff ? "https://link.coupang.com/a/affiliate-example" : "";
+    var url = String(PKG.srcUrl || "").trim();
+    if (PKG.utm && IS_TEAM && url){
+      var utm = "utm_source=aikingdom&utm_medium=social&utm_campaign=" + encodeURIComponent(String(state.team || "A")) + "&utm_content=" + encodeURIComponent(lang);
+      url += (url.indexOf("?") >= 0 ? "&" : "?") + utm;
+    }
+    var head = c.tagline ? c.tagline + "\n" : "";
+    if (c.price) head += c.price + "\n";
+    var body = [];
+    if (ch.kind === "blog"){
+      body.push("[제목] " + c.title);
+      body.push("");
+      body.push("[도입 요약] " + (c.intro || (c.topic + " 이야기를 " + c.total + "초 영상으로 정리했습니다.")));
+      body.push("");
+      body.push("[이미지 캡션]");
+      c.subs.forEach(function(t, i){ body.push("  " + (i + 1) + ". " + t); });
+      body.push("");
+      body.push("[본문 첫 문단] " + head.replace(/\n/g, " ") + (c.intro ? " " + c.intro : "") + " " + c.which + " " + c.total + "초, " + c.n + "장면으로 담았습니다.");
+      body.push("");
+      body.push(L.cta);
+      body.push(L.ai);
+      if (aff) body.push("[대가성 문구] " + L.aff + " " + affLink);
+      body.push("[" + L.src + "] " + (url || "(원문 URL을 넣어 주세요)"));
+      body.push(L.linkNote);
+      body.push("");
+      body.push(tags.join(" "));
+    } else if (ch.kind === "post"){
+      body.push(head + (c.intro || c.topic));
+      body.push("");
+      body.push(L.cta);
+      body.push(L.ai);
+      body.push(L.src + ": " + (url || "(원문 URL을 넣어 주세요)"));
+      if (aff) body.push(L.aff + " " + affLink);
+      body.push("");
+      body.push(tags.join(" "));
+    } else {
+      body.push(head + (c.intro || c.topic));
+      body.push("");
+      body.push(L.cta);
+      body.push(L.ai);
+      body.push(L.src + ": " + (url || "(원문 URL을 넣어 주세요)"));
+      if (aff) body.push(L.aff + " " + affLink);
+      body.push("");
+      body.push(tags.join(" "));
+    }
+    var shortsCh = (PKG.channel === "youtube_shorts" || PKG.channel === "naver_clip");
+    var pinned = shortsCh ? L.pinShort : L.pinLong;
+    var custom = PKG.custom[lang] || {};
+    var out = {
+      lang: lang, langName: PKG_LANG_NAME[lang], channel: PKG.channel, channelName: ch.name,
+      title: custom.title != null ? custom.title : (ch.kind === "blog" ? pkgBlogTitle(c) : c.title),
+      desc: custom.desc != null ? custom.desc : body.join("\n").replace(/^\s*\n/, ""),
+      pinned: custom.pinned != null ? custom.pinned : pinned,
+      tags: tags, affiliate: aff, affiliateNote: (aff ? L.aff : ""),
+      utm: !!PKG.utm, sourceUrl: url, ai: L.ai,
+      srt: lang + ".srt", fileName: pkgFileBase(lang)
+    };
+    return out;
+  }
+  function pkgAll(){
+    return PKG_LANGS.map(function(l){ return pkgBuildFor(l); });
+  }
+  function pkgCheck(){
+    var all = pkgAll(), ch = PKG_CHANNELS[PKG.channel];
+    var joined = all.map(function(x){ return x.title + "\n" + x.desc + "\n" + x.pinned; }).join("\n");
+    var zh = pkgZhHits(joined), banned = [], i;
+    all.forEach(function(x){ pkgBannedHits(x.title + " " + x.desc + " " + x.pinned).forEach(function(w){ if (banned.indexOf(w) < 0) banned.push(w); }); });
+    var cur = all[PKG_LANGS.indexOf(PKG.lang)] || all[0];
+    var titleLen = cur.title.replace(/\s/g, "").length;
+    var tagsOk = cur.tags.length >= 3 && cur.tags.length <= 5;
+    var aiOk = cur.desc.indexOf(cur.ai) >= 0;
+    var channelOk = ch.kind === "video" ? (titleLen <= ch.titleMax && tagsOk && aiOk)
+      : (cur.desc.indexOf(cur.affiliateNote || "대가성") >= 0 || cur.desc.indexOf("제휴") >= 0 || (cur.affiliate ? cur.desc.indexOf(cur.affiliateNote) >= 0 : true));
+    var checks = [
+      { key:"zh", label:"중국어(zh·zh-CN·zh-TW) 0건", ok: zh.length === 0, note: zh.length ? ("발견: " + zh.join(", ")) : "5개 언어 고정 · 중국 채널 없음" },
+      { key:"split", label:"공공/수익 분리 · 금지어 0건", ok: (banned.length === 0) && (!PKG.publicnuri || !PKG.affiliate), note: banned.length ? ("금지어: " + banned.join(", ")) : (PKG.publicnuri ? "공공누리 제4유형 — 제휴 링크 자동 꺼짐" : "제휴 링크 " + (PKG.affiliate ? "사용" : "미사용")) },
+      { key:"channel", label:"채널별 필수 요소", ok: !!channelOk, note: ch.name + " · 제목 " + titleLen + "/" + ch.titleMax + "자 · 태그 " + cur.tags.length + "개" + (aiOk ? " · AI 표시 있음" : " · AI 표시 없음") },
+      { key:"source", label:"원문 URL · 금액·날짜·숫자 2회 대조", ok: pkgValidUrl(PKG.srcUrl) && PKG.verified, note: pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "대조 완료" : "대조 체크가 필요합니다") : "원문 URL을 넣어 주세요" },
+      { key:"copy", label:"언어별 복사 · 파일명 규격", ok: all.every(function(x){ return /_\d+x\d+_(480|1080)p_(ko|en|ja|vi|es)$/.test(x.fileName); }), note: "예: " + cur.fileName + ".webm" }
+    ];
+    var warns = [];
+    if (banned.length) warns.push("금지어가 있습니다: " + banned.join(", ") + " — 표현을 바꿔 주세요.");
+    if (PKG.publicnuri && PKG.affiliate) warns.push("공공누리 제4유형 자료에는 제휴 링크를 넣을 수 없어 자동으로 꺼집니다.");
+    if (!pkgValidUrl(PKG.srcUrl)) warns.push("원문 URL이 비어 있거나 형식이 맞지 않습니다.");
+    if (!PKG.verified) warns.push("금액·날짜·숫자를 2회 이상 대조했는지 확인해 주세요.");
+    if (ch.kind === "video" && titleLen > ch.titleMax) warns.push("제목이 " + ch.titleMax + "자를 넘습니다(" + titleLen + "자).");
+    if (!tagsOk) warns.push("해시태그는 3~5개로 맞춰 주세요(지금 " + cur.tags.length + "개).");
+    if (zh.length) warns.push("중국어 표현이 들어 있습니다: " + zh.join(", ") + " — 중국어는 배포하지 않습니다.");
+    return { checks: checks, warns: warns, okCount: checks.filter(function(c){ return c.ok; }).length, total: checks.length };
+  }
+  function pkgCurrent(){ return pkgBuildFor(PKG.lang); }
+  function pkgTextBlock(x){
+    return "== " + x.langName + " (" + x.lang + ") · " + x.channelName + " ==\n"
+      + "[제목] " + x.title + "\n\n" + x.desc + "\n\n[고정댓글] " + x.pinned + "\n[자막] " + x.srt + "\n[파일명] " + x.fileName;
+  }
+  function renderPkg(){
+    var y = $("#pkgYt"), ti = $("#pkgTitle"), pin = $("#pkgPinned"), b = $("#pkgBadge");
+    var cur = pkgCurrent(), ck = pkgCheck();
+    if (ti && document.activeElement !== ti) ti.value = cur.title;
+    if (y && document.activeElement !== y) y.value = cur.desc;
+    if (pin && document.activeElement !== pin) pin.value = cur.pinned;
+    setText("pkgBadge", cur.lang + " · " + PKG_LANG_NAME[cur.lang]);
+    setText("pkgLangCnt", (PKG_LANGS.indexOf(cur.lang) + 1) + " / " + PKG_LANGS.length);
+    setText("pkgTitleCnt", cur.title.length + "자");
+    setText("pkgCheckCnt", ck.okCount + " / " + ck.total);
+    setText("srcUrlState", pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "확인됨" : "대조 필요") : "필수");
+    var f = $("#pkgFileName"); if (f) f.textContent = cur.fileName + ".webm";
+    var host = $("#pkgCheck");
+    if (host){
+      host.innerHTML = "";
+      ck.checks.forEach(function(c){
+        var li = document.createElement("li");
+        li.className = c.ok ? "ok" : "no";
+        li.innerHTML = '<span class="ck" aria-hidden="true">' + (c.ok ? "✓" : "!") + '</span><span><b>' + escHtml(c.label) + '</b> — ' + escHtml(c.note) + '</span>';
+        host.appendChild(li);
+      });
+    }
+    var wh = $("#pkgWarn");
+    if (wh){
+      wh.innerHTML = "";
+      ck.warns.forEach(function(w){
+        var li = document.createElement("li");
+        li.innerHTML = '<span aria-hidden="true">⚠</span><span>' + escHtml(w) + '</span>';
+        wh.appendChild(li);
+      });
+    }
+    var an = $("#affNote");
+    if (an) an.innerHTML = PKG.publicnuri
+      ? "공공누리 제4유형이 켜져 있어 <b>제휴 링크는 꺼졌습니다</b> — 공공 자료와 수익 링크를 섞지 않습니다."
+      : (PKG.affiliate ? "제휴 링크가 <b>켜져 있습니다</b> — 대가성 문구가 문안에 들어갑니다." : "공공누리 제4유형을 켜면 제휴 링크가 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.");
+    DRVU.pkg = { lang: cur.lang, title: cur.title, desc: cur.desc, yt: cur.desc, wp: cur.desc, tags: cur.tags, fileName: cur.fileName, all: pkgAll() };
+    PKG.lastBuild = cur;
+    return ck;
+  }
+  function refreshPackages(){ try { renderPkg(); } catch (e){} }
+  function buildPackages(){ return pkgCurrent(); }
+  function pkgSetLang(lang){
+    if (PKG_LANGS.indexOf(lang) < 0) return;
+    PKG.lang = lang;
+    $all("#langSeg button").forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    pkgSaveSettings(); renderPkg();
+  }
+  function pkgSyncInputs(){
+    var ch = $("#pkgChannel"); if (ch) ch.value = PKG.channel;
+    var u = $("#srcUrl"); if (u) u.value = PKG.srcUrl;
+    var v = $("#swVerified"); if (v) v.checked = !!PKG.verified;
+    var pn = $("#swPublicNuri"); if (pn) pn.checked = !!PKG.publicnuri;
+    var af = $("#swAffiliate"); if (af) af.checked = !!PKG.affiliate;
+    $all("#langSeg button").forEach(function(b){
+      var on = b.getAttribute("data-lang") === PKG.lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function pkgCopyAll(){
+    var txt = pkgAll().map(pkgTextBlock).join("\n\n");
+    copyText(txt, "5개 언어 배포 문안");
+  }
+  function bindPkgUI(){
+    $all("#langSeg button").forEach(function(b){
+      b.addEventListener("click", function(){ pkgSetLang(b.getAttribute("data-lang")); });
+    });
+    var ch = $("#pkgChannel");
+    if (ch) ch.addEventListener("change", function(){ PKG.channel = ch.value; pkgSaveSettings(); renderPkg(); });
+    var u = $("#srcUrl");
+    if (u){
+      u.addEventListener("input", function(){ PKG.srcUrl = u.value.trim(); pkgSaveSettings(); renderPkg(); });
+      u.addEventListener("change", function(){ PKG.srcUrl = u.value.trim(); pkgSaveSettings(); renderPkg(); });
+    }
+    var v = $("#swVerified");
+    if (v) v.addEventListener("change", function(){ PKG.verified = !!v.checked; pkgSaveSettings(); renderPkg(); });
+    var pn = $("#swPublicNuri");
+    if (pn) pn.addEventListener("change", function(){
+      PKG.publicnuri = !!pn.checked;
+      if (PKG.publicnuri && PKG.affiliate){ PKG.affiliate = false; var af0 = $("#swAffiliate"); if (af0) af0.checked = false; }
+      pkgSaveSettings(); renderPkg();
+    });
+    var ut = $("#swUtm");
+    if (ut){
+      ut.checked = !!(PKG.utm && IS_TEAM);
+      ut.addEventListener("change", function(){ PKG.utm = IS_TEAM ? !!ut.checked : false; pkgSaveSettings(); renderPkg(); });
+    }
+    if (!IS_TEAM) PKG.utm = false;
+    var af = $("#swAffiliate");
+    if (af) af.addEventListener("change", function(){
+      if (PKG.publicnuri){ af.checked = false; PKG.affiliate = false; toast("공공누리 제4유형이 켜져 있어 제휴 링크는 쓸 수 없습니다."); renderPkg(); return; }
+      PKG.affiliate = !!af.checked; pkgSaveSettings(); renderPkg();
+    });
+    var ti = $("#pkgTitle");
+    if (ti) ti.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.title = ti.value; pkgSaveSettings(); setText("pkgTitleCnt", ti.value.length + "자"); });
+    var y = $("#pkgYt");
+    if (y) y.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.desc = y.value; pkgSaveSettings(); });
+    var pin = $("#pkgPinned");
+    if (pin) pin.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.pinned = pin.value; pkgSaveSettings(); });
+    var yc = $("#pkgYtCopy");
+    if (yc) yc.addEventListener("click", function(){ copyText(pkgTextBlock(pkgCurrent()), PKG_LANG_NAME[PKG.lang] + " 문안"); });
+    var ac = $("#pkgAllCopy");
+    if (ac) ac.addEventListener("click", pkgCopyAll);
+    var rf = $("#pkgRefreshBtn");
+    if (rf) rf.addEventListener("click", function(){
+      PKG.custom = {}; pkgSaveSettings(); renderPkg();
+      toast("문안을 다시 만들었습니다 — 5개 언어 모두 새로 만들었습니다.");
+    });
+    pkgSyncInputs();
   }
   function copyText(txt, label){
     txt = String(txt || "");
@@ -7046,15 +7689,19 @@
   }
   function drvSync(){
     var badge = $("#finBadge");
-    if (badge) badge.textContent = driveTokenValid() ? "드라이브 연결됨" : "v3.1";
+    if (badge) badge.textContent = driveTokenValid() ? "드라이브 연결됨" : (IS_TEAM ? ("v" + VERSION) : "내 드라이브에 저장");
     var cb = $("#drvConnectBtn");
     if (cb) cb.textContent = driveTokenValid() ? "🔗 드라이브 다시 연결" : "🔗 구글 드라이브 연결하기";
     var note = $("#drvWhereNote");
-    if (note){
-      var team = state.team;
-      note.innerHTML = TEAMS[team] + " → <b>" + FOOT_DRIVE[team] + "</b>" +
-        (DRVU.folders[team] ? " (폴더 ID <code>" + DRVU.folders[team] + "</code>)" : " (연결하면 폴더를 찾아 올립니다)") +
-        " · A 총괄 → 01_A총괄_보관실 · C 홍보 → 03_C홍보_보관실 · D 디자인 → 04_D디자인_보관실";
+    if (note && IS_TEAM){
+      /* v3.2 수정 — 고정 4팀 배열을 그대로 쓰고 '지금 팀'만 강조한다(팀이 빠지거나 중복되지 않게) */
+      var cur = TEAMS[state.team] ? state.team : "A";
+      var parts = TEAM_ORDER.map(function(t){
+        var name = TEAMS[t] + " → " + FOOT_DRIVE[t];
+        return (t === cur) ? ("<b>" + escHtml(name) + "</b> (지금 팀)") : escHtml(name);
+      });
+      var ids = DRVU.folders[cur] ? (" · 폴더 ID <code>" + escHtml(String(DRVU.folders[cur])) + "</code>") : " · 연결하면 폴더를 찾아 올립니다";
+      note.innerHTML = "보관실 " + parts.join(" · ") + ids;
     }
     syncBgmKit();
   }
@@ -7243,22 +7890,57 @@
     if (cb) cb.addEventListener("click", drvConnect);
     var ub = $("#drvUploadBtn");
     if (ub) ub.addEventListener("click", drvUploadStart);
-    var yc = $("#pkgYtCopy");
-    if (yc) yc.addEventListener("click", function(){ copyText(($("#pkgYt") || {}).value || (DRVU.pkg && DRVU.pkg.yt), "유튜브 문안"); });
-    var wc = $("#pkgWpCopy");
-    if (wc) wc.addEventListener("click", function(){ copyText(($("#pkgWp") || {}).value || (DRVU.pkg && DRVU.pkg.wp), "블로그 문안"); });
-    var ac = $("#pkgAllCopy");
-    if (ac) ac.addEventListener("click", function(){
-      var y = ($("#pkgYt") || {}).value || "", w = ($("#pkgWp") || {}).value || "";
-      copyText("== 유튜브용 ==\n" + y + "\n\n== 워드프레스 블로그용 ==\n" + w, "배포 패키지 전체");
-    });
-    var rf = $("#pkgRefreshBtn");
-    if (rf) rf.addEventListener("click", function(){ refreshPackages(); toast("배포 문안을 다시 만들었습니다."); });
+    bindPkgUI();          /* v3.2 — 5개국어 배포 문안 */
     var uf = $("#upCardFinalBtn");
     if (uf) uf.addEventListener("click", function(){ startSave("final"); });
     buildPresetGrid();
     buildBgmKit();
     refreshFinish(true);
+  }
+
+  /* ── v3.2 — 모드별 문구 적용 · 대외 버튼 ── */
+  function applyModeCopy(){
+    if (IS_TEAM) return;
+    try {
+      document.documentElement.classList.remove("mode-team");
+      document.documentElement.classList.add("mode-public");
+      var els = document.querySelectorAll("[data-pub]");
+      for (var i = 0; i < els.length; i++){
+        var el = els[i], html = el.getAttribute("data-pub");
+        if (html == null) continue;
+        if (el.tagName === "OPTION") el.textContent = html;
+        else el.innerHTML = html;
+      }
+      document.title = "Ai KingDom 스튜디오 · 글만 넣으면 50초 숏폼 · 110초 롱폼 영상";
+      var d = document.querySelector('meta[name="description"]');
+      if (d) d.setAttribute("content", "글만 넣으면 50초 숏폼·110초 롱폼 영상이 완성됩니다. 사진·음성은 내 브라우저에서만 처리하고, 480p 초안으로 확인한 뒤 1080p로 저장하세요. all.korea24c.com");
+      var w = $("#drvWhere");
+      if (w){
+        var opt = w.querySelector('option[value="team"]');
+        if (opt && opt.parentNode) opt.parentNode.removeChild(opt);   /* 대외용은 내 드라이브에 저장 */
+        w.value = "root";
+      }
+    } catch (e){}
+  }
+  function bindV32(){
+    pkgLoadSettings();
+    pkgSyncInputs();
+    var nb = $("#pubNewBtn");
+    if (nb) nb.addEventListener("click", function(){ newProject(); });
+    var ob = $("#pubOpenBtn");
+    if (ob) ob.addEventListener("click", function(){
+      goStep(6);
+      var box = $("#projBox");
+      if (box && box.scrollIntoView) box.scrollIntoView({ block:"center", behavior:"smooth" });
+      toast("6단계의 프로젝트 목록에서 불러올 프로젝트를 골라 주세요.");
+    });
+    var pb = $("#pubPlanBtn"), pl = $("#pubPlanBox");
+    if (pb && pl) pb.addEventListener("click", function(){
+      var on = pl.hidden;
+      pl.hidden = !on;
+      pb.setAttribute("aria-expanded", on ? "true" : "false");
+      pb.textContent = on ? "유료 플랜 안내 닫기" : "유료 플랜 안내 보기";
+    });
   }
 
   function canvasHash(cv){
@@ -7274,7 +7956,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.1",           /* v3.1 — 1단계 완성판(드라이브 업로드·마무리 카드·기본 배경/BGM·업스케일 동선) */
+    patch: "3.2",           /* v3.2 — 2단계(내·외부 모드 분리·시니어 가독성·5개국어 배포·v3.1 잔여 4건) */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
@@ -7490,7 +8172,7 @@
     },
     /* ── v3.1 검증용 (읽기·제어) — 1단계 완성판 ── */
     v31: function(){
-      var yt = $("#pkgYt"), wp = $("#pkgWp"), fb = $("footer.foot");
+      var yt = $("#pkgYt"), fb = $("footer.foot");
       return {
         version: VERSION, patch: "3.1",
         verTag: $("#verTag") ? $("#verTag").textContent.trim() : "",
@@ -7517,11 +8199,11 @@
           video: !!LAST.video, videoName: LAST.videoName, videoMode: LAST.videoMode,
           videoBytes: LAST.bytes, videoShown: $("#finVideo") ? !$("#finVideo").hidden : false,
           upCard: $("#upCard") ? $("#upCard").classList.contains("on") : false,
-          pkg: { ytLen: yt ? yt.value.length : 0, wpLen: wp ? wp.value.length : 0,
+          pkg: { ytLen: yt ? yt.value.length : 0, wpLen: 0,
                  ytHead: yt ? yt.value.split("\n").slice(0, 4).join(" | ") : "",
-                 wpHead: wp ? wp.value.split("\n").slice(0, 4).join(" | ") : "",
+                 wpHead: "",
                  badge: $("#pkgBadge") ? $("#pkgBadge").textContent : "" },
-          copyBtns: ["#pkgYtCopy", "#pkgWpCopy", "#pkgAllCopy"].filter(function(q){ return !!$(q); }).length
+          copyBtns: ["#pkgYtCopy", "#pkgAllCopy"].filter(function(q){ return !!$(q); }).length
         },
         drive: {
           connected: driveTokenValid(), busy: DRVU.busy,
@@ -7534,6 +8216,120 @@
         }
       };
     },
+    /* ── v3.2 검증용 (읽기·제어) — 내·외부 모드 · 시니어 UX · 5개국어 ── */
+    v32: function(){
+      function vis(el){
+        if (!el) return false;
+        var r = el.getBoundingClientRect(), st = getComputedStyle(el);
+        return r.width > 1 && r.height > 1 && st.display !== "none" && st.visibility !== "hidden" && Number(st.opacity) > 0.05;
+      }
+      function norm(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
+      var FORBID = ["A 총괄","B 기획","C 홍보","D 디자인","보관실","Korea25c@gmail.com","Korea25c","5호 상황판","/hub/","studio 포털","수석자문","뽕실이","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"];
+      var bodyText = norm(document.body.innerText || "");
+      var found = FORBID.filter(function(w){ return bodyText.indexOf(w) >= 0; });
+      var verHits = (bodyText.match(/v3\.[0-9]/g) || []);
+      /* 12px 이하 글자 실측 */
+      var small = [], below13 = 0, total = 0, walker;
+      try {
+        walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        var node;
+        while (walker.nextNode()){
+          node = walker.currentNode;
+          if (!node.nodeValue || !node.nodeValue.trim()) continue;
+          var el = node.parentElement;
+          if (!el || !vis(el)) continue;
+          var fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+          total++;
+          if (fs < 13) below13++;
+          if (fs < 12) small.push({ text:norm(node.nodeValue).slice(0, 24), fs:fs, sel:(el.className || el.tagName).toString().slice(0, 40) });
+        }
+      } catch (e){}
+      /* 터치 타깃 */
+      var tap = $all(".schip, .btn, .mini, .chip, .seg button, .langseg button, .teamseg button")
+        .filter(vis).map(function(b){ return Math.round(b.getBoundingClientRect().height * 10) / 10; });
+      var stage = $("#stage");
+      var canvas = stage ? { clientW: Math.round(stage.getBoundingClientRect().width), clientH: Math.round(stage.getBoundingClientRect().height), w: stage.width, h: stage.height } : null;
+      /* drvSync 4팀 목록(내부 모드) */
+      var drvNote = norm($("#drvWhereNote") ? $("#drvWhereNote").textContent : "");
+      var teamCounts = {};
+      ["A 총괄","B 기획","C 홍보","D 디자인"].forEach(function(n){ teamCounts[n] = drvNote.split(n).length - 1; });
+      /* 프로젝트 카드 시각(KST) */
+      var firstMeta = $(".projlist .pmeta") ? norm($(".projlist .pmeta").textContent) : "";
+      var nowKst = kstNowShort();
+      /* 5개국어 배포 */
+      var all = [];
+      try { all = pkgAll(); } catch (e){}
+      var joined = all.map(function(x){ return x.title + "\n" + x.desc + "\n" + x.pinned; }).join("\n");
+      var zh = pkgZhHits(joined);
+      var ck = null; try { ck = pkgCheck(); } catch (e){}
+      return {
+        version: VERSION, mode: MODE, isTeam: IS_TEAM,
+        htmlClass: document.documentElement.className,
+        forbidden: { list: FORBID, found: found, clear: found.length === 0 },
+        versionBadge: { verTagVisible: vis($("#verTag")), hits: verHits, finBadge: norm($("#finBadge") ? $("#finBadge").textContent : "") },
+        fonts: { total: total, below12: small.length, below13: below13, worst: small.slice(0, 8) },
+        tap: { count: tap.length, min: tap.length ? Math.min.apply(null, tap) : 0, under44: tap.filter(function(h){ return h < 44; }).length, under46: tap.filter(function(h){ return h < 46; }).length },
+        canvas: canvas,
+        overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+        headerLines: (function(){ var h = $("header.top"); return h ? Math.round(h.getBoundingClientRect().height / 24) : 0; })(),
+        drvSync: { note: drvNote, teamCounts: teamCounts },
+        projTime: { firstMeta: firstMeta, nowKst: nowKst, kstOk: !!firstMeta && firstMeta.indexOf(nowKst.slice(0, 5)) >= 0 },
+        video: { hasVideo: !!LAST.video, name: LAST.videoName, mode: LAST.videoMode, duration: LAST.duration,
+                 elDuration: ($("#finVideo") && isFinite($("#finVideo").duration)) ? Math.round($("#finVideo").duration * 10) / 10 : null,
+                 w: LAST.videoW, h: LAST.videoH, meta: norm($("#finVidMeta") ? $("#finVidMeta").textContent : "") },
+        pkg: {
+          langs: PKG_LANGS, lang: PKG.lang, channel: PKG.channel || ($("#pkgChannel") ? $("#pkgChannel").value : ""),
+          zhHits: zh, zhClear: zh.length === 0,
+          titles: all.map(function(x){ return x.title; }),
+          fileNames: all.map(function(x){ return x.fileName; }),
+          srt: all.map(function(x){ return x.srt; }),
+          descLen: all.map(function(x){ return x.desc.length; }),
+          checks: ck ? ck.checks : [], okCount: ck ? ck.okCount : 0, total: ck ? ck.total : 0, warns: ck ? ck.warns : [],
+          affiliate: PKG.affiliate, publicnuri: PKG.publicnuri, affiliatedEffective: pkgAffiliateOn(),
+          srcUrl: PKG.srcUrl, verified: PKG.verified,
+          langButtons: $all("#langSeg button").map(function(b){ return { lang:b.getAttribute("data-lang"), on:b.classList.contains("on") }; }),
+          copyButtons: ["#pkgYtCopy", "#pkgAllCopy", "#pkgRefreshBtn"].filter(function(q){ return !!$(q); }).length,
+          currentDesc: all.length ? norm(all[PKG_LANGS.indexOf(PKG.lang)].desc).slice(0, 240) : ""
+        },
+        publicBlocks: { onboard: vis($("#pubOnboard") || $(".onboard")), pubProj: vis($("#pubProjBar")), planBtn: vis($("#pubPlanBtn")), planBox: vis($("#pubPlanBox")) },
+        teamBlocks: { teamBox: vis($("#teamBox")), hubBox: vis($(".hubbox")), apiBtn: vis($("#apiBtn")) },
+        footer: norm($("footer.foot") ? $("footer.foot").innerText : "")
+      };
+    },
+    v32SetLang: function(l){ pkgSetLang(l); return PKG.lang; },
+    v32SetChannel: function(c){ PKG.channel = c; var el = $("#pkgChannel"); if (el) el.value = c; renderPkg(); return PKG.channel; },
+    v32SetSrc: function(u){ PKG.srcUrl = String(u || ""); var el = $("#srcUrl"); if (el) el.value = PKG.srcUrl; renderPkg(); return PKG.srcUrl; },
+    v32SetFlag: function(k, v){
+      PKG[k] = !!v;
+      var map = { verified:"#swVerified", publicnuri:"#swPublicNuri", affiliate:"#swAffiliate" };
+      if (map[k]){ var el = $(map[k]); if (el) el.checked = !!v; }
+      if (k === "publicnuri" && v) PKG.affiliate = false;
+      renderPkg();
+      return { affiliate: PKG.affiliate, publicnuri: PKG.publicnuri, verified: PKG.verified };
+    },
+    v32Pkg: pkgAll,
+    v32Check: pkgCheck,
+    v32CopyAll: pkgCopyAll,
+    v32WebmBlob: function(blob, sec){ return patchWebmDuration(blob, Number(sec) || 2); },
+    v32Webm: function(sec){ return patchWebmDuration(LAST.video, Number(sec) || 2).then(function(b){ return { inBytes: LAST.video ? LAST.video.size : 0, outBytes: b ? b.size : 0, type: b ? b.type : "" }; }); },
+    v32Kst: kstNowShort,
+    v32Topic: function(title){
+      state.text.title = String(title || "");
+      state.text.topic = "";
+      state.text.topicAuto = true;
+      syncAutoTopic();
+      var tp = $("#topic"); if (tp) tp.value = state.text.topic;
+      return { topic: state.text.topic, name: projName() };
+    },
+    v32SetDur: function(n){
+      var v = Math.max(5, Math.min(15, Number(n) || 5));
+      state.scenes.forEach(function(s){ s.dur = v; });
+      syncSceneInputs(); updateTotals(); saveState();
+      return { total: totalSec(), scenes: state.scenes.length };
+    },
+    v32Record: function(mode){ startSave(mode === "final" ? "final" : "draft"); return true; },
+    v32Save: function(){ saveStateNow(); return true; },
+    v32Hello: function(){ return { mode: MODE, version: VERSION }; },
     v31Preset: function(i, id){ return applyPresetToScene(Number(i) || 0, id); },
     v31PresetAll: function(){ applyPresetAll(); return state.scenes.map(function(s){ return s.preset || ""; }); },
     v31BgmApply: function(id){ bgmApplyPreset(id); return { name: AU.bgmName, sec: AU.bgmBuf ? Math.round(AU.bgmBuf.duration * 10) / 10 : 0 }; },
