@@ -38,6 +38,9 @@
      제휴 자동 OFF·금지어 경고·언어별 복사·파일명 {제목}_{비율}_{해상도}_{lang}
      ④ v3.1 잔여 4건: drvSync 4팀 고정 배열, 프로젝트 카드 KST(Asia/Seoul), MediaRecorder WebM Duration 헤더 보완
      (EBML Segment>Info 직접 삽입, TimestampScale 환산), #finVideo loadedmetadata 로 videoWidth 즉시 반영
+     ⑥ v3.2.1: 6단계 실시간 검증(150ms), 보이스 칩 44px, 현지화 범위 안내, 비율↔채널 연동
+     ⑦ v3.2.2: 3단계 비율 버튼도 6단계 채널·안내문 즉시 연동(setRatioValue 경로 통일),
+        화면 버전 라벨(#verTag·푸터·#finBadge) v3.2.2 통일, 검증 체크리스트 '중국어 배포 없음'
      ⑤ 녹화 형식은 WebM(VP9) 우선 — 길이 헤더를 채워 0:00/∞ 를 없애고, avc1 MP4 연속 녹화 경고를 피한다(MP4는 폴백)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
      · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
@@ -724,7 +727,7 @@
     </a>
     <span class="adv" id="advTop" data-team-only title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
     <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">A 총괄</b></span>
-    <span class="ver" id="verTag" data-team-only>v3.2</span>
+    <span class="ver" id="verTag" data-team-only>v3.2.2</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="성우 음성 연결 상태"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
@@ -1228,7 +1231,7 @@
 
   <footer class="foot">
     <div class="footin">
-      <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.12">Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2 · 2026.12.12</span>
+      <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.12">Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2.2 · 2026.12.12</span>
       <span class="fav" id="advFoot" data-team-only>수석자문 : "Muse AI 뽕실이"</span>
     </div>
     <div class="footin" style="margin-top:10px">
@@ -1333,7 +1336,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.2.1";
+  var VERSION = "3.2.2";
   /* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부 작업실) */
   var MODE = (document.documentElement.getAttribute("data-mode") === "internal") ? "internal" : "public";
   var IS_TEAM = MODE === "internal";
@@ -4481,12 +4484,11 @@
     var fitBtn = $("#tcFitBtn");
     if (fitBtn) fitBtn.addEventListener("click", function(){ fitScenesToVoice(); });
 
+    /* v3.2.2 (P2) — 3단계 비율 버튼도 1단계와 같은 경로(setRatioValue)로 처리한다.
+       state.ratio 만 바꾸면 6단계 채널·안내문이 갱신되지 않았다. 직접 고른 채널은
+       pkgApplyRatioChannel 의 channelAuto=false 규칙이 그대로 지킨다. */
     bindSeg("#ratioSeg", "data-ratio", function(v){
-      state.ratio = v;
-      applyCanvasSize();
-      refreshAll();
-      saveState();
-      toast("비율 " + RATIOS[v].label + " — 저장 " + RATIOS[v].w + "×" + RATIOS[v].h);
+      setRatioValue(v);
     });
 
     $("#playBtn").addEventListener("click", function(){
@@ -7586,7 +7588,7 @@
     var channelOk = ch.kind === "video" ? (titleLen <= ch.titleMax && tagsOk && aiOk)
       : (cur.desc.indexOf(cur.affiliateNote || "대가성") >= 0 || cur.desc.indexOf("제휴") >= 0 || (cur.affiliate ? cur.desc.indexOf(cur.affiliateNote) >= 0 : true));
     var checks = [
-      { key:"zh", label:"중국어(zh·zh-CN·zh-TW) 0건", ok: zh.length === 0, note: zh.length ? ("발견: " + zh.join(", ")) : "5개 언어 고정 · 중국 채널 없음" },
+      { key:"zh", label:"중국어 배포 없음", ok: zh.length === 0, note: zh.length ? ("발견: " + zh.join(", ")) : "5개 언어 고정 · 중국 채널 없음" },
       { key:"split", label:"공공/수익 분리 · 금지어 0건", ok: (banned.length === 0) && (!PKG.publicnuri || !PKG.affiliate), note: banned.length ? ("금지어: " + banned.join(", ")) : (PKG.publicnuri ? "공공누리 제4유형 — 제휴 링크 자동 꺼짐" : "제휴 링크 " + (PKG.affiliate ? "사용" : "미사용")) },
       { key:"channel", label:"채널별 필수 요소", ok: !!channelOk, note: ch.name + " · 제목 " + titleLen + "/" + ch.titleMax + "자 · 태그 " + cur.tags.length + "개" + (aiOk ? " · AI 표시 있음" : " · AI 표시 없음") },
       { key:"source", label:"원문 URL · 금액·날짜·숫자 2회 대조", ok: pkgValidUrl(PKG.srcUrl) && PKG.verified, note: pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "대조 완료" : "대조 체크가 필요합니다") : "원문 URL을 넣어 주세요" },
@@ -7626,10 +7628,10 @@
     return true;
   }
   function pkgChannelNoteText(){
-    if (PKG.channelAuto === false) return "6단계에서 직접 고른 채널입니다 — 1단계 비율을 바꾸어도 이 채널을 그대로 씁니다.";
+    if (PKG.channelAuto === false) return "6단계에서 직접 고른 채널입니다 — 영상 비율을 바꾸어도 이 채널을 그대로 씁니다.";
     var c = pkgChannelForRatio(state.ratio);
     if (!c) return "1:1 비율에는 채널이 따로 없습니다 — 채널을 직접 고르면 그대로 유지합니다.";
-    return "1단계 비율 " + state.ratio + "에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.";
+    return "영상 비율 " + state.ratio + "에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.";
   }
   function renderPkgSafe(){ try { renderPkg(); } catch (e){} }
   var PKG_LIVE_T = null;
@@ -8084,7 +8086,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.2.1",          /* v3.2.1 — P2·UX 보완(실시간 검증·칩 44px·번역 범위 안내·비율↔채널 연동·모바일 16px·대외 용어 순화) */
+    patch: "3.2.2",          /* v3.2.2 — 3단계 비율↔6단계 채널 즉시 연동 · 화면 버전 라벨 v3.2.2 통일 · 검증 체크리스트 zh 문구 순화 */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
