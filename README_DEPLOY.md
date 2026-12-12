@@ -333,10 +333,10 @@ v1.2의 2단계 드라이브 가져오기, v1.1의 제미나이 대본, v1.0의 
 
 ## 배포 기록 — v3.2 (2026-12-12)
 
-- **커밋 `bcbad61`**(v3.2 구현 + README) → **`ad5f38f`**(비율별 캔버스·내부 모드 모바일 헤더 보정) · Pages 빌드 `built` (2026-12-12T07:07:16Z, 커밋 `ad5f38f96e3802637ee4b56b9d7a17ac62812b92`)
-- **MD5 `4d47dc81128edb6949bf41c7ea67b4a1` · 487,194 B** — `https://all.korea24c.com/` 응답과 로컬 파일 **일치** · HTTP **200** · `robots.txt` `Disallow: /` 유지
+- **커밋 `bcbad61`**(v3.2 구현 + README) → **`ad5f38f`**(비율별 캔버스·내부 모드 모바일 헤더 보정) → **`c5c1623`**(배포 기록) → **`30cfc1f`**(소스 헤더 주석 v3.2) · Pages 빌드 `built`
+- **MD5 `744cfdc646d9b5f0faf7693dc92a27bd` · 488,253 B** — `https://all.korea24c.com/` 응답과 로컬 파일 **일치** · HTTP **200** · `robots.txt` `Disallow: /` 유지 · `/workspace/ai_kingdom/all_site/` 동일 MD5
 - **로컬 검증 `verify.py` 68/68 통과** (Playwright Chromium · 1440×900 + 390×844)
-  정적·보안 5 · 대외(public) PC 31 · 내부(team) PC 13 · 모바일 6 · 회귀 4 — 채널 6종·비율 3종·금지어·공공누리·복사·유료 플랜 CTA 포함
+  정적·보안 5 · 대외(public) PC 31 · 내부(team) PC 13 · 모바일 6 · 회귀 4 — 채널 6종·비율 3종·금지어·공공누리·복사·유료 플랜 CTA 포함 (S5 MD5 = 배포본과 동일)
 - **녹화 실측 `verify_record.py` 11/11 통과** — 480p 초안(25초) → 1080p 최종(25초) 실제 녹화 · **WebM Duration 헤더 보완 후 ffprobe 길이 25.4초**(원본은 길이 없음) · `videoWidth` 270×480 → **1080×1920 즉시 반영**
 - **라이브 검증 `verify_live.py` 49/49 통과** — `public` / `?mode=team` × PC 1440×900 / 모바일 390×844
   HTTP 200 · MD5 일치 · 내부 용어 0건 · v3.x 0건 · 글자 12px 이하 0건 · 터치 44px+ · 9:16 360×640 · 5개국어·zh 0 · drvSync 4팀 · KST · 콘솔 오류 0 · **외부 CDN 0건**(자체 음성 프록시 health 4건은 정상)
