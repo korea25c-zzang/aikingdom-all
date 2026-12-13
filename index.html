@@ -725,7 +725,7 @@
         <span class="sub" data-pub="글만 넣으면 50초 숏폼 · 110초 롱폼">all.korea24c.com</span>
       </span>
     </a>
-    <span class="adv" id="advTop" data-team-only title='수석자문 : "Muse AI 뽕실이"'>수석자문 : <b>"Muse AI 뽕실이"</b></span>
+    <span class="adv" id="advTop" data-team-only title='수석자문 : "Muse AI [이름]"'>수석자문 : <b>"Muse AI [이름]"</b></span>
     <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">[A팀]</b></span>
     <span class="ver" id="verTag" data-team-only>v3.2.2</span>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
@@ -1232,7 +1232,7 @@
   <footer class="foot">
     <div class="footin">
       <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.12">Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2.2 · 2026.12.12</span>
-      <span class="fav" id="advFoot" data-team-only>수석자문 : "Muse AI 뽕실이"</span>
+      <span class="fav" id="advFoot" data-team-only>수석자문 : "Muse AI [이름]"</span>
     </div>
     <div class="footin" style="margin-top:10px">
       <span data-pub="가입 없이 바로 사용 · 사진·음성은 내 브라우저에서만 처리">가입 없이 즉시 사용 · 외부 라이브러리 0개 · 사진·소리는 이 브라우저 안에서만 처리 · 검색 비공개(robots 차단)</span>
@@ -8354,7 +8354,7 @@
         return r.width > 1 && r.height > 1 && st.display !== "none" && st.visibility !== "hidden" && Number(st.opacity) > 0.05;
       }
       function norm(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
-      var FORBID = ["[A팀]","[B팀]","[C팀]","[D팀]","보관실","[내부계정]","Korea25c","[내부상황판]","/hub/","studio 포털","수석자문","뽕실이","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"];
+      var FORBID = ["[A팀]","[B팀]","[C팀]","[D팀]","보관실","[내부계정]","Korea25c","[내부상황판]","/hub/","studio 포털","수석자문","[이름]","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"];
       var bodyText = norm(document.body.innerText || "");
       var found = FORBID.filter(function(w){ return bodyText.indexOf(w) >= 0; });
       var verHits = (bodyText.match(/v3\.[0-9]/g) || []);
