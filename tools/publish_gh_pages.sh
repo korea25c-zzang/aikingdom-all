@@ -23,12 +23,19 @@ DRY=0
 [ "${1:-}" = "--dry" ] && DRY=1
 
 cd "$ROOT"
+# .nojekyll 은 gh-pages 전용 표지라 main 에는 없다(P1 이후 Jekyll exclude 방식) — 없으면 여기서 만든다.
+CLEAN_NOJEKYLL=0
+if [ ! -f .nojekyll ]; then
+  : > "$ROOT/.nojekyll"
+  CLEAN_NOJEKYLL=1
+  echo "· .nojekyll 이 없어 빈 파일로 만들었습니다(커밋 뒤 지웁니다)"
+fi
 for f in "${FILES[@]}"; do
   [ -f "$f" ] || { echo "✗ 필수 파일이 없습니다: $f" >&2; exit 1; }
 done
 
 WT="$(mktemp -d /tmp/gh-pages-XXXXXX)"
-cleanup() { git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"; }
+cleanup() { git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"; if [ "${CLEAN_NOJEKYLL:-0}" = "1" ]; then rm -f "$ROOT/.nojekyll"; fi; }
 trap cleanup EXIT
 
 git fetch -q origin "$BRANCH" 2>/dev/null || true
