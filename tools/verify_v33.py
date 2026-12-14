@@ -53,6 +53,17 @@ def main():
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     result = {"forbid_terms": "skipped (internal/verify-forbid.json 없음)" if forbid is None else len(forbid)}
     result["source_leaks"] = "skipped" if forbid is None else {w: src.count(w) for w in forbid if w in src}
+    checks = []
+
+    def ck(name, ok, detail=""):
+        checks.append({"check": name, "ok": bool(ok), "detail": detail})
+        return ok
+
+    # ── v3.4 (P3) 정적 검사: 대외 소스(index.html)에 팀 이름이 한 건도 없어야 한다 ──
+    team_words = ["[C팀]", "[B팀]", "[D팀]", "[A팀]"]
+    tsrc = {w: src.count(w) for w in team_words if w in src}
+    result["team_words_in_source"] = tsrc
+    ck("P3-1 대외 소스 팀 이름 0건", not tsrc, str(tsrc))
 
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
@@ -88,8 +99,21 @@ def main():
         for v in ("16:9", "1:1", "9:16"):
             pg.click('#ratioSeg button[data-ratio="%s"]' % v)
             pg.wait_for_timeout(350)
-            ratio.append(pg.evaluate("() => ({r: document.documentElement.getAttribute('data-ratio'), ch: (document.querySelector('#pkgChannel')||{}).value, st: [stage.width, stage.height]})"))
+            ratio.append(pg.evaluate("""() => ({r: document.documentElement.getAttribute('data-ratio'), ch: (document.querySelector('#pkgChannel')||{}).value, st: [stage.width, stage.height],
+              chip: ((document.querySelector('#pkgChannelRatio')||{}).textContent||'').trim(),
+              opt: (() => { const s = document.querySelector('#pkgChannel'); return s && s.options[s.selectedIndex] ? s.options[s.selectedIndex].textContent.trim() : ''; })(),
+              note: ((document.querySelector('#pkgChannelNote')||{}).textContent||'').trim()})"""))
         result["public"]["ratio"] = ratio
+        # P3-2: 비율 ↔ 채널 선택기 ‘표기’ 일치 (1:1 에서는 선택기 라벨이 다른 비율을 주장하지 않아야 한다)
+        for x in ratio:
+            opt, chip, note, v = x.get("opt", ""), x.get("chip", ""), x.get("note", ""), x.get("r")
+            ok_chip = (v in chip)
+            label_claims = [t for t in ("16:9", "9:16", "1:1") if t in opt]
+            if v == "1:1":
+                ok = ok_chip and not label_claims and ("1:1" in note)
+            else:
+                ok = ok_chip and (not label_claims)
+            ck("P3-2 비율 %s ↔ 채널 표기" % v, ok, "칩=%s · 선택기=%s · 안내=%s" % (chip, opt, note[:60]))
         # 레고: 블록 추가 + 테스트 컷 2개 + 트리밍/음소거/순서/자막
         lego_steps = []
         pg.click("#legoAddBtn")
@@ -101,6 +125,12 @@ def main():
         lego_steps.append(pg.evaluate("() => window.AK_ALL.v33()"))
         rng = pg.evaluate("() => window.AK_ALL.v33Range(0, 1.0, 5.0)")
         mute = pg.evaluate("() => window.AK_ALL.v33Mute(1)")
+        # P3-3: 실제 트리밍 슬라이더 input → ‘길이 N초’ 칩 즉시 갱신
+        slide = pg.evaluate("() => window.AK_ALL.v33Slider(1, 'end', 4.0)")
+        len_chip_ok = bool(slide) and ("%.1f" % slide["len"] in slide.get("chip", "")) and (slide.get("len") == slide.get("dur"))
+        ck("P3-3 길이 칩 즉시 갱신", len_chip_ok, "슬라이더 뒤 칩=%s · len=%s · dur=%s" % ((slide or {}).get("chip"), (slide or {}).get("len"), (slide or {}).get("dur")))
+        result["public"]["lego_slider"] = slide
+        result["public"]["len_chips"] = pg.evaluate("() => window.AK_ALL.v33LenChips()")
         pg.evaluate("() => window.AK_ALL.v33Fill()")
         pg.wait_for_timeout(300)
         moved = pg.evaluate("() => { window.AK_ALL.v33Move(1, -1); return window.AK_ALL.v33(); }")
@@ -116,6 +146,19 @@ def main():
         result["public"]["lego"] = lego_steps
         result["public"]["canvas_moves"] = {"h1": hash1, "h2": hash2, "changed": hash1 != hash2}
         pg.close()
+
+        # ── 1-b. 모바일 390×844 — 장면 카메라 모션 칩 터치 높이(P3-4) ──
+        mb = b.new_page(viewport={"width": 390, "height": 844})
+        mb.goto("http://127.0.0.1:%d/" % PORT, wait_until="load")
+        mb.wait_for_timeout(900)
+        mb.evaluate("() => window.AK_ALL.goStep(3)")
+        mb.wait_for_timeout(400)
+        mseg = mb.evaluate("() => (window.AK_ALL.v32() || {}).motionSeg || null")
+        result["mobile"] = {"motionSeg": mseg, "overflowX": mb.evaluate("() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)")}
+        mb.screenshot(path=os.path.join(OUT, "06-mobile-step3-motion.png"))
+        mb.close()
+        ck("P3-4 모바일 모션 칩 40px 이상", bool(mseg) and (mseg.get("min") or 0) >= 40 and (mseg.get("count") or 0) > 0, str(mseg))
+        ck("모바일 가로 넘침 0", result["mobile"]["overflowX"] == 0, str(result["mobile"]["overflowX"]))
 
         # ── 2. 내부 모드 ──
         tg = b.new_page(viewport={"width": 1280, "height": 900})
@@ -166,10 +209,38 @@ def main():
         })""")
         b.close()
 
+    # ── 회귀 체크(기존 항목) ──
+    pub = result["public"]
+    ck("대외 콘솔 에러 0", not pub.get("console_errors"), str(pub.get("console_errors")))
+    ck("대외 금지어 0건", not (pub.get("forbidden_found") or []), str(pub.get("forbidden_found")))
+    ck("대외 본문 내부어 0건", not (pub.get("returned_leaks") or []), str(pub.get("returned_leaks")))
+    ck("5개국어", pub.get("langs") == ["ko", "en", "ja", "vi", "es"], str(pub.get("langs")))
+    ck("가로 넘침 0", pub.get("overflowX") == 0, str(pub.get("overflowX")))
+    ck("12px 이하 글자 0", pub.get("fonts_below12") == 0, str(pub.get("fonts_below12")))
+    ck("캔버스 재생 변화", bool((pub.get("canvas_moves") or {}).get("changed")), str(pub.get("canvas_moves")))
+    if forbid:
+        left = result.get("source_leaks") or {}
+        ck("소스 내부어 0건", not left, str(left))
+    gate = (result.get("team") or {}).get("gate") or {}
+    ck("내부 잠금 화면 표시", bool(gate.get("gateVisible")), str(gate))
+    ck("틀린 열쇠말 거부", bool((result.get("team") or {}).get("wrong", {}).get("locked")), str((result.get("team") or {}).get("wrong")))
+    gate_text = gate.get("text") or ""
+    ck("잠금 화면 팀 이름 0건", not any(w in gate_text for w in team_words), gate_text[:80])
+    if PASS:
+        op = (result.get("team") or {}).get("opened") or {}
+        ck("열쇠말 해제·팀 화면", (op.get("v33") or {}).get("vaultOpen") is True, "vaultOpen=%s" % ((op.get("v33") or {}).get("vaultOpen")))
+        ck("해제 후 락 버튼", bool(op.get("lockBtn")), str(op.get("lockBtn")))
+
+    result["checks"] = checks
+    result["pass"] = sum(1 for c in checks if c["ok"])
+    result["fail"] = sum(1 for c in checks if not c["ok"])
     with open(os.path.join(OUT, "report.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
-    print(json.dumps({k: (v if k != "public" else {kk: vv for kk, vv in v.items() if kk not in ("lego",)}) for k, v in result.items()}, ensure_ascii=False, indent=1)[:4000])
+    for c in checks:
+        print(("✓" if c["ok"] else "✗") + " " + c["check"] + ("  — " + c["detail"] if c["detail"] else ""))
+    print("\n통과 %d / %d · 실패 %d" % (result["pass"], len(checks), result["fail"]))
+    return 1 if result["fail"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

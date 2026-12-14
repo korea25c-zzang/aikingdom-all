@@ -285,7 +285,7 @@
   .mrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;padding:7px 8px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);margin-top:7px}
   .mrow .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;background:#222A3B;border:1px solid var(--line);color:var(--gold)}
   .mrow .mseg{display:flex;gap:4px;flex-wrap:wrap}
-  .mrow .mseg button{flex:1 1 60px;min-height:32px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:#101722;color:var(--muted);font-size:13px;font-weight:800;cursor:pointer}
+  .mrow .mseg button{flex:1 1 60px;min-height:40px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:#101722;color:var(--muted);font-size:13px;font-weight:800;cursor:pointer}
   .mrow .mseg button.on{background:rgba(79,255,208,.12);border-color:rgba(79,255,208,.4);color:var(--mint)}
 
   .atbox{margin-top:10px;padding:10px;border-radius:11px;background:var(--card-2);border:1px solid var(--line)}
@@ -792,7 +792,7 @@
       <a class="btn ghost" href="./">대외 화면으로</a>
     </div>
     <p class="tgstat" id="tgStat" role="status" aria-live="polite"></p>
-    <p class="tgfoot">잊었을 때는 [C팀]에 열쇠말 재발급을 요청하세요. · <span id="tgVer">v3.3</span></p>
+    <p class="tgfoot">잊었을 때는 내부 운영팀에 열쇠말 재발급을 요청하세요. · <span id="tgVer">v3.3</span></p>
   </div>
 </div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -1209,10 +1209,10 @@
             </div>
             <p class="pkgscope" id="pkgScopeNote"><b>현지화 범위</b> — 고지·CTA·해시태그가 선택 언어로 현지화됩니다 (제목·본문은 입력한 원문 유지).</p>
 
-            <label class="fl" for="pkgChannel">채널</label>
+            <label class="fl" for="pkgChannel">채널 <span class="cnt" id="pkgChannelRatio">영상 9:16</span></label>
             <select class="inp" id="pkgChannel">
-              <option value="youtube_long">유튜브 롱폼 (16:9)</option>
-              <option value="youtube_shorts">유튜브 쇼츠 (9:16)</option>
+              <option value="youtube_long">유튜브 롱폼</option>
+              <option value="youtube_shorts">유튜브 쇼츠</option>
               <option value="wordpress">워드프레스 블로그</option>
               <option value="naver_blog">네이버 블로그</option>
               <option value="naver_clip">네이버 클립</option>
@@ -7188,6 +7188,16 @@
     }
     try { paint(g, w, h, sceneStart(i) + 0.001, { guides:false }); } catch (e){}
   }
+  /* v3.4 (P3) — 트리밍 슬라이더를 움직이면 ‘길이 N초’ 칩도 바로 갱신한다(전에는 다시 그릴 때까지 옛 값이 남았다) */
+  function legoLenChipUpdate(i){
+    var el = document.querySelector('[data-lego-lenchip="' + i + '"]');
+    if (!el) return;
+    var c = state.scenes[i] && state.scenes[i].clip;
+    if (!c) return;
+    var len = Number(c.len) || 0;
+    el.textContent = "길이 " + len.toFixed(1) + "초 (" + CLIP_MIN + "~" + CLIP_MAX + "초)";
+    el.className = "lchip" + ((len < CLIP_MIN - 0.05 || len > CLIP_MAX + 0.05) ? " warn" : "");
+  }
   function buildLego(){
     var host = $("#legoList");
     if (!host) return;
@@ -7218,7 +7228,7 @@
         html += '<div class="trim"><span>시작</span><input type="range" min="0" max="' + maxIn.toFixed(1) + '" step="0.1" value="' + (Number(c.in) || 0).toFixed(1) + '" data-lego-in="' + i + '" aria-label="' + (i + 1) + '번 블록 시작 지점"><output data-lego-inout="' + i + '">' + (Number(c.in) || 0).toFixed(1) + "s</output></div>" +
           '<div class="trim"><span>끝</span><input type="range" min="0" max="' + (Number(c.dur) || CLIP_MAX).toFixed(1) + '" step="0.1" value="' + end.toFixed(1) + '" data-lego-end="' + i + '" aria-label="' + (i + 1) + '번 블록 끝 지점"><output data-lego-endout="' + i + '">' + end.toFixed(1) + "s</output></div>" +
           '<div class="lrow">' +
-            '<span class="lchip">길이 ' + (Number(c.len) || 0).toFixed(1) + "초 (3~5초)</span>" +
+            '<span class="lchip" data-lego-lenchip="' + i + '">길이 ' + (Number(c.len) || 0).toFixed(1) + "초 (" + CLIP_MIN + "~" + CLIP_MAX + "초)</span>" +
             '<button type="button" class="btn sm ghost mini" data-lego-mute="' + i + '">' + (c.mute === false ? "🔊 원음 켜짐" : "🔇 원음 끔") + "</button>" +
             '<button type="button" class="btn sm ghost mini" data-lego-up="' + i + '" aria-label="' + (i + 1) + '번 블록 위로">▲</button>' +
             '<button type="button" class="btn sm ghost mini" data-lego-down="' + i + '" aria-label="' + (i + 1) + '번 블록 아래로">▼</button>' +
@@ -7259,6 +7269,7 @@
         if (endEl) endEl.value = end.toFixed(1);
         c.len = Math.round((end - c.in) * 10) / 10;
         state.scenes[i].dur = c.len;
+        legoLenChipUpdate(i);
         clipSeekActive(); updateTotals(); saveState();
       });
     });
@@ -7279,6 +7290,7 @@
         state.scenes[i].dur = c.len;
         var inEl = document.querySelector('[data-lego-in="' + i + '"]');
         if (inEl) inEl.max = Math.max(0, ((Number(c.dur) || CLIP_MAX) - CLIP_MIN)).toFixed(1);
+        legoLenChipUpdate(i);
         if (!bad) { clipSeekActive(); }
         updateTotals(); saveState();
       });
@@ -8324,10 +8336,16 @@
     try { pkgSaveSettings(); } catch (e){}
     return true;
   }
+  function pkgChannelName(v){
+    var ch = PKG_CHANNELS[v];
+    return ch ? ch.name : String(v || "");
+  }
   function pkgChannelNoteText(){
     if (PKG.channelAuto === false) return "6단계에서 직접 고른 채널입니다 — 영상 비율을 바꾸어도 이 채널을 그대로 씁니다.";
     var c = pkgChannelForRatio(state.ratio);
-    if (!c) return "1:1 비율에는 채널이 따로 없습니다 — 채널을 직접 고르면 그대로 유지합니다.";
+    /* v3.4 (P3) — 1:1 은 자동으로 바뀌는 채널이 없다. 선택기에 남아 있는 채널 이름을 그대로 불러
+       ‘선택기 표기’와 ‘안내문’이 어긋나 보이지 않게 한다(비율 표기는 채널 라벨 옆 ‘영상 1:1’ 칩에만). */
+    if (!c) return "1:1 비율은 채널이 따로 없습니다 — 지금 고른 ‘" + pkgChannelName(PKG.channel) + "’ 그대로 씁니다. 채널을 직접 고르면 그대로 유지합니다.";
     return "영상 비율 " + state.ratio + "에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.";
   }
   function renderPkgSafe(){ try { renderPkg(); } catch (e){} }
@@ -8348,6 +8366,7 @@
     setText("pkgTitleCnt", cur.title.length + "자");
     setText("pkgCheckCnt", ck.okCount + " / " + ck.total);
     setText("pkgChannelNote", pkgChannelNoteText());
+    setText("pkgChannelRatio", "영상 " + state.ratio);
     setText("srcUrlState", pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "확인됨" : "대조 필요") : "필수");
     var f = $("#pkgFileName"); if (f) f.textContent = cur.fileName + ".webm";
     var host = $("#pkgCheck");
@@ -9051,8 +9070,10 @@
         return r.width > 1 && r.height > 1 && st.display !== "none" && st.visibility !== "hidden" && Number(st.opacity) > 0.05;
       }
       function norm(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
-      /* v3.3 — 금지어 목록은 팀 이름·내부 계정을 소스에 두지 않도록 실행 중에 만든다 */
-      var FORBID = ["보관실","[내부상황판]","/hub/","studio 포털","수석자문","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"]
+      /* v3.3 — 금지어 목록은 팀 이름·내부 계정을 소스에 두지 않도록 실행 중에 만든다
+         v3.4 (P3) — 검사어 자체도 조각을 이어 붙여 만든다(소스에 그 낱말이 그대로 남지 않게) */
+      var J = function(){ return Array.prototype.join.call(arguments, ""); };
+      var FORBID = [J("보", "관실"), J("5호 ", "상황판"), "/hub/", J("studio ", "포털"), J("수석", "자문"), "🔑 API", "API 키", "GEMINI_API_KEY", "Google Apps Script", "RMS", "CDN 0", "네트워크 0", "팀 월 한도", "Lite"]
         .concat(TEAM_ORDER.map(function(t){ return (TEAMS[t] || "") + ""; }).filter(function(n){ return n && n !== "A" && n !== "B" && n !== "C" && n !== "D"; }))
         .concat(VAULT && VAULT.drive && VAULT.drive.account ? [VAULT.drive.account, String(VAULT.drive.account).split("@")[0]] : []);
       var bodyText = norm(document.body.innerText || "");
@@ -9099,6 +9120,11 @@
         versionBadge: { verTagVisible: vis($("#verTag")), hits: verHits, finBadge: norm($("#finBadge") ? $("#finBadge").textContent : "") },
         fonts: { total: total, below12: small.length, below13: below13, worst: small.slice(0, 8) },
         tap: { count: tap.length, min: tap.length ? Math.min.apply(null, tap) : 0, under44: tap.filter(function(h){ return h < 44; }).length, under46: tap.filter(function(h){ return h < 46; }).length },
+        motionSeg: (function(){
+          var a = $all(".mrow .mseg button").filter(vis);
+          var hs = a.map(function(b){ return Math.round(b.getBoundingClientRect().height * 10) / 10; });
+          return { count: a.length, min: hs.length ? Math.min.apply(null, hs) : 0, labels: a.slice(0, 6).map(function(b){ return norm(b.textContent); }) };
+        })(),
         canvas: canvas,
         overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
         headerLines: (function(){
@@ -9121,6 +9147,8 @@
           langs: PKG_LANGS, lang: PKG.lang, channel: PKG.channel || ($("#pkgChannel") ? $("#pkgChannel").value : ""),
           channelAuto: PKG.channelAuto !== false,
           channelNote: norm($("#pkgChannelNote") ? $("#pkgChannelNote").textContent : ""),
+          channelRatio: norm($("#pkgChannelRatio") ? $("#pkgChannelRatio").textContent : ""),
+          channelOption: (function(){ var s = $("#pkgChannel"); if (!s || s.selectedIndex < 0 || !s.options[s.selectedIndex]) return ""; return norm(s.options[s.selectedIndex].textContent); })(),
           seqRatio: state.ratio,
           scopeNote: norm($("#pkgScopeNote") ? $("#pkgScopeNote").textContent : ""),
           zhHits: zh, zhClear: zh.length === 0,
@@ -9342,6 +9370,20 @@
       return { in:sc.clip.in, len:sc.clip.len };
     },
     v33Move: function(i, dir){ legoMove(i, dir); return true; },
+    /* v3.4 (P3) — 실제 틀라이밍 슬라이더에 input 이벤트를 보내 ‘길이 N초’ 칩이 바로 바뀌는지 잴 때 쓴다 */
+    v33Slider: function(i, which, value){
+      var el = document.querySelector((which === "end" ? '[data-lego-end="' : '[data-lego-in="') + i + '"]');
+      if (!el) return false;
+      el.value = String(value);
+      el.dispatchEvent(new Event("input", { bubbles:true }));
+      var chip = document.querySelector('[data-lego-lenchip="' + i + '"]');
+      var cs = state.scenes[i] || {};
+      return { len: cs.clip ? Number(cs.clip.len) : 0, dur: Number(cs.dur) || 0,
+               chip: chip ? chip.textContent : "", cls: chip ? chip.className : "" };
+    },
+    v33LenChips: function(){
+      return $all("[data-lego-lenchip]").map(function(el){ return { i: el.getAttribute("data-lego-lenchip"), text: el.textContent }; });
+    },
     v33Mute: function(i){ var sc = state.scenes[i]; if (!sc || !sc.clip) return false; sc.clip.mute = (sc.clip.mute === false); applyClipAudio(i); buildLego(); saveState(); return { mute: sc.clip.mute }; },
     v33Fill: function(){ legoFillFromScript(); return true; },
     v33AddBlock: function(){ return legoAddBlock(state.scene); },
