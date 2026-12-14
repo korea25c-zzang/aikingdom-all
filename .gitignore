@@ -1,7 +1,9 @@
 internal/team-plain.json
 internal/team-plain.partial.json
 internal/starters.json
+internal/verify-forbid.json
 .verify/
 .verify-live/
 tools/scrub_docs.py
 tools/verify_live_v33.py
+__pycache__/

@@ -1,35 +1,31 @@
 #!/usr/bin/env python3
-"""v3.3 로컬 브라우저 검증 (Playwright · headless Chromium).
+"""v3.3/v3.4 로컬 브라우저 검증 (Playwright · headless Chromium).
 
 · 대외 기본 모드(/): 내부 계정·폴더 ID·팀 이름 0건, 콘솔 에러 0, 5개국어, 비율 전환, 레고 조립
 · 내부 모드(/?mode=team): 잠금 화면 → 틀린 열쇠말 거부 → 열쇠말로 금고 해제 → 팀 화면
-사용: python3 tools/verify_v33.py
+
+열쇠말·금지어는 이 파일에 두지 않는다(이 파일은 공개 저장소에 올라간다).
+  열쇠말 : 환경변수 AK_TEAM_PASS (없으면 내부 모드 검증만 건너뛴다)
+  금지어 : internal/verify-forbid.json (로컬 전용 · .gitignore · 없으면 대외 누출 검사만 건너뛴다)
+
+사용:
+  AK_TEAM_PASS='...' python3 tools/verify_v33.py
 """
 import http.server, json, os, socketserver, sys, threading, time
-
-import base64 as _b64
-# 검사에 쓰는 낱말·ID 앞자리는 평문으로 두지 않는다(공개 저장소) — 실행할 때 되돌린다.
-def _s(b):
-    return _b64.b64decode(b).decode()
-
-_ID_WAREHOUSE = _s("MTFVclpseWw=")      # 부품 창고 폴더 ID 앞자리
-_ID_TEAM_B = _s("MW0wbVlqSEY=")         # 팀 폴더 ID 앞자리
-_W = {k: _s(v) for k, v in {
-    "acct1": "a29yZWEyNWM=", "acct2": "S29yZWEyNWM=", "acct3": "a29yZWE0MGM=",
-    "acct4": "aGk3OXp6YW5n",
-    "store": "67O06rSA7Iuk", "head": "7LSd6rSE", "plan": "6riw7ZqN7Iuk",
-    "design": "65SU7J6Q7J247Iuk", "advisor": "7IiY7ISd7J6Q66y4",
-    "name": "7IaM7Z2s", "board": "Ne2YuCDsg4HtmantjJA=",
-}.items()}
-
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ".verify")
 PORT = int(os.environ.get("VPORT", "0")) or 0
-PASS = "[이전열쇠말]"
+PASS = os.environ.get("AK_TEAM_PASS", "")          # 기본값 없음 — 없으면 내부 모드 검증 생략
+FORBID_FILE = os.path.join(ROOT, "internal", "verify-forbid.json")
 
-FORBID = [_W["acct1"], _W["acct2"], _W["acct3"], _W["acct4"], _ID_WAREHOUSE, _ID_TEAM_B,
-          _W["store"], _W["head"], _W["plan"], _W["design"], _W["advisor"], _W["name"], _W["board"]]
+
+def load_forbid():
+    """검사용 금지어 목록 — 저장소에 값이 남지 않도록 로컬 파일에서만 읽는다."""
+    if not os.path.exists(FORBID_FILE):
+        return None
+    with open(FORBID_FILE, encoding="utf-8") as f:
+        return [t for t in json.load(f) if t]
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -53,9 +49,10 @@ def main():
     PORT = serve().server_address[1]
     from playwright.sync_api import sync_playwright
 
+    forbid = load_forbid()
     src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    leaks = {w: src.count(w) for w in FORBID if w in src}
-    result = {"source_leaks": leaks}
+    result = {"forbid_terms": "skipped (internal/verify-forbid.json 없음)" if forbid is None else len(forbid)}
+    result["source_leaks"] = "skipped" if forbid is None else {w: src.count(w) for w in forbid if w in src}
 
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
@@ -72,11 +69,12 @@ def main():
           const v33 = window.AK_ALL ? window.AK_ALL.v33() : null;
           return {v32: v, v33: v33, text: document.body.innerText};
         }""")
+        verdict = pub["v32"] or {}
         result["public"] = {
-            "forbidden_found": pub["v32"]["forbidden"]["found"],
-            "fonts_below12": pub["v32"]["fonts"]["below12"],
-            "overflowX": pub["v32"]["overflowX"],
-            "returned_leaks": [w for w in FORBID if w in pub["text"]],
+            "forbidden_found": (verdict.get("forbidden") or {}).get("found"),
+            "fonts_below12": (verdict.get("fonts") or {}).get("below12"),
+            "overflowX": verdict.get("overflowX"),
+            "returned_leaks": "skipped" if forbid is None else [w for w in forbid if w in pub["text"]],
             "v33": pub["v33"],
             "console_errors": errs[:6],
         }
@@ -138,23 +136,26 @@ def main():
         tg.click("#tgOpen")
         tg.wait_for_timeout(1500)
         wrong = tg.evaluate("() => ({stat: document.querySelector('#tgStat').textContent, locked: document.body.classList.contains('team-locked')})")
-        # 맞는 열쇠말
-        tg.fill("#tgPass", PASS)
-        tg.click("#tgOpen")
-        tg.wait_for_timeout(2500)
-        opened = tg.evaluate("""() => {
-          const v = window.AK_ALL ? window.AK_ALL.v33() : null;
-          const v32 = window.AK_ALL ? window.AK_ALL.v32() : null;
-          return {v33: v, forbidden: v32 ? v32.forbidden : null,
-                  teamHead: (document.querySelector('#assignTop')||{}).textContent,
-                  lockBtn: !!(document.querySelector('#lockBtn') && document.querySelector('#lockBtn').offsetHeight > 0)};
-        }""")
-        tg.evaluate("() => window.AK_ALL.goStep(3)")
-        tg.wait_for_timeout(400)
-        tg.screenshot(path=os.path.join(OUT, "04-team-step3-lego.png"))
-        result["team"] = {"gate": gate, "wrong": wrong, "opened": opened, "console_errors": terr[:6]}
+        result["team"] = {"gate": gate, "wrong": wrong, "console_errors": terr[:6]}
+        if PASS:
+            # 맞는 열쇠말(환경변수)
+            tg.fill("#tgPass", PASS)
+            tg.click("#tgOpen")
+            tg.wait_for_timeout(2500)
+            result["team"]["opened"] = tg.evaluate("""() => {
+              const v = window.AK_ALL ? window.AK_ALL.v33() : null;
+              const v32 = window.AK_ALL ? window.AK_ALL.v32() : null;
+              return {v33: v, forbidden: v32 ? v32.forbidden : null,
+                      teamHead: (document.querySelector('#assignTop')||{}).textContent,
+                      lockBtn: !!(document.querySelector('#lockBtn') && document.querySelector('#lockBtn').offsetHeight > 0)};
+            }""")
+            tg.evaluate("() => window.AK_ALL.goStep(3)")
+            tg.wait_for_timeout(400)
+            tg.screenshot(path=os.path.join(OUT, "04-team-step3-lego.png"))
+        else:
+            result["team"]["opened"] = "skipped (AK_TEAM_PASS 없음)"
 
-        # ── 3. 잠금 다시 ──
+        # ── 3. 새 탭은 다시 잠김 ──
         tg2 = b.new_page()
         tg2.goto("http://127.0.0.1:%d/?mode=team" % PORT, wait_until="load")
         tg2.wait_for_timeout(900)

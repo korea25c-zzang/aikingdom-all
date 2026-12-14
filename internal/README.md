@@ -32,6 +32,11 @@ git add internal/team-vault.json && git commit -m "v3.3: 내부 금고 열쇠말
 - 열쇠말은 저장소·README·채팅에 적지 않는다. 회장님과 팀에만 구두·전화로 전한다.
 - 열쇠말을 잊으면 금고를 다시 만들 수 없다(암호문이라 되돌릴 방법이 없다) → 위 절차로 새로 만든다.
 
+## 웹에 올라가는 파일 (v3.4 부터)
+
+- `internal/README.md`(이 문서)와 `tools/*` 는 **저장소에만** 있다. 라이브(`all.korea24c.com`)에는 5개 파일(`index.html`·`CNAME`·`robots.txt`·`.nojekyll`·`internal/team-vault.json`)만 올라가서 **404** 다.
+- 배포는 `gh-pages` 브랜치에 5개 파일만 올리는 **`bash tools/publish_gh_pages.sh`** 로 한다.
+
 ## 대외 소스에서 빠진 것 (v3.3)
 
 - 내부 Google 계정 이메일, 팀 드라이브 폴더 ID(`[팀폴더ID_B]`), 부품 창고 폴더 ID(`[부품창고ID]`), 팀 이름(A팀·B팀·C팀·D팀),

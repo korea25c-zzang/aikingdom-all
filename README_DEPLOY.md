@@ -1,8 +1,48 @@
 # Ai KingDom 올인원 스튜디오 — All Korea 24 (`all.korea24c.com`)
 
 - 사이트: **https://all.korea24c.com/** (임시 주소 https://korea25c-zzang.github.io/aikingdom-all/)
-- 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages `main` / `(root)`
+- 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages **`gh-pages` 브랜치**(5개 파일만) · main 은 작업 저장소
 - 담당: B팀 ([기획 담당]) · 수석자문 : "[이름]" (2026-12-13 이름 「[이름]」 확정 — 표기만 치환, 코드 v3.2.2 그대로)
+
+## v3.4 (2026-12-14 · P1 긴급 보안 수정 — 배포 분리 + 열쇠말 교체 · [C팀])
+
+> [A팀] 실전 검수에서 확인된 P1 3건을 그대로 고쳤다.
+
+### 1) 웹 루트 서빙 분리 (Pages 소스를 `gh-pages` 브랜치로 전환)
+
+- Pages 소스를 `main` / `(root)`(레거시 = 저장소 전체 서빙) 에서 **`gh-pages` 브랜치 / `(root)`** 로 바꿨다.
+  `gh-pages` 에는 **공개 웹 루트 5개 파일만** 들어 있다: `index.html` · `CNAME` · `robots.txt` · `.nojekyll` · `internal/team-vault.json`.
+- 배포는 **`bash tools/publish_gh_pages.sh`** 하나로 한다: main 의 5개 파일을 gh-pages 로 복사 → 5개 외 파일이 섞이면 **푸시 중단** → 커밋·푸시.
+  (`--dry` 를 붙이면 무엇이 올라갈지만 본다.) **main 을 고치면 라이브에 반영하려면 이 스크립트를 돌려야 한다.**
+- GitHub Actions 판(`docs/pages-workflow.yml.txt`)도 만들어 뒀다. 다만 우리 GitHub 연결(Pickle GitHub App)에 `workflows` 권한이 없어
+  워크플로 파일이 든 푸시는 GitHub 가 거부한다(2026-12-14 실측). 권한이 열리면 그 판이 더 편하다(사람이 옮기지 않아도 된다).
+- 실측 결과(배포 후 `curl -o /dev/null -w %{http_code}`):
+
+  | URL | 이전 | 지금 |
+  |---|---|---|
+  | `/tools/verify_v33.py` | 200 | **404** |
+  | `/tools/make_vault.py` | 200 | **404** |
+  | `/tools/history-scrub.txt` | 200 | **404** |
+  | `/README_DEPLOY.md` | 200 | **404** |
+  | `/internal/README.md` | 200 | **404** |
+  | `/` | 200 | 200 |
+  | `/internal/team-vault.json` | 200(암호문) | 200(암호문 · 내부 모드가 받아 감) |
+
+- 커스텀 도메인 `all.korea24c.com`(`CNAME`)과 HTTPS 인증서는 전환 후에도 그대로다.
+
+### 2) `tools/verify_v33.py` 하드코딩 완전 제거
+
+- 이전 열쇠말(`PASS`)·금지어 목록(base64 `_s()` 묶음)·ID 앞자리를 **코드에서 모두 삭제**했다.
+- 열쇠말은 `os.environ["AK_TEAM_PASS"]` 로만 받는다 — **기본값 없음**. 없으면 내부 모드 검증만 건너뛰고 대외 검증은 그대로 돈다.
+- 금지어는 `internal/verify-forbid.json`(로컬 전용 · `.gitignore`)에서만 읽는다. 없으면 누출 검사만 `skipped` 로 표시한다.
+- `tools/verify_live_v33.py`(로컬 전용)도 같은 방식으로 바꿨다.
+
+### 3) 열쇠말 교체·금고 재암호화
+
+- 이전 열쇠말은 노출되었으므로 **폐기**했고, 새 열쇠말로 `internal/team-vault.json` 을 다시 암호화했다(`PBKDF2-SHA256 310,000` → `AES-256-GCM`, 형식 `v:3` 그대로라 `index.html` 수정 없음).
+- `make_vault.py --check` 로 복호 확인: 팀 `A·B·C·D` · html 54개 · 부품 창고 이름 정상.
+- **새 열쇠말은 저장소·코드·문서·보고 어디에도 적지 않는다.** 회장님 vault 항목 `AK_TEAM_PASS` 에만 보관하고, 4팀에 전달할 때도 그 항목에서 복사한다.
+- 열쇠말을 다시 바꿀 때: `AK_TEAM_PASS='...' python3 tools/make_vault.py` → `... --check` → 커밋·푸시(새 금고 파일). `internal/README.md` 절차와 같다.
 
 ## v3.3 (2026-12-14 · 3단계 — 내부 작업실 보안 분리 + 레고 블록 조립 · [C팀])
 
