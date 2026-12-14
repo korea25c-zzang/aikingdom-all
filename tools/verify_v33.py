@@ -7,13 +7,29 @@
 """
 import http.server, json, os, socketserver, sys, threading, time
 
+import base64 as _b64
+# 검사에 쓰는 낱말·ID 앞자리는 평문으로 두지 않는다(공개 저장소) — 실행할 때 되돌린다.
+def _s(b):
+    return _b64.b64decode(b).decode()
+
+_ID_WAREHOUSE = _s("MTFVclpseWw=")      # 부품 창고 폴더 ID 앞자리
+_ID_TEAM_B = _s("MW0wbVlqSEY=")         # 팀 폴더 ID 앞자리
+_W = {k: _s(v) for k, v in {
+    "acct1": "a29yZWEyNWM=", "acct2": "S29yZWEyNWM=", "acct3": "a29yZWE0MGM=",
+    "acct4": "aGk3OXp6YW5n",
+    "store": "67O06rSA7Iuk", "head": "7LSd6rSE", "plan": "6riw7ZqN7Iuk",
+    "design": "65SU7J6Q7J247Iuk", "advisor": "7IiY7ISd7J6Q66y4",
+    "name": "7IaM7Z2s", "board": "Ne2YuCDsg4HtmantjJA=",
+}.items()}
+
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ".verify")
 PORT = int(os.environ.get("VPORT", "0")) or 0
 PASS = "[이전열쇠말]"
 
-FORBID = ["korea25c", "Korea25c", "[내부계정2]", "[내부계정3]", "[부품창고ID]", "[팀폴더ID_B]",
-          "보관실", "총괄", "[B팀]", "[D팀]", "수석자문", "[이름]", "[내부상황판]"]
+FORBID = [_W["acct1"], _W["acct2"], _W["acct3"], _W["acct4"], _ID_WAREHOUSE, _ID_TEAM_B,
+          _W["store"], _W["head"], _W["plan"], _W["design"], _W["advisor"], _W["name"], _W["board"]]
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

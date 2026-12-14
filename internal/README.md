@@ -19,7 +19,7 @@
 - URL 파라미터(`?mode=team`)만으로는 아무것도 열리지 않는다 — 열쇠말이 있어야 한다.
 - `robots.txt` 는 대외·내부 모두 `Disallow: /`, `meta robots` 도 `noindex, nofollow` 로 같다.
 
-## 열쇠말을 바꾸려면 ([C팀])
+## 열쇠말을 바꾸려면 (C팀)
 
 ```bash
 cd aikingdom-all
@@ -34,6 +34,6 @@ git add internal/team-vault.json && git commit -m "v3.3: 내부 금고 열쇠말
 
 ## 대외 소스에서 빠진 것 (v3.3)
 
-- 내부 Google 계정 이메일, 팀 드라이브 폴더 ID(`1m0…`), 부품 창고 폴더 ID(`11UrZ…`), 팀 이름([A팀]·[B팀]·[C팀]·[D팀]),
+- 내부 Google 계정 이메일, 팀 드라이브 폴더 ID(`[팀폴더ID_B]`), 부품 창고 폴더 ID(`[부품창고ID]`), 팀 이름(A팀·B팀·C팀·D팀),
   팀 보관실 이름, [내부상황판] 주소, 수석자문 표기, 팀별 예시 대본 — 모두 `team-vault.json` 안에만 있다.
 - 대외 `index.html` 은 이제 `data-tk` 자리만 두고, 내부 모드에서 금고를 푼 뒤에 채운다.
