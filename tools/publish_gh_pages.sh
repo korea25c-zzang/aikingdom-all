@@ -50,8 +50,8 @@ for f in "${FILES[@]}"; do
   cp "$ROOT/$f" "$WT/$f"
 done
 echo "── $BRANCH 에 올라갈 파일 ──"
-(cd "$WT" && find . -type f ! -path './.git/*' | sort | sed 's|^\./|  |')
-EXTRA="$(cd "$WT" && find . -type f ! -path './.git/*' | sort | grep -vE '^\./(index\.html|CNAME|robots\.txt|\.nojekyll|internal/team-vault\.json)$' || true)"
+(cd "$WT" && find . -type f ! -path './.git' ! -path './.git/*' | sort | sed 's|^\./|  |')
+EXTRA="$(cd "$WT" && find . -type f ! -path './.git' ! -path './.git/*' | sort | grep -vE '^\./(index\.html|CNAME|robots\.txt|\.nojekyll|internal/team-vault\.json)$' || true)"
 if [ -n "$EXTRA" ]; then
   echo "✗ 5개 외 파일이 섞였습니다 — 중단: $EXTRA" >&2
   exit 1

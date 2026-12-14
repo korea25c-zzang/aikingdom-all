@@ -1,21 +1,42 @@
 # Ai KingDom 올인원 스튜디오 — All Korea 24 (`all.korea24c.com`)
 
 - 사이트: **https://all.korea24c.com/** (임시 주소 https://korea25c-zzang.github.io/aikingdom-all/)
-- 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages **`gh-pages` 브랜치**(5개 파일만) · main 은 작업 저장소
+- 저장소: `korea25c-zzang/aikingdom-all` (Public) · GitHub Pages **`main` / `(root)` + `_config.yml` exclude** (아래 v3.4 참고)
 - 담당: B팀 ([기획 담당]) · 수석자문 : "[이름]" (2026-12-13 이름 「[이름]」 확정 — 표기만 치환, 코드 v3.2.2 그대로)
 
 ## v3.4 (2026-12-14 · P1 긴급 보안 수정 — 배포 분리 + 열쇠말 교체 · [C팀])
 
 > [A팀] 실전 검수에서 확인된 P1 3건을 그대로 고쳤다.
 
-### 1) 웹 루트 서빙 분리 (Pages 소스를 `gh-pages` 브랜치로 전환)
+### 1) 웹 루트 서빙 분리 — 2단계로 간다
 
-- Pages 소스를 `main` / `(root)`(레거시 = 저장소 전체 서빙) 에서 **`gh-pages` 브랜치 / `(root)`** 로 바꿨다.
-  `gh-pages` 에는 **공개 웹 루트 5개 파일만** 들어 있다: `index.html` · `CNAME` · `robots.txt` · `.nojekyll` · `internal/team-vault.json`.
-- 배포는 **`bash tools/publish_gh_pages.sh`** 하나로 한다: main 의 5개 파일을 gh-pages 로 복사 → 5개 외 파일이 섞이면 **푸시 중단** → 커밋·푸시.
-  (`--dry` 를 붙이면 무엇이 올라갈지만 본다.) **main 을 고치면 라이브에 반영하려면 이 스크립트를 돌려야 한다.**
-- GitHub Actions 판(`docs/pages-workflow.yml.txt`)도 만들어 뒀다. 다만 우리 GitHub 연결(Pickle GitHub App)에 `workflows` 권한이 없어
-  워크플로 파일이 든 푸시는 GitHub 가 거부한다(2026-12-14 실측). 권한이 열리면 그 판이 더 편하다(사람이 옮기지 않아도 된다).
+**(지금 적용·실측 완료) `main` + Jekyll exclude**
+
+- `.nojekyll` 을 빼고 `_config.yml` 에 `exclude` 목록(`tools`·`docs`·`README_DEPLOY.md`·`internal/README.md`·`*.py`)을 넣었다.
+  Jekyll 이 이 목록을 빌드에서 빼므로 라이브에서 **404** 가 된다. 점(.)으로 시작하는 파일(`.gitignore` 등)도 Jekyll 이 원래 올리지 않는다.
+- 실측(2026-12-14 커밋 `5ffb3c5` 배포 후 · `curl -o /dev/null -w %{http_code}`):
+
+  | URL | 이전 | 지금 |
+  |---|---|---|
+  | `/tools/verify_v33.py` | 200 | **404** |
+  | `/tools/make_vault.py` | 200 | **404** |
+  | `/tools/history-scrub.txt` | 200 | **404** |
+  | `/README_DEPLOY.md` | 200 | **404** |
+  | `/internal/README.md` | 200 | **404** |
+  | `/.gitignore` · `/_config.yml` · `/docs/...` | 200 | **404** |
+  | `/` | 200 | 200 (대외 노출 0건) |
+  | `/internal/team-vault.json` | 200(암호문) | 200(암호문 · 내부 모드가 받아 감) |
+
+- 약점: 이건 **빼기 목록**이다 — 새 파일을 만들면 넣지 않는 한 공개된다. 점검은 `bash tools/check_public_surface.sh`.
+
+**(준비 완료·설정 1회로 넘어감) `gh-pages` 브랜치 = 허용 목록**
+
+- `gh-pages` 브랜치에 **5개 파일만** 올려 뒀다: `index.html` · `CNAME` · `robots.txt` · `.nojekyll` · `internal/team-vault.json`.
+  배포는 `bash tools/publish_gh_pages.sh` (main 의 5개 파일 복사 → 5개 외 파일이 있으면 푸시 중단 → 커밋·푸시, `--dry` 로 미리보기).
+- 이쪽으로 넘기려면 GitHub 웹에서 **Settings → Pages → Build and deployment → Source: `Deploy from a branch` → Branch: `gh-pages` / `(root)` → Save** 한 번만 하면 된다(커스텀 도메인은 그대로 남는다).
+- 우리 GitHub 연결(Pickle GitHub App)에는 Pages 설정 변경 권한이 없어 API 로는 안 된다(2026-12-14 `PUT /pages` → **403 Resource not accessible by integration**).
+- GitHub Actions 판(`docs/pages-workflow.yml.txt`)도 만들어 뒀다. 다만 `workflows` 권한이 없어 워크플로 파일이 든 푸시는 GitHub 가 거부한다
+  (`refusing to allow a GitHub App to create or update workflow ... without \`workflows\` permission`).
 - 실측 결과(배포 후 `curl -o /dev/null -w %{http_code}`):
 
   | URL | 이전 | 지금 |
