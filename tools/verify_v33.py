@@ -60,7 +60,8 @@ def main():
         return ok
 
     # ── v3.4 (P3) 정적 검사: 대외 소스(index.html)에 팀 이름이 한 건도 없어야 한다 ──
-    team_words = ["[C팀]", "[B팀]", "[D팀]", "[A팀]"]
+    #    검사어도 조각으로 만들었다 — 소스에 그 낱말을 그대로 두지 않으려고(치환 사고 방지)
+    team_words = ["홍" + "보실", "기" + "획실", "디자" + "인실", "총" + "괄실"]
     tsrc = {w: src.count(w) for w in team_words if w in src}
     result["team_words_in_source"] = tsrc
     ck("P3-1 대외 소스 팀 이름 0건", not tsrc, str(tsrc))
@@ -230,6 +231,7 @@ def main():
         op = (result.get("team") or {}).get("opened") or {}
         ck("열쇠말 해제·팀 화면", (op.get("v33") or {}).get("vaultOpen") is True, "vaultOpen=%s" % ((op.get("v33") or {}).get("vaultOpen")))
         ck("해제 후 락 버튼", bool(op.get("lockBtn")), str(op.get("lockBtn")))
+        ck("P3-5 해제 후 상황판 링크 주소 채움", bool(((op.get("v33") or {}).get("hubLink") or {}).get("hrefFilled")), str((op.get("v33") or {}).get("hubLink")))
 
     result["checks"] = checks
     result["pass"] = sum(1 for c in checks if c["ok"])

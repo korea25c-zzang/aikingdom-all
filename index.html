@@ -51,7 +51,7 @@
         화면 버전 라벨(#verTag·푸터·#finBadge) v3.2.2 통일, 검증 체크리스트 '중국어 배포 없음'
      ⑤ 녹화 형식은 WebM(VP9) 우선 — 길이 헤더를 채워 0:00/∞ 를 없애고, avc1 MP4 연속 녹화 경고를 피한다(MP4는 폴백)
    1단계: 텍스트 → 이미지 → 영상(Ken Burns) → 음성 → 음악 → 완성/업스케일
-     · studio.korea24c.com 포털과 1~5호는 건드리지 않는 독립 사이트
+     · studio.korea24c.com 포털과 내부 상황판은 건드리지 않는 독립 사이트
      · 4호 v2.4.3의 검증된 9종 글자 엔진 · Web Audio 믹싱(덕킹/페이드/모니터) · 녹화 코드를 이식
    - 외부 라이브러리 0개. 외부 통신은 ① 페이지를 열 때 프록시 health 1회 ② 보이스 목록·음성·
      제미나이를 쓸 때 ③ 드라이브 버튼을 누를 때 뿐이다.
@@ -815,7 +815,7 @@
     <nav class="topnav" aria-label="바로가기">
       <button type="button" class="lnk key" id="apiBtn" data-team-only aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다" data-tk="t4"></button>
       <a class="lnk" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener" data-tk="t5"></a>
-      <a class="lnk gold" data-team-only href="https://[내부상황판URL]/" target="_blank" rel="noopener" data-tk="t6"></a>
+      <a class="lnk gold" data-team-only data-tk="t6" target="_blank" rel="noopener"></a>
     </nav>
   </div>
 </header>
@@ -6715,6 +6715,9 @@
       var el = document.querySelector('[data-tk="' + k + '"]');
       if (el) el.innerHTML = html[k];
     });
+    /* v3.4 (P3) — 내부 상황판 주소는 소스에 두지 않는다. 금고를 푼 뒤 이 링크에만 붙인다. */
+    var hubLink = document.querySelector('a[data-tk="t6"]');
+    if (hubLink && VAULT.hubHome) hubLink.setAttribute("href", String(VAULT.hubHome));
     var titles = VAULT.titles || {};
     Object.keys(titles).forEach(function(k){
       var el = document.querySelector('[data-tk="' + k + '"]');
@@ -9347,6 +9350,7 @@
         starters: { keys: Object.keys(TEAM_STARTERS || {}).length, bTitle: ((TEAM_STARTERS.B || {}).short || {}).title || "" },
         fit: legoFitText(),
         gate: { present: !!$("#teamGate"), visible: !!($("#teamGate") && !$("#teamGate").hidden), locked: document.body.classList.contains("team-locked") },
+        hubLink: (function(){ var a = document.querySelector('a[data-tk="t6"]'); return { present: !!a, hrefFilled: !!(a && (a.getAttribute("href") || "").length > 3) }; })(),
         list: state.scenes.map(function(sc, i){
           return { i:i, dur:Number(sc.dur) || 0, sub:sc.sub || "",
                    clip: sc.clip ? { name:sc.clip.name, in:Number(sc.clip.in) || 0, len:Number(sc.clip.len) || 0,

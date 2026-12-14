@@ -67,7 +67,7 @@ git -C "$WT" add -A
 if git -C "$WT" diff --cached --quiet; then
   echo "· 바뀐 내용이 없습니다(이미 최신)."
 else
-  git -C "$WT" -c user.name="[C팀] (AI [C팀])" -c user.email="[내부계정]" \
+  git -C "$WT" -c user.name="korea25c-zzang" -c user.email="korea25c-zzang@users.noreply.github.com" \
     commit -q -m "deploy: all.korea24c.com 공개 웹 루트 5개 파일 (main $(git -C "$ROOT" rev-parse --short HEAD))"
 fi
 git -C "$WT" push -q origin "HEAD:$BRANCH"
