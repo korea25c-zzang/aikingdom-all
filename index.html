@@ -11,6 +11,7 @@
     var d = document.documentElement;
     d.classList.remove("mode-public", "mode-team");
     d.classList.add(team ? "mode-team" : "mode-public");
+    if (team) d.classList.add("team-gate-pending");   /* v3.3 — 잠금을 풀기 전에는 본문을 그리지 않는다 */
     d.setAttribute("data-mode", team ? "internal" : "public");
   }catch(e){ document.documentElement.classList.add("mode-public"); document.documentElement.setAttribute("data-mode", "public"); }
 })();
@@ -30,8 +31,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2 (2026-12-12 · 2단계)
-   - v3.2 (2단계): ① 기본 주소는 대외(public), ?mode=team 은 내부 작업실 — 팀·보관실·상황판·API·수석자문·v3.x 표기가
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.3 (2026-12-14 · 3단계)
+   - v3.3 (3단계): ① 내부 작업실 보안 분리 — 대외 소스에서 내부 계정·드라이브 폴더 ID·팀 구조 0건,
+     ?mode=team 은 잠금 화면만 띄우고 열쇠말(PBKDF2 310,000회)·AES-256-GCM 금고(internal/team-vault.json)를
+     풀어야 내부 문구·폴더 ID가 메모리에 올라온다(URL 파라미터만으로 접근 불가)
+     ② 3단계 '레고 블록 조립' — 부품 창고([부품창고])·내 드라이브의 MP4/WebM 컷을 블록으로 놓고,
+     3~5초 구간만 남기고(시작·끝 슬라이더), 원음 끄기/BGM 믹싱, 순서 바꾸기, 자막·나레이션 연결,
+     40~60초 한 편으로 조립(사진 장면과 섞기 가능) ③ 저장·되살리기(IndexedDB clip 자산)·녹화에 블록 영상 포함
+     ④ robots.txt·noindex 정책을 대외/내부 동일하게 유지(내부는 암호문만 배포)
+   - v3.2 (2단계): ① 기본 주소는 대외(public), ?mode=team 은 내부 작업실 — 팀 표기·내부 문구·v3.x 표기가
      대외 화면에서 0건(data-team-only / data-public-only / data-pub 로 문구만 갈린다) ② 시니어 가독성: 12px 이하 0,
      본문·입력 15px/1.55, PC 미리보기 9:16 360×640, 터치 44px+, 모바일 9:16 썸네일 280px
      ③ 6단계 5개국어(ko·en·ja·vi·es, 중국 제외) 배포 문안 — 채널 6종·원문 URL·2회 대조 체크·공공누리 제4유형이면
@@ -64,20 +72,20 @@
    - v2.0 (2단계): ① 3단계 'AI 이미지→영상' 포인트 장면 1~2개(Pika 1순위·Kling 2순위, 서버 API 미연결이라
      실행하면 실패 안내 + 원클릭 Ken Burns 전환) ② 2단계 'AI 이미지 만들기'(제미나이 Nano Banana 2.1, 결제 전이라
      안내만 — 키는 서버 환경변수 GEMINI_API_KEY 에만, 브라우저 0바이트) ③ 프로젝트 자동 저장(작업본은 브라우저 저장소 — localStorage·IndexedDB, 최종 보관은 팀별 Google 드라이브 폴더)
-     대본·사진·성우·BGM·장면 길이·AI 영상 지정, '✓ 저장됨' 표시, 여러 프로젝트 목록) ④ 6단계 '[내부상황판]에 기록하기'
-     (상황판은 다른 사이트라 기록 형식만 맞춰 hub/receive.html 로 넘긴다 — 상황판 파일은 건드리지 않음)
+     대본·사진·성우·BGM·장면 길이·AI 영상 지정, '✓ 저장됨' 표시, 여러 프로젝트 목록) ④ 6단계 '기록 보내기'
+     (기록 전송은 다른 사이트라 기록 형식만 맞춰 hub/receive.html 로 넘긴다 — 그 파일은 건드리지 않음)
      ⑤ 'AI 업스케일(정밀 모드)' 선택 옵션(1080p 최종에서만, 기본은 무료 업스케일)
    - v3.0 (3단계, [C팀] 인계): ① 1단계 '영상 길이' — 숏폼 50초(5장면 그대로) / 롱폼(11장면 × 10초 = 110초,
      비율 기본 16:9 · 9:16 전환 가능, 예시 대본 600~700자) ② '배치 생성' — 주제 3~5개를 한 번에 넣어
      편마다 대본·장면·이미지 프롬프트·나레이션을 따로 만들고 팀 프로젝트로 저장, 진행 '1/3 만드는 중…',
-     실패한 편은 '○번 편이 실패했습니다. 다시 만들기', 끝나면 [내부상황판]에 한 번에 기록
-     ③ 4팀 공용([A팀]·[B팀]·[C팀]·[D팀]) — 팀별 프로젝트 분리 저장 + 팀별 이번 달 타입캐스트
+     실패한 편은 '○번 편이 실패했습니다. 다시 만들기', 끝나면 한 번에 기록
+     ③ 팀 공용 — 팀별 프로젝트 분리 저장 + 팀별 이번 달 타입캐스트
      사용량·남은 크레딧(팀별 월 50,000) 표시, 넘으면 '이번 달 한도를 넘었습니다'
      ④ 사투리·복제 목소리는 연결하지 않고 화면에 '사투리·복제 목소리는 동의·계약 뒤에 켜집니다'만 표시
-     — 1·2단계(텍스트·이미지·Ken Burns·성우·BGM·480p/1080p·자동 저장·상황판 기록)와 결제 뒤에 켜지는
+     — 1·2단계(텍스트·이미지·Ken Burns·성우·BGM·480p/1080p·자동 저장·기록 전송)와 결제 뒤에 켜지는
      기능(AI 이미지·AI 영상·정밀 업스케일·1080p)은 손대지 않았다.
    - v3.1 (1단계 완성판): ① 6단계 '실제 구글 드라이브 업로드' — 이미 연결된 OAuth(drive.readonly·drive.file)
-     토큰으로 영상(WebM)·자막(SRT)·포스터(PNG)를 팀 보관실 폴더에 multipart 업로드하고 파일 링크/ID를 보여 준다.
+     토큰으로 영상(WebM)·자막(SRT)·포스터(PNG)를 팀 폴더에 multipart 업로드하고 파일 링크/ID를 보여 준다.
      OAuth 미연결이면 요청을 보내지 않고 '구글 드라이브 연결하기' 안내·버튼만 띄운다(콘솔 에러 0).
      ② 6단계 '원스톱 마무리 카드' — 썸네일 16:9·9:16 미리보기 + 최종 영상 확인 + 배포 패키지(유튜브 제목·설명란·
      해시태그·고정댓글 / 워드프레스 제목·도입 요약·이미지 캡션) 원클릭 복사 ③ 2단계 기본 배경 4종 내장
@@ -437,7 +445,7 @@
     .tcode{width:100%;margin-left:0;text-align:right}
     .shapegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
-  /* ── v2.0 2단계: 자동 저장 · AI 이미지/영상 · 업스케일 · 상황판 기록 ── */
+  /* ── v2.0 2단계: 자동 저장 · AI 이미지/영상 · 업스케일 · 기록 전송 ── */
   .savechip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#202839;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;min-height:26px}
   .savechip.on{background:rgba(79,255,208,.13);border-color:rgba(79,255,208,.4);color:var(--mint)}
   .savechip.ing{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.38);color:var(--gold)}
@@ -711,9 +719,82 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     v3.3 — 내부 작업실 잠금(금고) · 레고 블록 조립
+     ══════════════════════════════════════════════════════════════ */
+  html.team-gate-pending body > :not(.tgate){visibility:hidden}
+  body.team-locked > :not(.tgate){display:none!important}
+  body.team-locked{overflow:hidden}
+  .tgate{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(120% 100% at 50% 0%,#132033 0%,#0B0F16 60%,#080B11 100%)}
+  .tgate[hidden]{display:none}
+  .tgcard{width:100%;max-width:420px;padding:22px 20px;border-radius:18px;border:1px solid rgba(250,204,21,.35);background:#101722;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .tgmark{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#1A1500;background:linear-gradient(140deg,var(--gold),#FDE68A);margin-bottom:12px}
+  .tgcard h1{font-size:21px;font-weight:900;color:var(--ink);margin:0 0 6px}
+  .tgcard p{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0 0 12px}
+  .tgcard .fl{margin-top:4px}
+  .tgmem{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink-soft);margin:6px 0 4px}
+  .tgrow{display:flex;gap:8px;margin-top:10px}
+  .tgrow .btn{flex:1 1 auto;min-height:48px}
+  .tgstat{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--gold)}
+  .tgstat.err{color:#FCA5A5}
+  .tgfoot{margin:12px 0 0;font-size:13px;color:#8194AE}
+
+  /* 레고 블록 조립 (3단계) */
+  .legobox{margin:12px 0 0;padding:13px;border-radius:14px;border:1px solid rgba(96,165,250,.42);background:linear-gradient(180deg,rgba(96,165,250,.1),rgba(96,165,250,.02))}
+  .legobox .lh{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:#BFDBFE}
+  .legobox .lh .badge2{margin-left:auto}
+  .legototal{display:flex;align-items:center;gap:8px;margin:9px 0 0;font-size:14px;color:var(--ink-soft)}
+  .legototal .lbar{flex:1 1 auto;height:10px;border-radius:99px;background:#0B1119;border:1px solid var(--line);overflow:hidden;position:relative}
+  .legototal .lbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4FFFD0,#FACC15)}
+  .legototal b{color:var(--gold);font-variant-numeric:tabular-nums}
+  .legolist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .lego{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:9px;border-radius:12px;border:1px solid var(--line);background:#0F1622}
+  .lego.on{border-color:rgba(250,204,21,.65);box-shadow:0 0 0 1px rgba(250,204,21,.25) inset}
+  .lego .lthumb{width:74px;height:74px;border-radius:9px;background:#080C12;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .lego .lthumb canvas,.lego .lthumb video{width:100%;height:100%;object-fit:cover}
+  .lego .lnum{position:absolute;left:3px;top:3px;min-width:20px;height:20px;border-radius:6px;background:rgba(8,11,17,.82);color:var(--gold);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .lego .lmain{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .lego .lname{font-size:14px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lego .lchips{display:flex;flex-wrap:wrap;gap:4px}
+  .lego .lchip{font-size:12px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);background:#0B1119;color:var(--ink-soft)}
+  .lego .lchip.warn{border-color:rgba(250,204,21,.6);color:var(--gold)}
+  .lego .lrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .lego .lrow .mini{min-height:44px;padding:6px 10px;font-size:13.5px}
+  .lego .trim{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+  .lego .trim input[type=range]{width:100%;min-height:32px}
+  .lego .trim output{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800;min-width:52px;text-align:right}
+  .lego .lnarr{font-size:12.5px;color:#8FA3BE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .legobin{margin-top:10px;padding:10px;border-radius:12px;border:1px dashed rgba(96,165,250,.45);background:rgba(96,165,250,.05)}
+  .legobin .bh{font-size:13px;font-weight:800;color:#BFDBFE;margin-bottom:6px}
+  .legobin .bitem{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+  .legobin .bitem:first-of-type{border-top:0}
+  .legobin .bitem .bn{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .legosw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft);min-height:40px}
+  @media (max-width:520px){
+    .lego{grid-template-columns:60px minmax(0,1fr)}
+    .lego .lthumb{width:60px;height:60px}
+  }
 </style>
 </head>
 <body>
+<!-- v3.3 — 내부 작업실 잠금. 이 화면에는 열쇠도 내부 정보도 없다(금고 파일을 열쇠말로 풀어야 열린다). -->
+<div class="tgate" id="teamGate" role="dialog" aria-modal="true" aria-labelledby="tgTitle" hidden>
+  <div class="tgcard">
+    <div class="tgmark" aria-hidden="true">Ai</div>
+    <h1 id="tgTitle">내부 작업실</h1>
+    <p id="tgDesc">팀 작업용 화면입니다. <b>열쇠말</b>을 넣으면 열립니다. 열쇠말은 내부 안내문에 있습니다.</p>
+    <label class="fl" for="tgPass">열쇠말</label>
+    <input class="inp" id="tgPass" type="password" autocomplete="current-password" placeholder="열쇠말" aria-describedby="tgStat">
+    <label class="tgmem"><input type="checkbox" id="tgMem"> 이 브라우저에 7일 기억</label>
+    <div class="tgrow">
+      <button class="btn primary" id="tgOpen" type="button">열기</button>
+      <a class="btn ghost" href="./">대외 화면으로</a>
+    </div>
+    <p class="tgstat" id="tgStat" role="status" aria-live="polite"></p>
+    <p class="tgfoot">잊었을 때는 [C팀]에 열쇠말 재발급을 요청하세요. · <span id="tgVer">v3.3</span></p>
+  </div>
+</div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="top">
@@ -721,19 +802,20 @@
     <a class="brand" href="#main">
       <span class="mark" aria-hidden="true">Ai</span>
       <span class="btxt">
-        <b data-pub="Ai KingDom <span class='g'>스튜디오</span>">Ai KingDom <span class="g">올인원</span></b>
-        <span class="sub" data-pub="글만 넣으면 50초 숏폼 · 110초 롱폼">all.korea24c.com</span>
+        <b data-pub="Ai KingDom <span class='g'>스튜디오</span>" data-tk="p1">Ai KingDom <span class='g'>스튜디오</span></b>
+        <span class="sub" data-pub="글만 넣으면 50초 숏폼 · 110초 롱폼" data-tk="p2">글만 넣으면 50초 숏폼 · 110초 롱폼</span>
       </span>
     </a>
-    <span class="adv" id="advTop" data-team-only title='수석자문 : "Muse AI [이름]"'>수석자문 : <b>"Muse AI [이름]"</b></span>
-    <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite">현재 배정: <b id="assignTopName">[A팀]</b></span>
-    <span class="ver" id="verTag" data-team-only>v3.2.2</span>
+    <span class="adv" id="advTop" data-team-only data-tk="t1"></span>
+    <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite" data-tk="t2"></span>
+    <span class="ver" id="verTag" data-team-only data-tk="t3">v3.3</span>
+    <button type="button" class="lnk" id="lockBtn" data-team-only title="내부 작업실을 잠그고 대외 화면으로 돌아갑니다">🔒 잠그기</button>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="성우 음성 연결 상태"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
     <nav class="topnav" aria-label="바로가기">
-      <button type="button" class="lnk key" id="apiBtn" data-team-only aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다"><span class="kdot" id="apiDot" aria-hidden="true"></span><span id="apiBtnText">🔑 API 키</span></button>
-      <a class="lnk" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio 포털 ↗</a>
-      <a class="lnk gold" data-team-only href="https://[내부상황판URL]/" target="_blank" rel="noopener">[내부상황판] ↗</a>
+      <button type="button" class="lnk key" id="apiBtn" data-team-only aria-haspopup="dialog" aria-controls="apiModal" title="타입캐스트·제미나이 키를 이 기기에만 연결합니다" data-tk="t4"></button>
+      <a class="lnk" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener" data-tk="t5"></a>
+      <a class="lnk gold" data-team-only href="https://[내부상황판URL]/" target="_blank" rel="noopener" data-tk="t6"></a>
     </nav>
   </div>
 </header>
@@ -773,7 +855,7 @@
       <div class="stepnav">
         <button type="button" class="btn ghost" id="prevStepBtn">← 이전</button>
         <button type="button" class="btn primary" id="nextStepBtn">다음 단계 →</button>
-        <a class="btn ghost" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener">포털로</a>
+        <a class="btn ghost" data-team-only href="https://studio.korea24c.com/" target="_blank" rel="noopener" data-tk="t7"></a>
       </div>
       <p class="hint" id="stageNote">장면 글자는 캔버스에서 조판합니다 — 사진 안에 한글을 굽지 않아 글자가 왜곡되지 않습니다.</p>
     </section>
@@ -800,28 +882,9 @@
           </div>
           <p class="hint" id="pubProjNote">작업은 이 기기에 자동 저장됩니다. 완성본은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다.</p>
         </div>
-        <p class="pdesc" id="p1desc" data-pub="주제와 대본을 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼 110초</b>(11장면) 중에 고를 수 있습니다.">주제·대본·제목·가격·한 줄 문구를 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼</b>(11장면 · 110초) 중에 고를 수 있습니다.</p>
+        <p class="pdesc" id="p1desc" data-pub="주제와 대본을 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼 110초</b>(11장면) 중에 고를 수 있습니다." data-tk="p3">주제와 대본을 넣고 <b>장면 나누기</b>를 누르면 대본이 장면으로 나뉩니다. <b>숏폼 50초</b>(5장면)와 <b>롱폼 110초</b>(11장면) 중에 고를 수 있습니다.</p>
 
-        <div class="teambox" id="teamBox" data-team-only>
-          <div class="th">👥 4팀 공용 <span class="badge2" id="teamBadge">[A팀]</span></div>
-          <div class="teamseg" id="teamSeg" role="group" aria-label="팀 선택">
-            <button type="button" data-team="A" class="on" aria-pressed="true">[A팀]<small>전체 [A팀]</small></button>
-            <button type="button" data-team="B" aria-pressed="false">[B팀]<small>[B팀]</small></button>
-            <button type="button" data-team="C" aria-pressed="false">[C팀]<small>[C팀]</small></button>
-            <button type="button" data-team="D" aria-pressed="false">[D팀]<small>[D팀]</small></button>
-          </div>
-          <div class="teamscope" id="teamScope" aria-live="polite">현재 배정: <b id="teamScopeName">[A팀]</b> · <code id="teamScopeStore">[팀보관실A]</code> 연계 · 프로젝트 <b id="teamScopeCount">0</b>개</div>
-          <div class="teamstrip" id="teamStrip" role="group" aria-label="팀별 프로젝트 현황">
-            <button type="button" data-strip-team="A" class="on" aria-pressed="true" title="[A팀] · 프로젝트 0개">[A팀]<small data-strip-count="A">0개</small></button>
-            <button type="button" data-strip-team="B" aria-pressed="false" title="[B팀] · 프로젝트 0개">[B팀]<small data-strip-count="B">0개</small></button>
-            <button type="button" data-strip-team="C" aria-pressed="false" title="[C팀] · 프로젝트 0개">[C팀]<small data-strip-count="C">0개</small></button>
-            <button type="button" data-strip-team="D" aria-pressed="false" title="[D팀] · 프로젝트 0개">[D팀]<small data-strip-count="D">0개</small></button>
-          </div>
-          <div class="teamuse" id="teamUse">이번 달 타입캐스트 <b>0자</b> 사용 · 남은 약 <b>50,000</b> 크레딧</div>
-          <p class="teamlimit" id="teamLimit" role="status" aria-live="polite" hidden>이번 달 한도를 넘었습니다</p>
-          <p class="hint" style="margin:6px 0 0">팀을 바꾸면 그 팀의 프로젝트만 열립니다 — 예시 대본도 팀마다 다르고, 대본·장면·사진·음성·타입캐스트 사용량이 팀별로 따로 쌓입니다.</p>
-          <p class="teamstore" id="teamStoreNote">팀 저장 위치는 <b>구글 드라이브([내부계정])</b>의 팀별 폴더입니다 — [A팀] → [팀보관실A] · [B팀] → [팀보관실B] · [C팀] → [팀보관실C] · [D팀] → [팀보관실D].</p>
-        </div>
+        <div class="teambox" id="teamBox" data-team-only data-tk="t8"></div>
 
         <label class="fl">영상 길이 <span class="cnt" id="modeCnt">숏폼 50초</span></label>
         <div class="seg" id="modeSeg" role="group" aria-label="영상 길이">
@@ -832,7 +895,7 @@
 
         <label class="fl" for="topic">주제 <span class="cnt" id="topicTag">프로젝트 이름으로 저장</span></label>
         <input class="inp" id="topic" type="text" autocomplete="off" placeholder="예) 12월 매장 홍보">
-        <p class="hint" id="topicNote" style="margin:5px 0 8px" data-pub="이 주제가 <b>프로젝트 이름</b>이 됩니다. 예시 그대로 두면 <b>제목·대본</b>에 맞춰 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.">이 주제가 <b>프로젝트 이름</b>(목록·[내부상황판] 기록)이 됩니다. 예시 그대로 두면 <b>제목·대본·내보내기</b>에 맞춰 팀 이름과 함께 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.</p>
+        <p class="hint" id="topicNote" style="margin:5px 0 8px" data-pub="이 주제가 <b>프로젝트 이름</b>이 됩니다. 예시 그대로 두면 <b>제목·대본</b>에 맞춰 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다." data-tk="p4">이 주제가 <b>프로젝트 이름</b>이 됩니다. 예시 그대로 두면 <b>제목·대본</b>에 맞춰 자동으로 채워지고, 직접 고친 이름은 그대로 지킵니다.</p>
         <label class="fl" for="script">대본 <span class="cnt" id="scriptCnt">0자</span></label>
         <textarea class="inp" id="script" rows="7" placeholder="대본을 붙여 넣으세요. 문장·줄바꿈 기준으로 장면 수만큼 고르게 나뉩니다."></textarea>
         <p class="estline" id="voiceEst">예상 음성 길이 — 대본을 넣으면 여기에 바로 나옵니다.</p>
@@ -842,13 +905,7 @@
         <p class="hint" id="splitNote">문장·줄바꿈 기준으로 5장면에 고르게 나누고, 장면마다 자막과 5~15초 길이를 고칠 수 있습니다.</p>
 
         <div class="notebox gray" data-public-only id="pubScriptTip"><b>대본이 없어도 됩니다</b><br>처음 열면 <b>예시 대본</b>이 들어 있습니다. 지우고 하고 싶은 말을 3~5문장으로 적은 뒤 <b>장면 나누기</b>를 누르면 5장면(롱폼은 11장면)으로 나뉩니다.</div>
-        <div class="aibox" data-team-only>
-          <div class="ah">✨ AI 대본·장면 자동 생성<span class="badge2" id="aiBadge">키 미연결</span></div>
-          <p>주제만 적고 눌러도 되고, 대본이 있으면 그것을 다듬습니다. <b>제미나이 Flash</b>가 지금 고른 길이(숏폼 5장면 · 롱폼 11장면)에 맞춰 <b>나레이션·자막·분위기</b>를 만들고 아래 칸을 채웁니다.</p>
-          <input class="inp" id="aiHint" type="text" autocomplete="off" placeholder="덧붙일 요청(선택) — 예) 60대 부부가 듣기 좋게, 따뜻한 말투로">
-          <div class="row"><button type="button" class="btn" id="aiMakeBtn" disabled>✨ 대본·장면 만들기</button></div>
-          <p class="hint" id="aiNote">🔑 API 키를 연결하면 켜집니다. 만들어진 초안은 언제든 직접 고칠 수 있습니다.</p>
-        </div>
+        <div class="aibox" data-team-only data-tk="t9"></div>
         <label class="fl" for="title">제목</label>
         <input class="inp" id="title" type="text" autocomplete="off" placeholder="예) 12월, 문을 여는 밤">
         <label class="fl" for="price">가격</label>
@@ -860,18 +917,7 @@
         <p class="hint" id="fitNote">꺼짐(기본) — 내가 정한 장면 길이를 그대로 지킵니다(10초 × 5 = 50초). 음성이 짧으면 남는 시간은 마지막 화면과 BGM이 채우고, 음성이 그 장면보다 길면 그 장면만 늘립니다.</p>
         <div class="scenelist" id="sceneList"></div>
 
-        <div class="aibox2" id="batchBox" data-team-only>
-          <div class="ah">📦 배치 생성 — 여러 편 한 번에 <span class="badge2" id="batchBadge">0편</span></div>
-          <p>주제를 <b>한 줄에 하나씩 3~5개</b> 넣고 누르면, 편마다 <b>대본·장면·이미지 프롬프트·나레이션</b>을 따로 만들어 그 팀의 프로젝트로 저장합니다. 지금 고른 길이(<b id="batchModeName">숏폼 50초</b>)로 만듭니다.</p>
-          <textarea class="inp" id="batchTopics" rows="4" placeholder="예)&#10;겨울 광안리 야경 산책&#10;12월 수영구 복지 소식&#10;겨울철 전기요금 아끼는 법"></textarea>
-          <div class="swrow"><span>성우 음성까지 만들기 <small style="color:#5B6A82;font-weight:700">(타입캐스트 크레딧 사용)</small></span><label class="switch"><input type="checkbox" id="swBatchVoice" aria-label="배치에서 성우 음성까지 만들기"><span class="tr"></span><span class="kn"></span></label></div>
-          <div class="row"><button type="button" class="btn primary" id="batchRunBtn">📦 배치 생성 시작</button></div>
-          <div class="prog" id="batchProg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-          <p class="hint" id="batchNote">진행은 <b>1/3 만드는 중…</b>처럼 보여 줍니다. 실패한 편은 <b>다시 만들기</b>로 그 편만 retry합니다.</p>
-          <ul class="batchlist" id="batchList"></ul>
-          <div class="row"><button type="button" class="btn sm gold" id="batchHubBtn" hidden>[내부상황판]에 한 번에 기록</button></div>
-          <p class="hint" id="batchHubNote" hidden></p>
-        </div>
+        <div class="aibox2" id="batchBox" data-team-only data-tk="t10"></div>
       </section>
 
       <!-- 2 이미지 -->
@@ -879,16 +925,16 @@
         <div class="phead"><span class="badge gold">2단계</span><h2 id="ph2">이미지</h2></div>
         <p class="pdesc">장면별로 <b>내 사진</b>을 올리거나 <b>드라이브에서 가져오거나</b>, 사진이 없는 장면은 프로젝트 배색에 맞춘 <b>무드 카드</b>가 자동으로 깔립니다. 사진 안에는 글자를 넣지 않습니다(한글 왜곡 방지).</p>
         <div class="presetbox" id="presetBox">
-          <div class="ah">🎨 기본 배경 4종<span class="badge2" id="presetBadge" data-pub="외부 연결 없이 바로">내장 · 네트워크 0</span></div>
+          <div class="ah">🎨 기본 배경 4종<span class="badge2" id="presetBadge" data-pub="외부 연결 없이 바로" data-tk="p5">외부 연결 없이 바로</span></div>
           <p>외부 연결 없이 바로 깔리는 <b>기본 배경 4종</b>입니다. 카드를 누르면 <b>지금 고른 장면</b>에 바로 들어가고, 아래 버튼은 장면 전체에 고루 깝니다. 사진을 올리면 그 장면은 사진이 우선입니다.</p>
           <div class="presetgrid" id="presetGrid"></div>
           <div class="row"><button type="button" class="btn sm" id="presetAllBtn">4종을 전 장면에 고루 깔기</button></div>
           <p class="hint" id="presetNote">무드 카드는 배색만 바꾸고, 기본 배경은 바다·실내·뉴스룸처럼 <b>장면의 그림</b>을 그립니다. 둘 다 사진이 없는 장면에만 쓰입니다.</p>
         </div>
         <div class="drivebox" id="driveBox">
-          <div class="dh"><b data-pub="📁 내 Google 드라이브에서 가져오기">📁 팀 드라이브 [내부계정] · 4팀 보관실</b><span class="badge2" id="driveBadge">미연결</span></div>
-          <p data-pub="장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.">장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>팀 드라이브([내부계정])</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
-          <p class="dnote" data-pub="사진을 고를 때만 로그인하고, <b>읽기 전용</b>으로 <b>내가 열 수 있는 사진만</b> 가져옵니다. 로그인 정보는 저장하지 않으며 1시간 뒤 만료됩니다.">팀 드라이브는 <b>[내부계정]</b> 고정 계정이고, 팀별 보관실은 [팀보관실A] · [팀보관실B] · [팀보관실C] · [팀보관실D]입니다. 사진을 고를 때만 로그인하며 <b>로그인한 계정이 열 수 있는 것만</b> 가져옵니다(다른 사람 드라이브를 몰래 보지 않습니다). 로그인 토큰은 이 화면 메모리에만 있고 저장되지 않으며 1시간 뒤 만료됩니다.</p>
+          <div class="dh"><b data-pub="📁 내 Google 드라이브에서 가져오기" data-tk="p6">📁 내 Google 드라이브에서 가져오기</b><span class="badge2" id="driveBadge">미연결</span></div>
+          <p data-pub="장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다." data-tk="p7">장면마다 <b>드라이브에서 가져오기</b>를 누르면 <b>내 Google 드라이브</b>의 JPG·PNG·WebP 사진을 골라 그 장면에 바로 넣습니다. 한 번에 <b>최대 5장</b>까지 고를 수 있고, 누른 장면부터 차례대로 채워집니다.</p>
+          <p class="dnote" data-pub="사진을 고를 때만 로그인하고, <b>읽기 전용</b>으로 <b>내가 열 수 있는 사진만</b> 가져옵니다. 로그인 정보는 저장하지 않으며 1시간 뒤 만료됩니다." data-tk="p8">사진을 고를 때만 로그인하고, <b>읽기 전용</b>으로 <b>내가 열 수 있는 사진만</b> 가져옵니다. 로그인 정보는 저장하지 않으며 1시간 뒤 만료됩니다.</p>
           <p class="dstat" id="driveStatus" role="status" aria-live="polite" hidden></p>
           <p class="dhint" id="driveHint" hidden></p>
         </div>
@@ -900,7 +946,7 @@
           <div class="swrow"><span>이미지 안에 한글 글자 넣지 않기(왜곡 방지)</span><label class="switch"><input type="checkbox" id="swAiNoText" checked aria-label="이미지 안에 한글 글자 넣지 않기"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>같은 프로젝트 안에서 색감·캐릭터 일관성 유지</span><label class="switch"><input type="checkbox" id="swAiConsist" checked aria-label="같은 프로젝트 안에서 색감·캐릭터 일관성 유지"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="costline"><span>AI 이미지 1장</span><b>약 $0.0336 / 장</b><span id="aiImgCost">5장면 약 $0.168</span></div>
-          <p class="envline" data-team-only>키는 서버 환경변수 <b>GEMINI_API_KEY</b> 에만 — 브라우저 HTML·JS 노출 0건</p>
+          <p class="envline" data-team-only data-tk="t11"></p>
           <p class="aiwarn" id="aiImgNote" hidden></p>
         </div>
         <div class="notebox gray">
@@ -908,7 +954,7 @@
           <b>제미나이(Gemini) 앱</b>이나 나노바나나 같은 이미지 생성 도구에서 장면마다 한 장씩 만들어 <b>사진 올리기</b>로 넣거나,
           <b>드라이브에서 가져오기</b>로 이미 만들어 둔 사진을 그대로 골라 넣으면 됩니다.
           각 장면의 <b>사진 생성 프롬프트</b>를 펼쳐 그대로 복사해 쓰세요. 사진이 없는 장면은 무드 카드로도 충분합니다.
-          <span data-pub="AI 이미지는 <b>유료 플랜</b>에서 열립니다 — 지금은 생성된 것처럼 꾸미지 않습니다.">(이미지 생성 API는 다음 단계에서 붙입니다 — 지금은 생성된 것처럼 꾸미지 않습니다.)</span>
+          <span data-pub="AI 이미지는 <b>유료 플랜</b>에서 열립니다 — 지금은 생성된 것처럼 꾸미지 않습니다." data-tk="p9">AI 이미지는 <b>유료 플랜</b>에서 열립니다 — 지금은 생성된 것처럼 꾸미지 않습니다.</span>
         </div>
       </section>
 
@@ -916,7 +962,7 @@
       <section data-panel="3" id="panel3" aria-labelledby="ph3" hidden>
         <div class="phead"><span class="badge gold">3단계</span><h2 id="ph3">영상</h2></div>
         <p class="pdesc">사진에 천천히 확대·이동하는 카메라 모션(<b>Ken Burns</b>)을 넣습니다. 이건 무료이고, 장면마다 다르게 고를 수 있습니다.</p>
-        <p class="aivoff top" id="aiVidOff" data-pub="🎬 지금은 <b>기본 카메라 모션(무료)</b>이 전 장면에 들어갑니다. 사진이 천천히 확대·이동하고, 추가 비용은 없습니다.">💳 AI 영상 API 는 아직 <b>서버·결제에 연결되지 않았습니다.</b> 버튼을 눌러도 <b>요청을 보내지 않고</b> 안내만 띄우며, 장면은 지금처럼 <b>Ken Burns 무료 모션</b>으로 움직입니다.</p>
+        <p class="aivoff top" id="aiVidOff" data-pub="🎬 지금은 <b>기본 카메라 모션(무료)</b>이 전 장면에 들어갑니다. 사진이 천천히 확대·이동하고, 추가 비용은 없습니다." data-tk="p10">🎬 지금은 <b>기본 카메라 모션(무료)</b>이 전 장면에 들어갑니다. 사진이 천천히 확대·이동하고, 추가 비용은 없습니다.</p>
         <label class="fl">비율</label>
         <div class="seg" id="ratioSeg" role="group" aria-label="영상 비율">
           <button type="button" data-ratio="9:16" class="on" aria-pressed="true">9:16<small>1080×1920</small></button>
@@ -926,13 +972,32 @@
         <label class="fl">장면별 카메라 모션 <span class="cnt" id="motionTotal">총 50초</span></label>
         <div id="motionList"></div>
         <div class="notebox mint" id="motionNote"><b>미리보기 50초</b><br>가운데 <b>▶ 재생</b>을 누르면 5장면이 50초로 이어서 재생됩니다. 비율을 바꾸면 미리보기 캔버스도 바로 바뀝니다.</div>
-        <div class="notebox gray" data-pub="<b>AI 영상은 포인트 장면 1~2개만</b><br>전 장면을 AI 영상으로 만들면 비용이 커집니다. 유료 플랜에서 <b>1~2개 포인트 장면만</b> AI 영상으로 바꾸고, 나머지는 무료 카메라 모션으로 두는 것을 권합니다."><b>AI 이미지→영상은 2단계(v2.0)에서 켰습니다</b><br>장면마다 <b>AI 영상으로 만들기</b>를 눌러 <b>1~2개 포인트 장면만</b> AI 영상으로 바꿉니다. 나머지 장면은 지금처럼 무료 카메라 모션(Ken Burns)이 들어갑니다.</div>
+        <div class="legobox" id="legoBox">
+          <div class="lh">🧱 레고 블록 조립 <span class="badge2" id="legoBadge">0 블록</span></div>
+          <p class="hint" id="legoNote">부품 창고의 컷을 불러오면 장면이 <b>블록</b>이 됩니다. 블록마다 <b>3~5초 구간</b>만 남기고, <b>원음을 끄거나 BGM과 섞고</b>, 순서를 바꿔 <b>40~60초</b> 한 편으로 붙입니다. 사진 장면과 영상 블록을 섞어도 됩니다.</p>
+          <div class="row">
+            <button type="button" class="btn sm gold" id="legoPartsBtn" data-team-only>🎬 부품 창고에서 컷 가져오기</button>
+            <button type="button" class="btn sm" id="legoMineBtn">📁 내 드라이브 동영상</button>
+            <button type="button" class="btn sm ghost" id="legoAddBtn">＋ 빈 블록 추가</button>
+          </div>
+          <div class="legototal"><span>총 <b id="legoTotal">0초</b></span><span class="lbar"><i id="legoBar"></i></span><span id="legoFit">40~60초</span></div>
+          <div class="legolist" id="legoList"></div>
+          <div class="legobin" id="legoBin" hidden>
+            <div class="bh">가져온 부품 — 아직 놓지 않음</div>
+            <div id="legoBinList"></div>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <button type="button" class="btn sm ghost" id="legoSplitBtn">1단계 대본을 블록 순서에 맞추기</button>
+          </div>
+          <p class="hint" id="legoNote2">자막·성우 나레이션은 지금처럼 1·4단계에서 만들고, 블록 순서와 길이만 여기서 맞추면 <b>자막(SRT)·성우 음성·BGM</b>이 그대로 따라옵니다.</p>
+        </div>
+        <div class="notebox gray" data-pub="<b>AI 영상은 포인트 장면 1~2개만</b><br>전 장면을 AI 영상으로 만들면 비용이 커집니다. 유료 플랜에서 <b>1~2개 포인트 장면만</b> AI 영상으로 바꾸고, 나머지는 무료 카메라 모션으로 두는 것을 권합니다." data-tk="p11"><b>AI 영상은 포인트 장면 1~2개만</b><br>전 장면을 AI 영상으로 만들면 비용이 커집니다. 유료 플랜에서 <b>1~2개 포인트 장면만</b> AI 영상으로 바꾸고, 나머지는 무료 카메라 모션으로 두는 것을 권합니다.</div>
         <div class="aibox2" id="aiVideoBox">
           <div class="ah">🎞️ AI 이미지→영상 (포인트 장면 1~2개) <span class="badge2" id="aiVidBadge">0 / 2 지정</span></div>
           <p>장면 아래 <b>AI 영상으로 만들기</b>를 누르면 그 장면만 AI 영상으로 바뀝니다. <b>60초를 전부 AI 영상으로 만들지 않습니다</b>(비쌉니다). 세 번째 장면을 고르면 1~2개 제한을 안내합니다.</p>
           <div class="costline"><span>1순위 Pika</span><b>720p $0.04/초 · 1080p $0.06/초</b></div>
           <div class="costline"><span>2순위 Kling</span><b>$0.11~$0.17/초</b><span class="badge2">나중에 켜짐</span></div>
-          <p class="envline" data-pub="초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 키웁니다">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 업스케일합니다 · AI 영상 API 키는 서버에만</p>
+          <p class="envline" data-pub="초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 키웁니다" data-tk="p12">초안은 <b>480p</b>, 최종 저장 때 <b>1080p</b>로 키웁니다</p>
           <p class="costline" id="aiVidCost">지정 0장면 — 지금 $0.00</p>
           <p class="aiwarn" id="aiVidNote" hidden></p>
         </div>
@@ -973,10 +1038,10 @@
           </div>
         </div>
         <div class="atbox">
-          <div class="at-head"><b data-pub="🗣️ 성우 음성 (실제 목소리)">🗣️ 타입캐스트 성우 (실제 음성)</b><span class="at-meta" id="tcState">서버 연결 확인 중…</span></div>
+          <div class="at-head"><b data-pub="🗣️ 성우 음성 (실제 목소리)" data-tk="p13">🗣️ 성우 음성 (실제 목소리)</b><span class="at-meta" id="tcState">서버 연결 확인 중…</span></div>
           <div class="row">
             <button type="button" class="btn sm" id="tcLoadBtn">보이스 목록 불러오기</button>
-            <button type="button" class="btn sm ghost" id="tcKeyBtn" data-pub="🔌 연결 상태 확인">🔌 서버 연결 확인</button>
+            <button type="button" class="btn sm ghost" id="tcKeyBtn" data-pub="🔌 연결 상태 확인" data-tk="p14">🔌 연결 상태 확인</button>
           </div>
           <div class="chips" id="tcFilter" role="group" aria-label="보이스 용도 필터" style="margin-top:8px">
             <button type="button" class="chip on" data-vf="all" aria-pressed="true">전체</button>
@@ -993,7 +1058,7 @@
           </div>
           <label class="fl" for="tcVoice">목소리 <span class="cnt" id="tcVoiceCnt">목록 대기</span></label>
           <select class="inp" id="tcVoice"><option value="">목록을 불러오면 여기에 보이스가 나옵니다</option></select>
-          <p class="vmeta" id="tcVoiceMeta" data-pub="보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 다양한 성우 목소리가 모두 한국어를 읽습니다.">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 타입캐스트 보이스 642명은 모두 한국어를 읽습니다.</p>
+          <p class="vmeta" id="tcVoiceMeta" data-pub="보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 다양한 성우 목소리가 모두 한국어를 읽습니다." data-tk="p15">보이스를 고르면 성별·연령·용도가 나오고 샘플을 들을 수 있습니다. 다양한 성우 목소리가 모두 한국어를 읽습니다.</p>
           <div class="vrow"><button type="button" class="btn sm ghost" id="tcSample" disabled>▶ 샘플 듣기</button></div>
           <div class="row">
             <div style="flex:1 1 150px">
@@ -1016,9 +1081,9 @@
           </div>
           <label class="fl" for="tcSpeed">속도 <span class="cnt" id="tcSpeedOut">1.00배</span></label>
           <input id="tcSpeed" type="range" min="0.8" max="1.3" step="0.05" value="1">
-          <div class="credit"><span data-pub="예상 분량">예상 크레딧</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
-          <div class="credit" data-team-only><span>남은 크레딧</span><b id="tcRemain">불러오는 중…</b><span id="tcRemainNote">이 기기에서 보낸 글자 기준 · 서버 Lite 월 200,000 크레딧</span></div>
-          <div class="credit" data-team-only><span>팀 사용량</span><b id="tcTeamUse">이번 달 타입캐스트 0자 사용 · 남은 약 50,000 크레딧</b><span id="tcTeamNote">[A팀] · 팀 월 한도 50,000 크레딧</span></div>
+          <div class="credit"><span data-pub="예상 분량" data-tk="p16">예상 분량</span><b id="tcCredit">0자 ≈ 0 크레딧</b><span id="tcCreditNote">장면 나레이션 글자 수 기준</span></div>
+          <div class="credit" data-team-only data-tk="t12"></div>
+          <div class="credit" data-team-only data-tk="t13"></div>
           <p class="teamlimit" id="tcTeamLimit" hidden>이번 달 한도를 넘었습니다</p>
           <div class="row"><button type="button" class="btn primary" id="tcMakeBtn" disabled>🎙️ 성우 음성 만들기</button></div>
           <div class="row"><button type="button" class="btn sm ghost" id="tcMp3Btn" disabled>⬇ MP3로 받기 (나레이션 한 파일)</button></div>
@@ -1034,24 +1099,19 @@
             <div class="row"><button type="button" class="btn sm gold" id="tcFitBtn">음성 길이에 맞춰 장면 줄이기</button></div>
             <p class="hintline" id="tcFitHint">음성 길이에 맞춰 장면을 다시 배분합니다 — 나레이션이 있는 장면은 그 말이 잘리지 않을 만큼만 남기고, 없는 장면은 짧게 줄입니다.</p>
           </div>
-          <p class="hint" id="tcNote" data-pub="장면마다 나레이션을 <b>표준 한국어 성우 음성</b>으로 만들어 오디오에 넣고, <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 줍니다. 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 배분됩니다. 만든 음성은 <b>상업적 이용이 가능한 플랜</b>으로 만들어집니다(무료 범위 음성은 출처 표기가 필요합니다)."><b>체험 범위 안에서는 0원, 월 15,000자까지 무료</b> — 타입캐스트 무료 범위 기준(글자당 1크레딧).
-          키는 <b>서버(Google Apps Script)에만</b> 있어 기기마다 키를 넣을 필요가 없습니다.
-          이 화면은 서버의 <b>Lite 구독(월 200,000 크레딧)</b>으로 동작하며, 만든 글자 수만큼 크레딧이 차감됩니다.
-          장면마다 나레이션을 실제 성우 음성으로 만들어 <b>오디오 믹서(성우 트랙)</b>에 넣고,
-          <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 주고, 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 다시 배분합니다.
-          Lite(유료) 구독 음성이라 <b>상업적 이용이 가능</b>합니다(무료 범위 음성은 출처 표기가 필요합니다).</p>
+          <p class="hint" id="tcNote" data-pub="장면마다 나레이션을 <b>표준 한국어 성우 음성</b>으로 만들어 오디오에 넣고, <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 줍니다. 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 배분됩니다. 만든 음성은 <b>상업적 이용이 가능한 플랜</b>으로 만들어집니다(무료 범위 음성은 출처 표기가 필요합니다)." data-tk="p17">장면마다 나레이션을 <b>표준 한국어 성우 음성</b>으로 만들어 오디오에 넣고, <b>SRT 자막</b>을 실제 음성 길이에 맞춰 다시 만들어 줍니다. 1단계의 <b>장면 길이 자동 맞춤</b>을 켜면 장면 길이도 음성에 맞춰 배분됩니다. 만든 음성은 <b>상업적 이용이 가능한 플랜</b>으로 만들어집니다(무료 범위 음성은 출처 표기가 필요합니다).</p>
         </div>
       </section>
 
       <!-- 5 음악 -->
       <section data-panel="5" id="panel5" aria-labelledby="ph5" hidden>
         <div class="phead"><span class="badge gold">5단계</span><h2 id="ph5">음악</h2></div>
-        <p class="pdesc" data-pub="배경음악(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 작아지고(오디오 자동 균형), 마지막 1초는 부드럽게 줄어듭니다.">BGM(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 줄어들고(<b>덕킹</b>), 마지막 1초는 페이드아웃합니다.</p>
+        <p class="pdesc" data-pub="배경음악(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 작아지고(오디오 자동 균형), 마지막 1초는 부드럽게 줄어듭니다." data-tk="p18">배경음악(MP3·WAV)을 올리면 성우가 나올 때 음악이 자동으로 작아지고(오디오 자동 균형), 마지막 1초는 부드럽게 줄어듭니다.</p>
         <div class="bgmkit" id="bgmKit">
-          <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge" data-pub="외부 음원 없이">내장 생성 · CDN 0</span></div>
-          <p data-pub="외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다. <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 배경음악이 있으면 그 자리를 바꿉니다.">외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다(Web Audio). <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 BGM 이 있으면 그 자리를 바꿉니다.</p>
+          <div class="ah">🎧 기본 BGM 3종<span class="badge2" id="bgmKitBadge" data-pub="외부 음원 없이" data-tk="p19">외부 음원 없이</span></div>
+          <p data-pub="외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다. <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 배경음악이 있으면 그 자리를 바꿉니다." data-tk="p20">외부 음원을 내려받지 않고 <b>이 브라우저에서 그 자리에서</b> 만듭니다. <b>적용</b>을 누르면 배경음악으로 들어가고, <b>미리듣기</b>는 5초만 들려 줍니다. 지금 올린 배경음악이 있으면 그 자리를 바꿉니다.</p>
           <div class="bgmgrid" id="bgmGrid"></div>
-          <p class="hint" id="bgmKitNote" data-pub="만들어진 음악도 올린 파일과 똑같이 자동 음량 조절·마무리 페이드·영상 녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.">만들어진 음악도 올린 파일과 똑같이 덕킹·페이드아웃·녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
+          <p class="hint" id="bgmKitNote" data-pub="만들어진 음악도 올린 파일과 똑같이 자동 음량 조절·마무리 페이드·영상 녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다." data-tk="p21">만들어진 음악도 올린 파일과 똑같이 자동 음량 조절·마무리 페이드·영상 녹화에 들어갑니다. 마음에 안 들면 다른 것을 누르면 바로 바뀝니다.</p>
         </div>
         <div class="atbox">
           <div class="at-head"><b>🎵 배경음악</b><span class="at-meta" id="bgmMeta">파일 없음</span></div>
@@ -1063,18 +1123,18 @@
           </div>
           <div class="shead2"><label for="bgmVol">배경음악 음량</label><output id="bgmVolOut" for="bgmVol">35%</output></div>
           <input id="bgmVol" type="range" min="0" max="100" step="1" value="35">
-          <div class="swrow"><span data-pub="성우 나올 때 음악 줄이기(자동 음량 조절)">성우 나올 때 음악 줄이기(덕킹)</span><label class="switch"><input type="checkbox" id="swDuck" checked aria-label="성우 나올 때 음악 줄이기"><span class="tr"></span><span class="kn"></span></label></div>
+          <div class="swrow"><span data-pub="성우 나올 때 음악 줄이기(자동 음량 조절)" data-tk="p22">성우 나올 때 음악 줄이기(자동 음량 조절)</span><label class="switch"><input type="checkbox" id="swDuck" checked aria-label="성우 나올 때 음악 줄이기"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>마지막 1초 페이드아웃</span><label class="switch"><input type="checkbox" id="swFade" checked aria-label="마지막 1초 페이드아웃"><span class="tr"></span><span class="kn"></span></label></div>
           <div class="swrow"><span>미리보기 소리 켜기/끄기</span><label class="switch"><input type="checkbox" id="swMonitor" checked aria-label="미리보기 소리"><span class="tr"></span><span class="kn"></span></label></div>
           <p class="hint" id="audioStatus">소리는 <b>이 기기 안에서</b> 섞입니다 — 서버로 올라가지 않습니다. 미리보기 소리를 꺼도 <b>녹화 파일에는 소리가 들어갑니다</b>.</p>
         </div>
-        <div class="notebox mint" data-pub="<b>자동 배경음 조절</b><br>성우와 배경음악을 따로 받아 섞고, 성우가 나올 때만 배경음이 자동으로 작아집니다. 마지막 1초는 부드럽게 줄어듭니다."><b>4호 v2.4.3 검증본 그대로</b><br>성우·BGM을 따로 받아 믹싱하고, 덕킹은 성우 소리를 실제로 재어(RMS) 나올 때만 35%로 낮춥니다.</div>
+        <div class="notebox mint" data-pub="<b>자동 배경음 조절</b><br>성우와 배경음악을 따로 받아 섞고, 성우가 나올 때만 배경음이 자동으로 작아집니다. 마지막 1초는 부드럽게 줄어듭니다." data-tk="p23"><b>자동 배경음 조절</b><br>성우와 배경음악을 따로 받아 섞고, 성우가 나올 때만 배경음이 자동으로 작아집니다. 마지막 1초는 부드럽게 줄어듭니다.</div>
       </section>
 
       <!-- 6 완성 -->
       <section data-panel="6" id="panel6" aria-labelledby="ph6" hidden>
         <div class="phead"><span class="badge gold">6단계</span><h2 id="ph6">완성 · 업스케일</h2></div>
-        <p class="pdesc" data-pub="<b>9종 자막 스타일</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>으로 먼저 확인한 뒤 <b>1080p 고화질</b>로 저장합니다.">4호의 <b>9종 글자 모양</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>과 <b>1080p 업스케일</b>로 나눠 저장합니다.</p>
+        <p class="pdesc" data-pub="<b>9종 자막 스타일</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>으로 먼저 확인한 뒤 <b>1080p 고화질</b>로 저장합니다." data-tk="p24"><b>9종 자막 스타일</b>과 세이프존을 그대로 쓰고, <b>480p 초안</b>으로 먼저 확인한 뒤 <b>1080p 고화질</b>로 저장합니다.</p>
         <label class="fl">글자 모양 9종 <span class="cnt" id="shapeName">아치형</span></label>
         <div class="shapegrid" id="shapeSeg" role="group" aria-label="글자 모양 9종"></div>
         <div class="shead2"><label for="shapeStrength">모양 세기</label><output id="shapeStrengthOut" for="shapeStrength">80%</output></div>
@@ -1102,7 +1162,7 @@
         <!-- v3.1 — 480p 초안 저장 뒤 무료 업스케일 연계 동선 -->
         <div class="upcard" id="upCard" role="status" aria-live="polite">
           <div class="uh">🔍 480p 초안 저장됨 — 이제 무료 업스케일<span class="badge2" id="upCardBadge">초안 검수용</span></div>
-          <p data-pub="<b>480p 초안으로 먼저 확인하고, 1080p 고화질로 저장하세요.</b> 초안으로 장면·자막·소리를 먼저 보고, 마음에 들 때만 1080p로 한 번 더 저장하면 시간과 비용이 줄어듭니다."><b>토큰·크레딧을 아끼는 순서</b>입니다: 초안(480p)으로 장면·자막·소리를 먼저 확인하고, 마음에 들 때만 1080p로 한 번 더 저장하세요. 같은 렌더를 두 번 하지 않아 시간과 비용이 줄어듭니다.</p>
+          <p data-pub="<b>480p 초안으로 먼저 확인하고, 1080p 고화질로 저장하세요.</b> 초안으로 장면·자막·소리를 먼저 보고, 마음에 들 때만 1080p로 한 번 더 저장하면 시간과 비용이 줄어듭니다." data-tk="p25"><b>480p 초안으로 먼저 확인하고, 1080p 고화질로 저장하세요.</b> 초안으로 장면·자막·소리를 먼저 보고, 마음에 들 때만 1080p로 한 번 더 저장하면 시간과 비용이 줄어듭니다.</p>
           <p>이 브라우저에서 바로 <b>1080p로 다시 녹화</b>하거나, 외부 무료 업스케일러에 초안 파일을 올려 키우는 방법도 있습니다.</p>
           <div class="row">
             <button type="button" class="btn sm primary" id="upCardFinalBtn">🎬 1080p 내장 업스케일로 저장</button>
@@ -1113,8 +1173,8 @@
 
         <!-- v3.1 — 원스톱 마무리 카드: 썸네일 16:9/9:16 + 최종 영상 확인 + 배포 패키지 -->
         <div class="finishbox" id="finishBox">
-          <h3><span data-pub="🚀 원스톱 마무리 — 드라이브 저장 · 5개국어 배포 문안">🚀 원스톱 마무리 — 드라이브 저장 · 배포 문안</span><span class="badge2" id="finBadge">저장 준비</span></h3>
-          <p data-pub="썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>내 Google 드라이브</b>에 올린 뒤, 채널 문안을 <b>한 번에 복사</b>해 끝냅니다.">썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>팀 보관실</b>에 올린 뒤, 유튜브·블로그 문안을 <b>한 번에 복사</b>해 끝냅니다.</p>
+          <h3><span data-pub="🚀 원스톱 마무리 — 드라이브 저장 · 5개국어 배포 문안" data-tk="p26">🚀 원스톱 마무리 — 드라이브 저장 · 5개국어 배포 문안</span><span class="badge2" id="finBadge">저장 준비</span></h3>
+          <p data-pub="썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>내 Google 드라이브</b>에 올린 뒤, 채널 문안을 <b>한 번에 복사</b>해 끝냅니다." data-tk="p27">썸네일 <b>16:9·9:16</b>을 눈으로 확인하고, 저장한 영상·자막·포스터를 <b>내 Google 드라이브</b>에 올린 뒤, 채널 문안을 <b>한 번에 복사</b>해 끝냅니다.</p>
           <div class="thumbs">
             <div class="thcell"><span>16:9 썸네일 (유튜브·블로그)</span><canvas id="finThumb169" width="480" height="270" aria-label="16:9 썸네일 미리보기"></canvas></div>
             <div class="thcell"><span>9:16 썸네일 (쇼츠·릴스)</span><canvas id="finThumb916" width="270" height="480" aria-label="9:16 썸네일 미리보기"></canvas></div>
@@ -1125,13 +1185,13 @@
           </div>
           <label class="fl" for="drvWhere">올릴 곳</label>
           <select class="inp" id="drvWhere">
-            <option value="team" data-team-only>팀 보관실 (지금 팀 폴더)</option>
-            <option value="root" data-pub="내 Google 드라이브">내 드라이브 루트</option>
+            <option value="team" data-team-only data-tk="t14"></option>
+            <option value="root" data-pub="내 Google 드라이브" data-tk="p28">내 Google 드라이브</option>
           </select>
-          <p class="hint" id="drvWhereNote" data-pub="영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다.">[B팀] → [팀보관실B] · [A팀] → [팀보관실A] · [C팀] → [팀보관실C] · [D팀] → [팀보관실D]</p>
+          <p class="hint" id="drvWhereNote" data-pub="영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다." data-tk="p29">영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다.</p>
           <div class="drvrow">
             <button type="button" class="btn sm gold" id="drvConnectBtn">🔗 구글 드라이브 연결하기</button>
-            <button type="button" class="btn sm" id="drvUploadBtn" data-pub="☁ 드라이브에 저장">☁ 드라이브에 올리기 (영상·SRT·포스터)</button>
+            <button type="button" class="btn sm" id="drvUploadBtn" data-pub="☁ 드라이브에 저장" data-tk="p30">☁ 드라이브에 저장</button>
           </div>
           <p class="drvstat" id="drvStat" role="status" aria-live="polite" hidden></p>
           <ul class="drvlist" id="drvList"></ul>
@@ -1166,7 +1226,7 @@
             <div class="swrow"><span>금액·날짜·숫자 <b>2회 이상 대조</b> 완료</span><label class="switch"><input type="checkbox" id="swVerified" aria-label="금액 날짜 숫자 2회 이상 대조 완료"><span class="tr"></span><span class="kn"></span></label></div>
             <div class="swrow"><span>공공누리 제4유형(변경금지) 자료 포함</span><label class="switch"><input type="checkbox" id="swPublicNuri" aria-label="공공누리 제4유형 자료 포함"><span class="tr"></span><span class="kn"></span></label></div>
             <div class="swrow"><span>제휴(쿠팡·네이버) 링크 사용</span><label class="switch"><input type="checkbox" id="swAffiliate" aria-label="제휴 링크 사용"><span class="tr"></span><span class="kn"></span></label></div>
-            <div class="swrow" data-team-only><span>UTM 파라미터 붙이기(내부용 · 대외 기본 꺼짐)</span><label class="switch"><input type="checkbox" id="swUtm" aria-label="UTM 파라미터 붙이기"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow" data-team-only data-tk="t15"></div>
             <p class="hint" id="affNote">공공누리 제4유형을 켜면 제휴 링크는 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.</p>
 
             <p class="fl">검증 5항목 <span class="cnt" id="pkgCheckCnt">0 / 5</span></p>
@@ -1201,23 +1261,13 @@
             </ul>
           </div>
         </div>
-        <div class="hubbox" data-team-only>
-          <h3>[내부상황판]에 기록하기</h3>
-          <p>제목·날짜·길이·썸네일·장면 정보를 <a href="https://[내부상황판URL]/" target="_blank" rel="noopener">상황판(/hub/)</a>의 기록 형식 그대로 보냅니다. 상황판 파일은 건드리지 않고 기록만 넘깁니다. 지금 팀(<b id="hubTeamName">[A팀]</b>) 이름이 함께 붙어 상황판에서 <b>팀별로 골라 볼 수</b> 있습니다.</p>
-          <div class="thumbpw"><img id="hubThumb" alt="이번 편 썸네일" width="90" height="160"><span id="hubThumbMeta">썸네일은 6단계에서 만듭니다.</span></div>
-          <div class="row">
-            <button type="button" class="btn sm gold" id="hubSendBtn">[내부상황판]에 기록하기</button>
-            <button type="button" class="btn sm ghost" id="hubCopyBtn">요약 JSON 복사</button>
-          </div>
-          <p class="hubstat" id="hubStat">아직 보내지 않았습니다. 누르면 새 탭에서 상황판이 열리고, 상황판 <b>실행 감사 로그</b>에 이번 편이 남습니다.</p>
-          <ul class="loglist" id="logList"></ul>
-        </div>
+        <div class="hubbox" data-team-only data-tk="t16"></div>
 
         <div class="projbox" id="projBox">
           <h3>프로젝트 자동 저장 <span class="badge2" id="projBadge">저장 준비</span></h3>
-          <p class="teamscope" id="projTeamNote" data-team-only>현재 팀: <b id="projTeamName">[A팀]</b> · 보관실(<code id="projTeamStore">[팀보관실A]</code>) · 프로젝트 <b id="projTeamCount">0</b>개</p>
+          <p class="teamscope" id="projTeamNote" data-team-only data-tk="t17"></p>
           <p>대본·이미지·성우 음성·BGM·장면 길이·AI 영상 지정을 프로젝트 한 묶음으로 저장합니다. 이름은 <b>주제 + 날짜</b>입니다.</p>
-          <p class="teamstore" id="projStoreNote" data-pub="작업본은 <b>이 기기(브라우저)</b>에 자동 저장됩니다. 완성본(480p·1080p·포스터)은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다.">이 프로젝트의 저장 위치는 <b>구글 드라이브([내부계정])</b> 팀별 폴더입니다 — [A팀] → [팀보관실A] · [B팀] → [팀보관실B] · [C팀] → [팀보관실C] · [D팀] → [팀보관실D]. 완성본(480p·1080p·포스터)과 제작 기록은 그 팀 폴더에 저장합니다.</p>
+          <p class="teamstore" id="projStoreNote" data-pub="작업본은 <b>이 기기(브라우저)</b>에 자동 저장됩니다. 완성본(480p·1080p·포스터)은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다." data-tk="p31">작업본은 <b>이 기기(브라우저)</b>에 자동 저장됩니다. 완성본(480p·1080p·포스터)은 6단계에서 <b>내 Google 드라이브</b>에 저장할 수 있습니다.</p>
           <ul class="projlist" id="projList"></ul>
           <div class="row">
             <button type="button" class="btn sm ghost" id="projSaveNowBtn">지금 저장</button>
@@ -1231,76 +1281,18 @@
 
   <footer class="foot">
     <div class="footin">
-      <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.12">Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.2.2 · 2026.12.12</span>
-      <span class="fav" id="advFoot" data-team-only>수석자문 : "Muse AI [이름]"</span>
+      <span data-pub="Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.14" data-tk="p32">Ai KingDom 스튜디오 · all.korea24c.com · 2026.12.14</span>
+      <span class="fav" id="advFoot" data-team-only data-tk="t18"></span>
     </div>
     <div class="footin" style="margin-top:10px">
-      <span data-pub="가입 없이 바로 사용 · 사진·음성은 내 브라우저에서만 처리">가입 없이 즉시 사용 · 외부 라이브러리 0개 · 사진·소리는 이 브라우저 안에서만 처리 · 검색 비공개(robots 차단)</span>
-      <span class="flinks" data-team-only>
-        <a href="https://studio.korea24c.com/" target="_blank" rel="noopener">studio.korea24c.com 포털</a>
-        <a href="https://[내부상황판URL]/" target="_blank" rel="noopener">[내부상황판]</a>
-        <a href="https://all.korea24c.com/">all.korea24c.com</a>
-      </span>
-      <span class="flinks"><button type="button" class="pkgch" id="guideBtn" aria-haspopup="dialog" aria-controls="guideModal" data-pub="이용 안내 보기">이용 안내</button></span>
+      <span data-pub="가입 없이 바로 사용 · 사진·음성은 내 브라우저에서만 처리" data-tk="p33">가입 없이 바로 사용 · 사진·음성은 내 브라우저에서만 처리</span>
+      <span class="flinks" data-team-only data-tk="t19"></span>
+      <span class="flinks"><button type="button" class="pkgch" id="guideBtn" aria-haspopup="dialog" aria-controls="guideModal" data-pub="이용 안내 보기" data-tk="p34">이용 안내 보기</button></span>
     </div>
   </footer>
 </div>
 
-<div class="modal" id="apiModal" data-team-only role="dialog" aria-modal="true" aria-labelledby="apiTitle" hidden>
-  <div class="dialog">
-    <h3 id="apiTitle">🔑 API 키 연결 설정</h3>
-    <p class="dsub">제미나이 키는 <b>이 기기의 브라우저(localStorage)</b>에만 저장되고 서버·로그·GitHub 소스로 가지 않습니다.
-      <b>타입캐스트는 키 없이 서버 연결</b>입니다 — 아래에서 상태만 확인하면 됩니다.
-      공용 PC에서는 쓰신 뒤 <b>삭제</b>를 눌러 주세요. 브라우저 확장 프로그램이 많은 환경이라면 키 전용 브라우저 사용을 권합니다.</p>
-
-    <div class="keyrow">
-      <div class="kh"><b>타입캐스트 (성우 음성)</b><span class="badge2" id="tcBadge">확인 중</span></div>
-      <div class="kmask" id="tcKeyMask">서버 연결 확인 중…</div>
-      <div class="krow">
-        <button type="button" class="btn sm" id="tcKeyTest">연결 확인</button>
-      </div>
-      <p class="vmeta">API 키는 <b>Google Apps Script 서버의 비밀 속성(스크립트 속성)</b>에만 있습니다.
-        이 페이지 소스·브라우저·localStorage 에는 <b>없습니다</b>. 그래서 어느 기기·시크릿 창에서도 키 입력 없이 연결됩니다.
-        요금은 타입캐스트 계정(서버 계정)에서 결제됩니다.</p>
-    </div>
-
-    <div class="keyrow">
-      <div class="kh"><b>제미나이 (대본·장면)</b><span class="badge2" id="gmBadge">미연결</span></div>
-      <input class="inp" id="gmKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Google AI Studio API 키를 붙여 넣으세요">
-      <div class="kmask" id="gmKeyMask">저장된 키 없음</div>
-      <div class="krow">
-        <button type="button" class="btn sm" id="gmKeySave">저장</button>
-        <button type="button" class="btn sm ghost" id="gmKeyTest">연결 확인</button>
-        <button type="button" class="btn sm ghost" id="gmKeyDel">삭제</button>
-      </div>
-      <p class="vmeta">발급: Google AI Studio → API 키. 무료 등급 안에서만 쓰면 요금이 붙지 않습니다. 모델은 쓸 수 있는 Flash를 자동으로 고릅니다.</p>
-    </div>
-
-    <div class="keyrow">
-      <div class="kh"><b>Google Picker API 키 (선택)</b><span class="badge2" id="gpBadge">없음(선택)</span></div>
-      <input class="inp" id="gpKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="보통은 비워 두어도 됩니다 — 드라이브 창이 안 열릴 때만">
-      <div class="kmask" id="gpKeyMask">저장한 키 없음</div>
-      <div class="krow">
-        <button type="button" class="btn sm" id="gpKeySave">저장</button>
-        <button type="button" class="btn sm ghost" id="gpKeyDel">삭제</button>
-      </div>
-      <p class="vmeta">2단계 <b>드라이브에서 가져오기</b>가 “API developer key is invalid” 같은 오류를 낼 때만 넣습니다.
-        값은 이 기기의 <code>localStorage</code>(<code>google_picker_api_key</code>)에만 저장되고 소스·로그에는 남지 않습니다.
-        사이트 제한을 걸었다면 승인 출처에 <code>https://all.korea24c.com</code> 과 <code>https://docs.google.com/*</code> 를 모두 넣어야 합니다.</p>
-    </div>
-
-    <div class="notebox gray" style="margin-top:2px">
-      <b>키를 어디에 두나요?</b><br>
-      타입캐스트 키는 <b>서버(Google Apps Script 비밀 속성)</b>에만 있고 브라우저는 프록시 URL만 부릅니다 —
-      소스·localStorage·로그에 키가 한 글자도 들어가지 않습니다. 제미나이는 구글 AI Studio가 브라우저 직접 호출(CORS)을 허용해
-      <b>이 기기의 키</b>로 연결합니다. 둘 다 없으면 기존 <b>내 사진·내 성우 파일 올리기</b>는 그대로 동작합니다.
-      드라이브 사진은 <b>팀 드라이브([내부계정])</b> 기준으로 <b>로그인한 계정이 열 수 있는 것만</b> 가져오며, OAuth 토큰은 저장하지 않습니다.
-    </div>
-    <div class="dlgfoot">
-      <button type="button" class="btn primary" id="apiCloseBtn">닫기</button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="apiModal" data-team-only role="dialog" aria-modal="true" aria-labelledby="apiTitle" hidden data-tk="t20"></div>
 
 <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
   <div class="dialog">
@@ -1336,7 +1328,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.2.2";
+  var VERSION = "3.3";
   /* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부 작업실) */
   var MODE = (document.documentElement.getAttribute("data-mode") === "internal") ? "internal" : "public";
   var IS_TEAM = MODE === "internal";
@@ -1365,7 +1357,8 @@
               safe:{ l:.06, r:.10, t:.10, b:.12 } }
   };
   /* v3.0 — 3단계: 4팀 공용 · 길이 · 팀별 사용량 */
-  var TEAMS = { A:"[A팀]", B:"[B팀]", C:"[C팀]", D:"[D팀]" };
+  /* v3.3 — 팀 이름은 내부 금고에서 채운다. 대외 소스에는 팀 구조가 없다(공개 모드는 이름 없이 A·B·C·D). */
+  var TEAMS = { A:"A", B:"B", C:"C", D:"D" };
   var TEAM_ORDER = ["A", "B", "C", "D"];
   var TEAM_LIMIT = 50000;              /* 팀별 월 타입캐스트 한도 — 서버 Lite 월 200,000 ÷ 4팀 */
   var SCENES_SHORT = 5, SCENES_LONG = 11;
@@ -1431,92 +1424,8 @@
     "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고, 오늘 하루만 특별한 가격으로 오래 기다리겠습니다."
   ].join("\n");
   /* v3.0.1 — 새 브라우저에서도 팀을 바꾸면 바로 다른 팀 자료가 보이도록, 팀마다 다른 이름·예시 대본으로 시작한다 */
-  var TEAM_STARTERS = {
-    A: {
-      short: {
-        topic: "[[A팀]] 12월 매장 홍보 (예시)",
-        script: DEFAULT_TEXT.script,
-        title: DEFAULT_TEXT.title, price: DEFAULT_TEXT.price, tagline: DEFAULT_TEXT.tagline
-      },
-      long: {
-        topic: "[[A팀]] 12월 광안리 겨울 홍보 (예시)",
-        script: LONG_SAMPLE,
-        title: "12월 광안리, 촛불 하나의 밤", price: "작은 촛불 9,900원부터", tagline: "겨울 바다 끝, 따뜻한 촛불 하나"
-      }
-    },
-    B: {
-      short: {
-        topic: "[[B팀]] 12월 수영구 복지 사업 기획 (예시)",
-        title: "12월, 수영구 어르신 곁으로", price: "참가비 무료", tagline: "동네에서 만나는 작은 복지",
-        script: "12월 한 달, 수영구 곳곳에서 어르신을 위한 작은 프로그램이 시작됩니다.\n[B팀]은 지난달 현장에서 들은 의견을 모아 꼭 필요한 세 가지를 골랐습니다.\n찾아가는 건강 상담, 겨울 나기 물품 지원, 그리고 작은 배움 교실입니다.\n신청은 각 동 주민센터에서 받고, 인원이 차면 다음 달 일정으로 넘어갑니다.\n자세한 날짜와 장소는 수영구 누리집 공지에서 확인하실 수 있습니다."
-      },
-      long: {
-        topic: "[[B팀]] 12월 수영구 복지 사업 기획 (예시)",
-        title: "12월, 수영구 어르신 곁으로", price: "참가비 무료", tagline: "동네에서 만나는 작은 복지",
-        script: [
-          "12월 한 달, 수영구 곳곳에서 어르신을 위한 작은 프로그램이 시작됩니다. 겨울이 깊어질수록 문턱은 낮아져야 한다고 [B팀]은 생각했습니다.",
-          "지난달 각 동 현장에서 들은 의견을 모아, 꼭 필요한 세 가지를 골랐습니다. 화려한 사업보다 자주 만나는 일이 먼저였습니다.",
-          "첫째는 찾아가는 건강 상담입니다. 거동이 불편한 어르신 댁으로 간호사와 상담원이 함께 방문합니다.",
-          "둘째는 겨울 나기 물품 지원입니다. 담요와 온열 매트, 손난로를 필요한 가구에 직접 전해 드립니다.",
-          "셋째는 작은 배움 교실입니다. 스마트폰으로 사진을 찍고 가족에게 보내는 법을 두 시간에 걸쳐 함께 익힙니다.",
-          "신청은 각 동 주민센터에서 받습니다. 전화 한 통이면 담당자가 가정 상황을 여쭙고 알맞은 사업을 안내합니다.",
-          "인원이 차면 다음 달 일정으로 넘어갑니다. 기다리시는 동안에도 안부 전화는 계속 드립니다.",
-          "물품 지원은 예산 범위 안에서 순서대로 나갑니다. 꼭 필요한 분이 뒤로 밀리지 않도록 현장 확인을 먼저 합니다.",
-          "배움 교실은 동마다 열리는 날이 다릅니다. 가까운 곳 한 군데만 골라 오셔도 충분합니다.",
-          "자세한 날짜와 장소는 수영구 누리집 공지에서 확인하실 수 있습니다. 종이 안내문도 주민센터에 두었습니다.",
-          "12월, 멀리 가지 않아도 동네에서 만날 수 있게 준비했습니다. 궁금한 점은 언제든 주민센터로 전화 주세요."
-        ].join("\n")
-      }
-    },
-    C: {
-      short: {
-        topic: "[[C팀]] 12월 광안리 촛불공방 홍보 (예시)",
-        title: "12월의 밤, 광안리 촛불 하나", price: "작은 촛불 9,900원부터", tagline: "촛불 하나로 방의 공기가 달라집니다",
-        script: "12월의 밤, 광안리 골목 안 작은 공방에 촛불이 하나둘 켜집니다.\n천연 콩왁스와 향료를 하나씩 골라 담아 연기 없이 은은하게 타오릅니다.\n창가에는 겨울 한정 세 가지 향을 준비했고, 선물 포장은 무료로 해 드립니다.\n오늘 오시면 작은 촛불을 9,900원부터 만나 보실 수 있습니다.\n문 열어 두고 기다리겠습니다. 12월, 광안리에서 뵙겠습니다."
-      },
-      long: {
-        topic: "[[C팀]] 12월 광안리 촛불공방 홍보 (예시)",
-        title: "12월의 밤, 광안리 촛불 하나", price: "작은 촛불 9,900원부터", tagline: "촛불 하나로 방의 공기가 달라집니다",
-        script: [
-          "12월의 밤, 광안리 골목 안 작은 공방에 촛불이 하나둘 켜집니다. 낡은 나무문을 열면 따뜻한 향이 먼저 반겨 줍니다.",
-          "여름의 광안리가 화려함으로 가득하다면, 겨울 골목은 조용합니다. 그 조용함 속에 작은 불빛 하나를 두고 싶었습니다.",
-          "공방 대표는 십여 년 동안 같은 자리에서 같은 손길로 촛불을 만들어 왔습니다. 오늘도 한 번에 하나씩 천천히 작업합니다.",
-          "천연 콩왁스와 향료를 하나씩 고르고, 온도를 재고, 굳히는 동안 공방 안은 고요한 향기로 가득 찹니다.",
-          "겨울 한정으로 세 가지 향을 준비했습니다. 차분한 나무 향, 은은한 시트러스, 포근한 바닐라 향입니다.",
-          "타는 내내 맑고 연기가 적어 작은 방에서도 부담이 없습니다. 촛불 하나로 방의 공기가 달라집니다.",
-          "선물 포장은 말씀만 하시면 무료로 해 드립니다. 카드에 짧은 글씨도 대신 써 드릴 수 있습니다.",
-          "가격은 부담 없이 시작합니다. 작은 촛불 하나가 9,900원부터이고, 세트는 조금 더 넉넉하게 준비했습니다.",
-          "주말에는 공방 앞 작은 마당에서 촛불 만드는 체험도 열립니다. 아이와 함께 오셔도 좋습니다.",
-          "재고가 넉넉하지 않아 마음에 드는 향은 먼저 나갈 수 있습니다. 오시기 전에 전화 한 통 주시면 남은 향을 안내해 드립니다.",
-          "12월의 밤, 광안리 바다를 보고 오시는 길에 따뜻한 촛불 하나 만나 가세요. 문 열어 두고 기다리겠습니다."
-        ].join("\n")
-      }
-    },
-    D: {
-      short: {
-        topic: "[[D팀]] 12월 카드뉴스 시안 (예시)",
-        title: "한 장으로 전하는 12월 인사", price: "시안 6장 · 수정 2회 포함", tagline: "읽히는 디자인, 기억나는 인사",
-        script: "[D팀]은 이번 달 카드뉴스 여섯 장을 준비했습니다.\n짙은 남색 바탕에 노란 포인트를 두어 겨울 밤의 온기를 담았습니다.\n글씨는 큰 제목과 짧은 문장으로 나눠 멀리서도 또렷하게 읽히게 했습니다.\n사진은 현장에서 직접 찍은 컷만 쓰고, 얼굴은 가린 채로 올립니다.\n시안을 보시고 고칠 곳을 알려 주시면 바로 반영하겠습니다."
-      },
-      long: {
-        topic: "[[D팀]] 12월 카드뉴스 시안 (예시)",
-        title: "한 장으로 전하는 12월 인사", price: "시안 6장 · 수정 2회 포함", tagline: "읽히는 디자인, 기억나는 인사",
-        script: [
-          "[D팀]은 이번 달 카드뉴스 여섯 장을 준비했습니다. 한 장에 한 가지 이야기만 담는 것이 이번 원칙입니다.",
-          "바탕은 짙은 남색, 포인트는 노란색 하나로 정했습니다. 겨울 밤의 온기를 색으로 옮겨 보려 했습니다.",
-          "첫 장은 인사입니다. 큰 제목 한 줄과 짧은 문장 두 줄로, 멀리서도 읽히게 했습니다.",
-          "둘째 장부터는 사진이 주인공입니다. 현장에서 직접 찍은 컷만 쓰고, 얼굴은 가린 채로 올립니다.",
-          "글씨 크기는 세 단계로만 나눴습니다. 제목, 소제목, 본문이 서로 부딪히지 않게 간격을 넉넉히 두었습니다.",
-          "숫자는 원문과 두 번 대조했습니다. 날짜와 금액은 카드마다 같은 표기로 통일했습니다.",
-          "색은 인쇄와 화면에서 다르게 보일 수 있어 두 가지로 함께 확인했습니다. 노란색은 화면에서 조금 더 밝게 잡았습니다.",
-          "카드 아래에는 늘 같은 자리에 출처를 적었습니다. 어디서 온 정보인지 한눈에 보이게 하기 위해서입니다.",
-          "시안은 여섯 장을 한 번에 보실 수 있게 정리했습니다. 마음에 드는 방향을 하나 골라 주시면 됩니다.",
-          "고칠 곳을 알려 주시면 두 번까지 바로 반영하겠습니다. 글씨를 키우거나 사진을 바꾸는 일 모두 괜찮습니다.",
-          "이번 달 카드뉴스가 동네 사람들의 하루에 작게라도 닿기를 바랍니다. [D팀]이 정성껏 준비했습니다."
-        ].join("\n")
-      }
-    }
-  };
+  /* v3.3 — 팀별 예시 대본은 대외 소스에 두지 않는다. 내부 금고(internal/team-vault.json)를 열면 채워진다. */
+  var TEAM_STARTERS = {};
   /* 예시 대본 전체 — 길이를 바꿀 때 '예시면 새 예시로 바꾼다' 판단하는 기준 */
   function sampleScriptMap(){
     var m = {};
@@ -1535,7 +1444,7 @@
     var st = TEAM_STARTERS[t] && TEAM_STARTERS[t][m === "long" ? "long" : "short"];
     if (st){ var o = JSON.parse(JSON.stringify(st)); o.topicAuto = true; if (!IS_TEAM) o.topic = deTeam(o.topic); return o; }
     if (m === "long"){
-      return { topic:(IS_TEAM ? "[[A팀]] " : "") + "12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
+      return { topic:(IS_TEAM ? "[" + TEAMS.A + "] " : "") + "12월 광안리 겨울 홍보 (예시)", script: LONG_SAMPLE,
                title:"12월 광안리, 촛불 하나의 밤", price:"작은 촛불 9,900원부터", tagline:"겨울 바다 끝, 따뜻한 촛불 하나", topicAuto:true };
     }
     var d0 = JSON.parse(JSON.stringify(DEFAULT_TEXT)); d0.topicAuto = true; return d0;
@@ -1552,7 +1461,7 @@
       var s = TEAM_STARTERS[t]; if (!s) return;
       ["short", "long"].forEach(function(k){ if (s[k] && s[k].topic) m[String(s[k].topic).trim()] = 1; });
     });
-    m["[[A팀]] 12월 광안리 겨울 홍보 (예시)"] = 1;
+    m["[" + TEAMS.A + "] 12월 광안리 겨울 홍보 (예시)"] = 1;
     m["12월 광안리 겨울 홍보 (예시)"] = 1;      /* v3.0.1 이전 롱폼 기본값(팀 이름 없는 예전 저장본) */
     return m;
   }
@@ -1605,7 +1514,7 @@
     step: 1,
     ratio: "9:16",
     mode: "short",              /* v3.0 — short(숏폼 5장면 50초) · long(롱폼 11장면 110초) */
-    team: "A",                  /* v3.0 — [A팀] · [B팀] · [C팀] · [D팀] */
+    team: "A",                  /* v3.0 — 팀 구분 */
     text: { topic:"", script:"", title:"", price:"", tagline:"", topicAuto:true },
     scenes: [],
     voiceParts: [],            /* v3.0.5 — 마지막으로 만든 성우 음성의 장면별 실제 길이(초) */
@@ -1639,7 +1548,7 @@
     var total = n || SCENES_SHORT;
     for (var i = 0; i < total; i++){
       out.push({ sub:"", narr:"", mood:"", dur:10, motion: MOTIONS[i % 4][0], seed: i + 1, variant: 0, img:null, imgName:"",
-                 imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false, preset:"" });   /* v3.1 — 기본 배경 4종 */
+                 imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false, preset:"", clip:null });   /* v3.1 — 기본 배경 4종 · v3.3 레고 블록 */
     }
     return out;
   }
@@ -1674,6 +1583,8 @@
       state.scenes[i].mood = old[i].mood || "";
       state.scenes[i].imgPrompt = old[i].imgPrompt || "";
       state.scenes[i].motion = old[i].motion || state.scenes[i].motion;
+      /* v3.3 — 레고 블록(영상 컷)도 길이와 함께 살린다 */
+      if (old[i].clip){ state.scenes[i].clip = old[i].clip; state.scenes[i].dur = Number(old[i].clip.len) || state.scenes[i].dur; }
     }
     if (state.scene >= n) state.scene = 0;
     buildSceneList();
@@ -1738,9 +1649,7 @@
   function teamOver(t){ return teamUsed(t) >= TEAM_LIMIT; }
   function teamSpend(t, n){ if (!n) return; lsSet(teamMonthKey(t), String(teamUsed(t) + n)); syncTeamUsage(); }
   /* v3.0.2 — 지금 배정 팀은 머리 막대·팀 상자에만 보여 준다(꼬리말은 팀과 상관없이 고정) */
-  var FOOT_DRIVE = {
-    A:"[팀보관실A]", B:"[팀보관실B]", C:"[팀보관실C]", D:"[팀보관실D]"
-  };
+  var FOOT_DRIVE = { A:"", B:"", C:"", D:"" };   /* v3.3 — 팀 폴더 이름은 내부 금고에서 채운다 */
   function teamProjCount(t){
     return projList().filter(function(p){ return ((p && p.team) || "A") === t; }).length;
   }
@@ -1748,7 +1657,7 @@
     var t = TEAMS[state.team] ? state.team : "A", cnt = teamProjCount(t);
     setText("assignTopName", TEAMS[t]);
     setText("teamScopeName", TEAMS[t]);
-    setText("teamScopeStore", FOOT_DRIVE[t] || FOOT_DRIVE.A);
+    setText("teamScopeStore", FOOT_DRIVE[t] || FOOT_DRIVE.A || "—");
     setText("teamScopeCount", String(cnt));
     setText("projTeamName", TEAMS[t]);
     setText("projTeamStore", FOOT_DRIVE[t] || ("team_" + t));
@@ -2347,7 +2256,10 @@
     g.fillStyle = "#0B0F16";
     g.fillRect(0, 0, W, H);
     var m = motionParams(info.scene.motion, info.p);
-    if (info.scene.img && info.scene.img.complete !== false){
+    var vEl = clipReady(info.i);      /* v3.3 — 레고 블록(영상 컷)이 있으면 그 프레임을 그린다 */
+    if (vEl){
+      drawVideoCover(g, vEl, W, H, m);
+    } else if (info.scene.img && info.scene.img.complete !== false){
       drawPhotoCover(g, info.scene.img, W, H, m);
     } else if (info.scene.preset && presetValid(info.scene.preset)){
       paintPresetScene(g, W, H, info.scene, m);      /* v3.1 — 기본 배경 4종 */
@@ -2403,6 +2315,7 @@
   }
 
   function renderIdle(){
+    clipSeekActive();            /* v3.3 — 멈춘 화면은 블록의 시작 프레임 */
     var d = draftDims();
     paint(ctx, d.w, d.h, sceneStart(state.scene), { guides: state.safe });
     updateTimeLabel(sceneStart(state.scene));
@@ -2414,6 +2327,7 @@
     if (play.raf) cancelAnimationFrame(play.raf);
     play.raf = 0;
     stopAudioNow();
+    clipPauseAll();              /* v3.3 */
     var b = $("#playBtn");
     if (b){ b.textContent = "▶ 재생"; b.setAttribute("aria-pressed", "false"); }
   }
@@ -2430,6 +2344,7 @@
       renderIdle();
       return;
     }
+    clipTick(play.t);            /* v3.3 — 레고 블록 영상을 재생 위치에 맞춘다 */
     var d = draftDims();
     paint(ctx, d.w, d.h, play.t, { guides: state.safe });
     updateTimeLabel(play.t);
@@ -2823,6 +2738,8 @@
       return;
     }
     stopPlay();
+    /* v3.3 — 레고 블록(영상 컷)을 미리 준비해 첫 프레임부터 그린다 */
+    state.scenes.forEach(function(sc, i){ if (sc.clip) clipElFor(i); });
     var dims = mode === "final" ? finalDims() : draftDims();
     var withAudio = hasSound();
     var mime = pickVideoMime(withAudio);
@@ -2910,6 +2827,7 @@
     var el = (ts - rec.t0) / 1000;
     var T = totalSec();
     if (el > T) el = T;
+    clipTick(el);                /* v3.3 — 녹화 중에도 블록 영상이 같은 위치에서 움직인다 */
     paint(rec.g, rec.dims.w, rec.dims.h, el, { guides:false });
     updateDuck();
     /* 미리보기에도 같은 화면을 비춘다 */
@@ -3219,6 +3137,13 @@
     var sents = splitSentences(state.text.script);
     if (!sents.length){ toast("대본이 비어 있습니다. 대본을 먼저 넣어 주세요."); return false; }
     var n = sceneCount(), tot = n * 10;
+    /* v3.3 — 레고 블록으로 조립한 판은 블록 수를 그대로 두고 자막만 나눈다(블록·컷을 지우지 않는다) */
+    var legoOn = (state.scenes.length !== n) && state.scenes.some(function(sc){ return !!sc.clip; });
+    if (legoOn){
+      if (!silent && !window.confirm("레고 블록 " + state.scenes.length + "개로 조립한 판입니다. 블록 수(" + state.scenes.length + ")는 그대로 두고 자막만 다시 나눌까요?")) return false;
+      n = state.scenes.length;
+      tot = Math.round(totalSec());
+    }
     /* v1.4 — 대본을 장면 수만큼 줄로 적어 두면 그 줄을 그대로 장면으로 쓴다(장면당 글자 수를 지키기 위해) */
     var lines = String(state.text.script || "").replace(/\r/g, "").split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
     var picks = (lines.length === n) ? lines.slice() : balanceToN(sents, n);
@@ -3226,7 +3151,7 @@
     state.scenes.forEach(function(sc, i){
       sc.sub = picks[i] || "";
       sc.narr = "";
-      sc.dur = 10;
+      sc.dur = sc.clip ? (Number(sc.clip.len) || 10) : 10;   /* v3.3 — 블록은 컷 길이를 지킨다 */
     });
     syncSceneInputs();
     refreshAll();
@@ -3390,6 +3315,7 @@
     updateTimeLabel(sceneStart(state.scene));
     updateFormatNotice();
     updateVoiceFit();      /* v3.0.5 — 장면 길이가 바뀌면 음성 대비 무음 안내도 다시 계산 */
+    try { syncLego(); } catch (e){}   /* v3.3 — 레고 총 길이·40~60초 안내 */
   }
 
   /* 이미지 카드 */
@@ -3695,7 +3621,7 @@
   /* ══════════════════════════════════════════════════════════
      7-B. v2.0 2단계 — 프로젝트 자동 저장(작업본: localStorage·IndexedDB) · AI 이미지/영상 · 업스케일 · 상황판 기록
      · 키는 브라우저에 두지 않는다(AI 이미지·AI 영상은 서버 유료 연결 뒤에만 동작)
-     · [내부상황판]은 다른 사이트(studio.korea24c.com)라 기록은 전용 전달 페이지로 넘긴다
+     · 기록 전송은 다른 사이트라 전용 전달 페이지로 넘긴다
      ══════════════════════════════════════════════════════════ */
   var V2 = {
     listKey: "akAllProjects_v20",
@@ -3706,8 +3632,8 @@
     projPrefix: "akAllProj_v20_",
     dbName: "akAllDB_v20",
     store: "assets",
-    hubRelay: "https://[내부상황판URL]/receive.html",
-    hubHome: "https://[내부상황판URL]/",
+    hubRelay: "",        /* v3.3 — 내부 금고에서 채운다 */
+    hubHome: "",
     maxProj: 40,          /* v3.0 — 4팀 × 여러 편(배치 포함)을 담는다 */
     aiVideoMax: 2,
     lastHubUrl: "",
@@ -3871,7 +3797,10 @@
       scenes: state.scenes.map(function(s){
         return { sub:s.sub, narr:s.narr, mood:s.mood, dur:s.dur, motion:s.motion, seed:s.seed, variant:s.variant,
                  aiVideo: s.aiVideo ? 1 : 0, aiVideoStatus: s.aiVideoStatus || "", imgName: s.imgName || "", imgPrompt: s.imgPrompt || "",
-                 hasImg: !!s.img, preset: presetValid(s.preset) ? s.preset : "" };
+                 hasImg: !!s.img, preset: presetValid(s.preset) ? s.preset : "",
+                 clip: s.clip ? { name:s.clip.name || "", dur:Number(s.clip.dur) || 0, in:Number(s.clip.in) || 0,
+                                  len:Number(s.clip.len) || 0, mute:s.clip.mute !== false, size:Number(s.clip.size) || 0,
+                                  w:Number(s.clip.w) || 0, h:Number(s.clip.h) || 0 } : null };
       })
     };
   }
@@ -3890,7 +3819,7 @@
     ensureProjId();
     var ok = true;
     try { localStorage.setItem(V2.projPrefix + PROJ.id, JSON.stringify(stateSnapshot())); } catch (e){ ok = false; }
-    /* v3.0.1 — 예전 頁 호환 키는 [A팀] 것만 쓴다(B·C·D 내용이 A 로 섞이지 않게) */
+    /* v3.0.1 — 예전 頁 호환 키는 대표 팀 것만 쓴다(팀 내용이 섞이지 않게) */
     if (state.team === "A"){ try { localStorage.setItem("akAllState_v10", JSON.stringify(stateSnapshotLegacy())); } catch (e){} }
     try { localStorage.setItem(curKeyFor(state.team), PROJ.id); } catch (e){}
     var list = projList(), hit = -1, i;
@@ -3913,7 +3842,7 @@
   function renderProjList(){
     var host = $("#projList");
     if (!host) return;
-    /* v3.0 — 팀별로 따로 보여 준다(팀 표시가 없는 옛 저장본은 [A팀] 것으로 본다) */
+    /* v3.0 — 팀별로 따로 보여 준다(팀 표시가 없는 옛 저장본은 대표 팀 것으로 본다) */
     var list = projList().filter(function(p){
       var t = (p && p.team) || "A";
       return t === state.team;
@@ -4021,6 +3950,18 @@
         PROJ.assetsMiss++;
       }));
     });
+    /* v3.3 — 레고 블록(영상 컷) 원본 되살리기 */
+    state.scenes.forEach(function(sc, i){
+      if (!sc.clip || sc.clip.blob) return;
+      waits.push(idbGet(assetKey("clip", i)).then(function(v){
+        if (!v || !v.blob) return false;
+        var url = URL.createObjectURL(v.blob);
+        sc.clip.blob = v.blob; sc.clip.url = url;
+        if (!sc.clip.name) sc.clip.name = v.name || "컷";
+        clipElFor(i);
+        return true;
+      }).catch(function(){ return false; }));
+    });
     waits.push(restoreAudioAsset("voice"));
     waits.push(restoreAudioAsset("bgm"));
     return Promise.all(waits).catch(function(){}).then(function(){
@@ -4029,6 +3970,7 @@
       updateFormatNotice();
       syncCredit();
       refreshAll();
+      try { buildLego(); } catch (e){}   /* v3.3 — 되살린 블록 다시 그리기 */
       updateVoiceFit();      /* v3.0.5 — 되살린 성우 음성과 장면 길이를 비교해 안내 */
       if (PROJ.assetsMiss) toast("저장된 사진 " + PROJ.assetsMiss + "장을 찾지 못했습니다 — 무드 카드로 보여 줍니다.");
     });
@@ -4210,7 +4152,7 @@
     if (l) l.textContent = "저장 화질 — " + (q === "final" ? "1080p 최종 업스케일 저장" : "480p 초안 저장");
   }
 
-  /* ── [내부상황판] 기록 ── */
+  /* ── 기록 전송 ── */
   function makeThumb(){
     try {
       var d = finalDims();
@@ -4273,7 +4215,7 @@
     } catch (e){ return false; }
   }
   function hubSend(){
-    syncAutoTopic();                /* v3.0.5 — 상황판 기록 이름을 제목·대본에 맞춘다 */
+    syncAutoTopic();                /* v3.0.5 — 기록 이름을 제목·대본에 맞춘다 */
     var btn = $("#hubSendBtn");
     if (btn) btn.disabled = true;
     setHubStat("", "기록을 준비하는 중…");
@@ -4297,7 +4239,7 @@
     var note = copied ? " (요약 JSON도 클립보드에 복사했습니다)" : "";
     if (w){
       setHubStat("ok", "상황판으로 보냈습니다 — 새 탭의 <b>상황판 실행 감사 로그</b>에 「" + escHtml(String(rec.title || "")) + "」이 남습니다." + note);
-      toast("[내부상황판]으로 기록을 보냈습니다.");
+      toast("상황판으로 기록을 보냈습니다.");
     } else {
       setHubStat("err", "새 탭이 막혀 자동으로 열지 못했습니다. <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">상황판 기록 열기 ↗</a>" + note);
       toast("새 탭이 막혔습니다 — 안내된 링크를 눌러 주세요.");
@@ -4334,7 +4276,7 @@
     var copy = $("#hubCopyBtn");
     if (copy) copy.addEventListener("click", function(){
       var ok = copyQuiet(JSON.stringify(hubRecord(), null, 2));
-      toast(ok ? "요약 JSON을 복사했습니다." : "복사가 막혔습니다 — ‘[내부상황판]에 기록하기’로 보내 주세요.");
+      toast(ok ? "요약 JSON을 복사했습니다." : "복사가 막혔습니다 — ‘기록 보내기’로 보내 주세요.");
     });
     var sn = $("#projSaveNowBtn");
     if (sn) sn.addEventListener("click", function(){ saveStateNow(); toast("지금 저장했습니다 — " + projName()); });
@@ -4648,7 +4590,7 @@
     return {
       v: VERSION,
       src: "all.korea24c.com",
-      team: IS_TEAM ? state.team : "",            /* v3.0 — [A팀] · [B팀] · [C팀] · [D팀] (대외용은 비움) */
+      team: IS_TEAM ? state.team : "",            /* v3.0 — 팀 (대외용은 비움) */
       teamName: IS_TEAM ? TEAMS[state.team] : "",
       mode: state.mode,
       scenesTotal: state.scenes.length,
@@ -4725,7 +4667,7 @@
       try { raw = localStorage.getItem(V2.projPrefix + PROJ.id) || null; } catch (e){ raw = null; }
     }
     if (!raw && state.team === "A"){
-      legacy = true;      /* v1.x 저장본 호환 로드 — [A팀] 팀에서만(다른 팀에 섞이지 않게) */
+      legacy = true;      /* v1.x 저장본 호환 로드 — 대표 팀에서만(다른 팀에 섞이지 않게) */
       try { raw = localStorage.getItem("akAllState_v10"); } catch (e){ raw = null; }
     }
     if (!raw){
@@ -4800,8 +4742,9 @@
       consist: !(d.aiImg && d.aiImg.consist === false)
     };
     state.scenes = defaultScenes(sceneCount());
-    if (d.scenes && d.scenes.length >= 5 && d.scenes.length <= 12 && !oldExample){
-      if (state.scenes.length !== sceneCount()) state.scenes = defaultScenes(sceneCount());
+    /* v3.3 — 레고 블록으로 조립한 판은 5·11장면에 매이지 않는다(1~24블록) */
+    if (d.scenes && d.scenes.length >= 1 && d.scenes.length <= 24 && !oldExample){
+      if (state.scenes.length !== d.scenes.length) state.scenes = defaultScenes(d.scenes.length);
       d.scenes.slice(0, state.scenes.length).forEach(function(s, i){
         state.scenes[i].sub = s.sub || "";
         state.scenes[i].narr = s.narr || "";
@@ -4817,12 +4760,18 @@
         state.scenes[i].imgPrompt = String(s.imgPrompt || "");
         state.scenes[i].hasImgFlag = !!s.hasImg;
         state.scenes[i].preset = presetValid(s.preset) ? s.preset : "";   /* v3.1 — 기본 배경 */
+        /* v3.3 — 레고 블록(영상 컷) 메타 — 원본 파일은 아래 restoreAssets 가 IndexedDB 에서 되살린다 */
+        if (s.clip && (s.clip.name || s.clip.len)){
+          state.scenes[i].clip = { name:String(s.clip.name || "컷"), blob:null, url:"", dur:Number(s.clip.dur) || 0,
+                                   in:Number(s.clip.in) || 0, len:Number(s.clip.len) || CLIP_MIN, mute:s.clip.mute !== false,
+                                   size:Number(s.clip.size) || 0, w:Number(s.clip.w) || 0, h:Number(s.clip.h) || 0 };
+        }
       });
     }
     if (!state.text.script && !state.scenes.some(function(s){ return (s.sub || "").trim(); })){
       state.text.script = defaultTextForMode(state.mode, state.team).script;
     }
-    if (state.mode === "long" && state.scenes.length > 12) state.scenes = state.scenes.slice(0, 12);
+    if (state.scenes.length > 24) state.scenes = state.scenes.slice(0, 24);   /* v3.3 — 블록 상한 24 */
     if (Array.isArray(d.voiceParts)) state.voiceParts = d.voiceParts.slice(0, state.scenes.length).map(function(x){ return Math.max(0, Number(x) || 0); });
     if (Array.isArray(d.voiceDurs)) state.voiceDurs = d.voiceDurs.slice(0, state.scenes.length).map(function(x){ return Math.max(0, Number(x) || 0); });
     return true;
@@ -5555,6 +5504,10 @@
     var parts = partsFromVoiceTrack(trackDurs);
     if (!parts){ toast("음성 트랙을 나눠 맞출 수 없습니다 — 4단계에서 성우 음성을 다시 만든 뒤 눌러 주세요."); return false; }
     for (i = 0; i < n; i++) state.scenes[i].dur = base[i];
+    /* v3.3 — 레고 블록은 컷 길이(3~5초)보다 짧아지지 않는다. 나레이션이 더 길면 마지막 프레임에서 멈춘다 */
+    state.scenes.forEach(function(sc){
+      if (sc.clip && Number(sc.clip.len) > 0) sc.dur = Math.max(Number(sc.clip.len), Number(sc.dur) || 0);
+    });
     var res = applyVoiceParts(parts);
     syncSceneInputs();
     updateTotals();
@@ -6615,7 +6568,7 @@
     }
     BATCH.running = false;
     batchSave();
-    setBatchProgress(1, okN + "편 완성" + (failN ? " · " + failN + "편 실패 — ‘다시 만들기’를 눌러 주세요" : " · 이제 [내부상황판]에 한 번에 기록할 수 있습니다"));
+    setBatchProgress(1, okN + "편 완성" + (failN ? " · " + failN + "편 실패 — ‘다시 만들기’를 눌러 주세요" : " · 이제 상황판에 한 번에 기록할 수 있습니다"));
     var bh = $("#batchHubBtn"); if (bh) bh.hidden = !okN;
     toast(okN + "편을 만들었습니다" + (failN ? " · " + failN + "편 실패" : "") + " — " + TEAMS[state.team] + " 팀 프로젝트로 저장했습니다.");
     return { ok:okN, fail:failN, total: BATCH.items.length };
@@ -6684,7 +6637,7 @@
         ? (TEAMS[state.team] + " 팀 이름으로 <b>" + rec.count + "편</b>을 한 번에 보냈습니다 — 상황판 실행 감사 로그에 팀별로 쌓입니다.")
         : ("새 탭이 막혔습니다 — <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">상황판 기록 열기 ↗</a>");
     }
-    toast(w ? "[내부상황판]으로 " + rec.count + "편을 한 번에 보냈습니다." : "새 탭이 막혔습니다 — 안내된 링크를 눌러 주세요.");
+    toast(w ? "상황판으로 " + rec.count + "편을 한 번에 보냈습니다." : "새 탭이 막혔습니다 — 안내된 링크를 눌러 주세요.");
     return !!w;
   }
 
@@ -6692,6 +6645,747 @@
      11. 시작
      ══════════════════════════════════════════════════════════ */
   var restored = false;
+
+  /* ══════════════════════════════════════════════════════════
+     v3.3 — 내부 작업실 금고 (보안 분리)
+     · 대외 소스(index.html)와 공개 저장소에는 내부 계정·드라이브 폴더 ID·팀 구조가 한 줄도 없다.
+     · ?mode=team 은 잠금 화면만 띄운다. 열쇠말(PBKDF2)로 internal/team-vault.json(AES-GCM 암호문)을
+       풀어야 내부 문구·폴더 ID·팀 이름이 이 화면 메모리에 올라온다. 암호문만으로는 아무것도 읽히지 않는다.
+     · 열쇠말·복호화 결과는 서버로 보내지 않는다(전부 이 브라우저 안에서 처리).
+     ══════════════════════════════════════════════════════════ */
+  var VAULT = null;
+  var VAULT_FILE = "internal/team-vault.json";
+  var VAULT_CACHE = null;
+  var K_TEAM_MEM = "ak_team_mem";
+  var K_TEAM_KEY = "ak_team_key";
+  var TEAM_GUARD = { tries:0, busy:false, opened:false };
+  var WAREHOUSE = { id:"", name:"" };      /* [부품창고] — 금고에서 채운다(대외 소스 0) */
+
+  function b64Bytes(b64){
+    var bin = atob(String(b64 || "")), n = bin.length, out = new Uint8Array(n);
+    for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function vaultLoad(){
+    if (VAULT_CACHE) return Promise.resolve(VAULT_CACHE);
+    if (typeof fetch !== "function") return Promise.reject(new Error("nofetch"));
+    return fetch(VAULT_FILE, { cache: "no-store" }).then(function(r){
+      if (!r.ok){ var e = new Error("vault-" + r.status); e.code = r.status; throw e; }
+      return r.json();
+    }).then(function(v){ VAULT_CACHE = v; return v; });
+  }
+  function vaultUnlock(pass){
+    if (!window.crypto || !crypto.subtle || !crypto.subtle.importKey) return Promise.reject(new Error("nocrypto"));
+    return vaultLoad().then(function(v){
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(String(pass || "")), "PBKDF2", false, ["deriveKey"]).then(function(base){
+        return crypto.subtle.deriveKey(
+          { name:"PBKDF2", salt:b64Bytes(v.s), iterations:Number(v.i) || 310000, hash:"SHA-256" },
+          base, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+      }).then(function(key){
+        return crypto.subtle.decrypt({ name:"AES-GCM", iv:b64Bytes(v.n), tagLength:128 }, key, b64Bytes(v.c));
+      }).then(function(buf){
+        return JSON.parse(new TextDecoder().decode(buf));
+      });
+    });
+  }
+  function applyVault(cfg){
+    VAULT = cfg || {};
+    var T = VAULT.teams || {};
+    TEAM_ORDER.forEach(function(k){
+      if (T[k] && T[k].n) TEAMS[k] = T[k].n;
+      if (T[k] && T[k].s) FOOT_DRIVE[k] = T[k].s;
+    });
+    if (VAULT.hubRelay) API.hubRelay = VAULT.hubRelay;
+    if (VAULT.hubHome) API.hubHome = VAULT.hubHome;
+    if (VAULT.drive){
+      if (VAULT.drive.folderB) DRVU.folders.B = VAULT.drive.folderB;
+      if (VAULT.drive.account) VAULT_ACCOUNT = VAULT.drive.account;
+    }
+    if (VAULT.warehouse && VAULT.warehouse.id){
+      WAREHOUSE = { id: String(VAULT.warehouse.id), name: String(VAULT.warehouse.name || "부품 창고") };
+    }
+    if (VAULT.starters){
+      try {
+        TEAM_STARTERS = new Function("DEFAULT_TEXT", "LONG_SAMPLE", "return (" + VAULT.starters + ");")(DEFAULT_TEXT, LONG_SAMPLE) || {};
+      } catch (e){ TEAM_STARTERS = {}; }
+    }
+    var html = VAULT.html || {};
+    Object.keys(html).forEach(function(k){
+      var el = document.querySelector('[data-tk="' + k + '"]');
+      if (el) el.innerHTML = html[k];
+    });
+    var titles = VAULT.titles || {};
+    Object.keys(titles).forEach(function(k){
+      var el = document.querySelector('[data-tk="' + k + '"]');
+      if (el) el.title = titles[k];
+    });
+    TEAM_GUARD.opened = true;
+  }
+  var VAULT_ACCOUNT = "";      /* 금고에서만 채워진다 */
+  function teamGateStat(msg, kind){
+    var el = $("#tgStat");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = "tgstat" + (kind ? " " + kind : "");
+  }
+  function teamGateShow(msg){
+    var g = $("#teamGate");
+    if (!g) return;
+    g.hidden = false;
+    document.body.classList.add("team-locked");
+    if (msg) teamGateStat(msg);
+  }
+  function teamGateHide(){
+    var g = $("#teamGate");
+    if (g) g.hidden = true;
+    document.body.classList.remove("team-locked");
+    document.documentElement.classList.remove("team-gate-pending");
+  }
+  function teamRemember(pass){
+    try { sessionStorage.setItem(K_TEAM_KEY, pass); } catch (e){}
+    var mem = $("#tgMem");
+    if (mem && mem.checked){
+      try { lsSet(K_TEAM_MEM, JSON.stringify({ p: pass, exp: Date.now() + 7 * 864e5 })); } catch (e){}
+    }
+  }
+  function teamRemembered(){
+    var p = "";
+    try { p = sessionStorage.getItem(K_TEAM_KEY) || ""; } catch (e){}
+    if (p) return p;
+    try {
+      var m = JSON.parse(lsGet(K_TEAM_MEM) || "null");
+      if (m && m.p && Number(m.exp) > Date.now()) return String(m.p);
+    } catch (e){}
+    return "";
+  }
+  function teamLock(){
+    try { sessionStorage.removeItem(K_TEAM_KEY); } catch (e){}
+    lsDel(K_TEAM_MEM);
+    location.href = "./";
+  }
+  function attemptTeamUnlock(pass, auto){
+    if (TEAM_GUARD.busy) return;
+    TEAM_GUARD.busy = true;
+    teamGateStat(auto ? "금고를 여는 중…" : "열쇠말을 확인하는 중…");
+    vaultUnlock(pass).then(function(cfg){
+      applyVault(cfg);
+      TEAM_GUARD.busy = false;
+      teamRemember(pass);
+      var inp = $("#tgPass"); if (inp) inp.value = "";
+      teamGateHide();
+      try { init(); }
+      catch (e){ teamGateStat("화면을 여는 중 오류가 났습니다: " + ((e && e.message) || e), "err"); return; }
+      toast("내부 작업실을 열었습니다 — 팀 화면으로 시작합니다.");
+    }).catch(function(e){
+      TEAM_GUARD.busy = false;
+      var code = (e && e.code) || 0, m = (e && e.message) || "";
+      if (code === 404 || m === "vault-404") teamGateStat("금고 파일을 찾지 못했습니다 — internal/team-vault.json 배포를 확인해 주세요.", "err");
+      else if (m === "nocrypto" || m === "nofetch") teamGateStat("이 브라우저에서는 열 수 없습니다 — 크롬·엣지 최신 버전으로 열어 주세요.", "err");
+      else {
+        TEAM_GUARD.tries++;
+        if (!auto) teamGateStat("열쇠말이 맞지 않습니다 (" + TEAM_GUARD.tries + "회). 다시 넣어 주세요.", "err");
+        else teamGateStat("다시 열쇠말을 넣어 주세요.", "err");
+      }
+      teamGateShow();
+      var inp = $("#tgPass");
+      if (inp && !auto){ try { inp.focus(); } catch (e2){} }
+    });
+  }
+  function bindLockBtn(){
+    var b = $("#lockBtn");
+    if (b) b.addEventListener("click", function(){ if (window.confirm("내부 작업실을 잠글까요? 열쇠말을 다시 넣어야 열립니다.")) teamLock(); });
+  }
+  function bindTeamGate(){
+    var b = $("#tgOpen");
+    if (b) b.addEventListener("click", function(){
+      var inp = $("#tgPass");
+      var pass = inp ? String(inp.value || "") : "";
+      if (!pass){ teamGateStat("열쇠말을 넣어 주세요.", "err"); if (inp) inp.focus(); return; }
+      attemptTeamUnlock(pass, false);
+    });
+    var inp = $("#tgPass");
+    if (inp) inp.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); if (b) b.click(); }
+    });
+  }
+  function boot(){
+    if (!IS_TEAM){ init(); return; }
+    teamGateShow("열쇠말을 넣어 주세요.");
+    bindTeamGate();
+    var saved = teamRemembered();
+    if (saved) attemptTeamUnlock(saved, true);
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     v3.3 — 3단계: 레고 블록 조립
+     · 부품 표준 파일명 {테마}_{장소·소재}_{분위기}_{길이}_{비율}_{팀}
+     · 드라이브(부품 창고 또는 내 드라이브)에서 MP4·WebM 컷을 받아 블록으로 놓는다.
+     · 블록마다 3~5초 구간만 남기고(시작·끝 슬라이더), 원음을 끄거나 BGM과 섞는다.
+     · 블록 순서를 바꾸면 자막·나레이션·컷이 함께 움직인다 → 자막(SRT)·성우·BGM이 그대로 따라온다.
+     ══════════════════════════════════════════════════════════ */
+  var LEGO = { busy:false, bin:[], blockMax:24 };
+  var CLIP_MIN = 3, CLIP_MAX = 5;
+  var VIDEO_MIMES = "video/mp4,video/webm,video/quicktime,video/x-matroska";
+
+  function clipCount(){ return state.scenes.filter(function(sc){ return !!(sc && sc.clip); }).length; }
+
+  /* 부품 파일명 → 칩(테마·장소·분위기·길이·비율·팀) */
+  function partChips(name){
+    var base = String(name || "").replace(/\.[a-z0-9]{2,5}$/i, "");
+    var bits = base.split("_").map(function(x){ return String(x).trim(); }).filter(function(x){ return !!x; });
+    return {
+      theme: bits[0] || "", place: bits[1] || "", mood: bits[2] || "",
+      length: bits[3] || "", ratio: bits[4] || "", team: bits[5] || "", base: base
+    };
+  }
+  function ratioOfPart(r){
+    var t = String(r || "").toLowerCase().replace(/\s/g, "");
+    if (/9[:x×]?16|916/.test(t)) return "9:16";
+    if (/16[:x×]?9|169/.test(t)) return "16:9";
+    if (/1[:x×]?1|^11$/.test(t)) return "1:1";
+    return "";
+  }
+
+  /* 장면의 영상 요소(필요할 때 한 번만 만든다) */
+  function clipReady(i){
+    var sc = state.scenes[i];
+    if (!sc || !sc.clip) return null;
+    var v = clipElFor(i);
+    if (!v) return null;
+    return (v.readyState >= 2 && v.videoWidth) ? v : null;
+  }
+  function clipElFor(i){
+    var sc = state.scenes[i];
+    if (!sc || !sc.clip) return null;
+    var c = sc.clip;
+    if (!c.url && c.blob){ try { c.url = URL.createObjectURL(c.blob); } catch (e){ return null; } }
+    if (!c.url) return null;
+    if (!c.el){
+      var v = document.createElement("video");
+      v.src = c.url;
+      v.muted = c.mute !== false;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.preload = "auto";
+      v.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+      document.body.appendChild(v);
+      v.addEventListener("loadedmetadata", function(){
+        c.dur = Number(v.duration) || c.dur || 0;
+        c.w = v.videoWidth || c.w || 0; c.h = v.videoHeight || c.h || 0;
+        try { v.currentTime = Number(c.in) || 0; } catch (e){}
+        if (!play.active && !rec.active) renderIdle();
+        try { buildLego(); } catch (e){}
+      });
+      v.addEventListener("seeked", function(){
+        if (!play.active && !rec.active) renderIdle();
+      });
+      c.el = v;
+      applyClipAudio(i);
+    }
+    return c.el;
+  }
+  function drawVideoCover(g, v, W, H, m){
+    var iw = v.videoWidth || 16, ih = v.videoHeight || 9;
+    var base = Math.max(W / iw, H / ih);
+    var z = base * m.z;
+    var dw = iw * z, dh = ih * z;
+    var dx = (W - dw) / 2 + m.dx * W;
+    var dy = (H - dh) / 2 + m.dy * H;
+    g.save();
+    try { g.drawImage(v, dx, dy, dw, dh); } catch (e){}
+    g.restore();
+  }
+
+  /* 재생·녹화 중: 지금 장면의 블록만 그 위치에서 움직이고 나머지는 멈춘다 */
+  function clipTick(t){
+    var info = sceneAt(t), any = false;
+    state.scenes.forEach(function(sc, i){
+      if (!sc.clip){ return; }
+      any = true;
+      var v = clipElFor(i);
+      if (!v) return;
+      if (i === info.i){
+        var local = Math.max(0, t - info.start);
+        var target = (Number(sc.clip.in) || 0) + Math.min(local, Number(sc.clip.len) || CLIP_MAX);
+        if (local >= (Number(sc.clip.len) || CLIP_MAX) - 0.03){
+          if (!v.paused) { try { v.pause(); } catch (e){} }
+          if (Math.abs(v.currentTime - target) > 0.15){ try { v.currentTime = target; } catch (e){} }
+          return;
+        }
+        if (v.paused || Math.abs(v.currentTime - target) > 0.4){
+          try { v.currentTime = target; } catch (e){}
+          var pr = v.play();
+          if (pr && pr.catch) pr.catch(function(){});
+        }
+      } else if (!v.paused){
+        try { v.pause(); } catch (e){}
+      }
+    });
+    return any;
+  }
+  function clipPauseAll(){
+    state.scenes.forEach(function(sc, i){
+      if (!sc.clip) return;
+      var v = sc.clip.el;
+      if (v && !v.paused){ try { v.pause(); } catch (e){} }
+    });
+  }
+  function clipSeekActive(){
+    var sc = state.scenes[state.scene];
+    if (!sc || !sc.clip) return;
+    var v = clipElFor(state.scene);
+    if (!v) return;
+    var want = Number(sc.clip.in) || 0;
+    try {
+      if (!v.paused) v.pause();
+      if (Math.abs(v.currentTime - want) > 0.08) v.currentTime = want + 0.04;
+    } catch (e){}
+  }
+
+  /* 원음: 끄면 음소거, 켜면 Web Audio 믹스로 보내 BGM·성우와 함께 녹음에 들어간다 */
+  function applyClipAudio(i){
+    var sc = state.scenes[i];
+    if (!sc || !sc.clip) return;
+    var v = sc.clip.el;
+    var mute = sc.clip.mute !== false;
+    if (!v) return;
+    if (mute){
+      v.muted = true;
+      if (sc.clip.gain) gainTo(sc.clip.gain, 0);
+      return;
+    }
+    var c = ensureAudio();
+    if (!c){ v.muted = false; return; }          /* 오디오 장치가 없으면 스피커로만 */
+    if (!sc.clip.src){
+      try {
+        var src = c.createMediaElementSource(v);
+        var gn = c.createGain();
+        src.connect(gn);
+        gn.connect(AU.mix);
+        sc.clip.src = src; sc.clip.gain = gn;
+      } catch (e){ v.muted = false; return; }
+    }
+    v.muted = false;
+    v.volume = 1;
+    gainTo(sc.clip.gain, 1);
+  }
+
+  /* ── 블록 놓기·빼기·옮기기 ── */
+  function clipMeta(c){
+    return { name:c.name || "컷", dur:Number(c.dur) || 0, in:Number(c.in) || 0,
+             len:Number(c.len) || 0, mute:c.mute !== false, size:Number(c.size) || 0,
+             w:Number(c.w) || 0, h:Number(c.h) || 0 };
+  }
+  function legoSetClip(i, c, silent){
+    var sc = state.scenes[i];
+    if (!sc) return false;
+    if (sc.clip && sc.clip.url && sc.clip.url !== c.url){ try { URL.revokeObjectURL(sc.clip.url); } catch (e){} }
+    var dur = Number(c.dur) || 0;
+    var len = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Math.min(dur || CLIP_MAX, CLIP_MAX)));
+    sc.clip = { name:c.name || "컷", blob:c.blob || null, url:c.url || "", dur:dur, in:0, len:len,
+                mute:c.mute !== false, size:Number(c.size) || 0, w:Number(c.w) || 0, h:Number(c.h) || 0 };
+    sc.dur = len;
+    clipElFor(i);
+    if (!silent){
+      if (c.blob) saveAsset("clip", i, c.blob, sc.clip.name);
+      saveState();
+      toast((i + 1) + "번 블록 — " + sc.clip.name + " (" + len.toFixed(1) + "초)");
+    }
+    return true;
+  }
+  function legoClearClip(i, silent){
+    var sc = state.scenes[i];
+    if (!sc || !sc.clip) return false;
+    if (sc.clip.el){ try { sc.clip.el.pause(); sc.clip.el.removeAttribute("src"); sc.clip.el.load(); sc.clip.el.remove(); } catch (e){} }
+    if (sc.clip.url){ try { URL.revokeObjectURL(sc.clip.url); } catch (e){} }
+    sc.clip = null;
+    sc.dur = 10;
+    dropAsset("clip", i);
+    if (!silent){ buildLego(); refreshAll(); saveState(); toast((i + 1) + "번 블록의 영상 컷을 뺐습니다 — 사진/무드 장면으로 돌아갑니다."); }
+    return true;
+  }
+  function legoEmptyIndex(from){
+    for (var i = Math.max(0, from || 0); i < state.scenes.length; i++){ if (!state.scenes[i].clip) return i; }
+    for (var k = 0; k < state.scenes.length; k++){ if (!state.scenes[k].clip) return k; }
+    return -1;
+  }
+  function legoAddBlock(after){
+    if (state.scenes.length >= LEGO.blockMax){ toast("블록은 " + LEGO.blockMax + "개까지입니다 — 한 편 길이(40~60초)에 맞춰 주세요."); return -1; }
+    var sc = { sub:"", narr:"", mood:"", dur:5, motion:"in", seed:(state.scenes.length + 1), variant:0, img:null, imgName:"",
+               imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false, preset:"", clip:null };
+    var at = (typeof after === "number" && after >= 0) ? after + 1 : state.scenes.length;
+    state.scenes.splice(at, 0, sc);
+    buildSceneList(); buildImageCards(); buildMotionList(); buildLego(); refreshAll(); saveState();
+    return at;
+  }
+  function legoRemoveBlock(i){
+    if (state.scenes.length <= 1){ toast("블록이 하나뿐이라 더 뺄 수 없습니다."); return; }
+    if (!window.confirm((i + 1) + "번 블록을 뺄까요? 자막과 컷이 함께 빠집니다.")) return;
+    var sc = state.scenes[i];
+    if (sc.clip){
+      if (sc.clip.el){ try { sc.clip.el.pause(); sc.clip.el.removeAttribute("src"); sc.clip.el.load(); sc.clip.el.remove(); } catch (e){} }
+      if (sc.clip.url){ try { URL.revokeObjectURL(sc.clip.url); } catch (e){} }
+      dropAsset("clip", i);
+    }
+    if (sc.imgUrl){ try { URL.revokeObjectURL(sc.imgUrl); } catch (e){} }
+    dropAsset("img", i);
+    state.scenes.splice(i, 1);
+    if (state.scene >= state.scenes.length) state.scene = state.scenes.length - 1;
+    reindexAssets(); buildSceneList(); buildImageCards(); buildMotionList(); buildLego(); refreshAll(); saveState();
+  }
+  function reindexAssets(){
+    /* 인덱스가 밀린 뒤 사진·컷을 새 번호에 다시 저장한다(원본이 메모리에 있는 것만) */
+    state.scenes.forEach(function(sc, i){
+      if (sc.imgBlob) saveAsset("img", i, sc.imgBlob, sc.imgName || "");
+      else dropAsset("img", i);
+      if (sc.clip && sc.clip.blob) saveAsset("clip", i, sc.clip.blob, sc.clip.name || "");
+      else dropAsset("clip", i);
+    });
+  }
+  function legoMove(i, dir){
+    var j = i + dir;
+    if (j < 0 || j >= state.scenes.length) return;
+    var S = state.scenes, a = S[i];
+    S[i] = S[j]; S[j] = a;
+    if (state.scene === i) state.scene = j; else if (state.scene === j) state.scene = i;
+    reindexAssets(); buildSceneList(); buildImageCards(); buildMotionList(); buildLego(); refreshAll(); saveState();
+    toast("블록 " + (i + 1) + " ↔ " + (j + 1) + " 순서를 바꿨습니다 — 자막·컷이 함께 움직였습니다.");
+  }
+  function legoDrop(i, clip){
+    if (!clip) return;
+    if (typeof i === "number" && i >= 0){ legoSetClip(i, clip); LEGO.bin = LEGO.bin.filter(function(x){ return x !== clip; }); buildLego(); refreshAll(); return; }
+    var idx = legoEmptyIndex(0);
+    if (idx < 0){ LEGO.bin.push(clip); buildLego(); toast("놓을 빈 블록이 없습니다 — 아래 '가져온 부품'에서 블록을 골라 놓아 주세요."); return; }
+    legoSetClip(idx, clip);
+    LEGO.bin = LEGO.bin.filter(function(x){ return x !== clip; });
+    buildLego(); refreshAll();
+  }
+
+  /* ── 드라이브에서 컷 가져오기 (부품 창고 / 내 드라이브) ── */
+  function legoPick(scope){
+    if (DRIVE.busy || DRIVE.pickerOpen) return;
+    driveShowHint(false);
+    if (!driveOnline()){ driveSetStatus(MSG_DRIVE_NET, "err"); toast(MSG_DRIVE_NET); return; }
+    driveSetBusy(true);
+    driveSetStatus("드라이브 로그인 확인 중…", "wait");
+    driveSignIn().then(function(token){
+      driveSetStatus("드라이브 창을 여는 중…", "wait");
+      return driveLoadPickerApi().then(function(){
+        if (!driveOnline()) throw new Error("offline");
+        legoBuildPicker(token, scope);
+        driveSetStatus(scope === "warehouse" ? "부품 창고에서 컷을 고르세요 — 최대 10개" : "내 드라이브에서 동영상을 고르세요 — 최대 10개", "wait");
+        setBadge("driveBadge", "연결됨", "ok");
+        driveSetBusy(false);
+      });
+    }).catch(function(e){
+      var m = (e && e.message) || "token";
+      DRIVE.pickerOpen = false; driveSetBusy(false);
+      var msg = (!driveOnline() || m === "offline") ? MSG_DRIVE_NET
+        : ((m === "picker" || m === "picker-timeout" || m === "gapi" || m === "script") ? "드라이브 창을 열지 못했습니다. 다시 눌러주세요" : MSG_DRIVE_LOGIN);
+      driveSetStatus(msg, "err"); toast(msg);
+    });
+  }
+  function legoBuildPicker(token, scope){
+    var pk = window.google && google.picker;
+    if (!pk) throw new Error("picker");
+    var view = new pk.DocsView(pk.ViewId.DOCS_VIDEOS);
+    if (view.setMimeTypes) view.setMimeTypes(VIDEO_MIMES);
+    if (scope === "warehouse" && WAREHOUSE.id && view.setParent){
+      try { view.setParent(WAREHOUSE.id); } catch (e){}
+      if (view.setIncludeFolders) view.setIncludeFolders(false);
+    }
+    var pb = new pk.PickerBuilder();
+    pb.setOAuthToken(token);
+    pb.setAppId(DRIVE_APP_ID);
+    if (pb.setMaxItems) pb.setMaxItems(10);
+    if (pb.enableFeature) pb.enableFeature(pk.Feature.MULTISELECT_ENABLED);
+    if (pb.setTitle) pb.setTitle(scope === "warehouse" ? "부품 창고 — 컷을 고르세요 (3~5초로 잘라 씁니다)" : "내 드라이브 — 동영상 고르기");
+    var dk = lsGet(K_GP).trim();
+    if (dk && pb.setDeveloperKey) pb.setDeveloperKey(dk);
+    pb.addView(view);
+    pb.setCallback(function(data){ legoPicked(data, scope); });
+    DRIVE.picker = pb.build();
+    DRIVE.pickerOpen = true;
+    DRIVE.picker.setVisible(true);
+  }
+  function legoPicked(data, scope){
+    DRIVE.pickerOpen = false;
+    var pk = window.google && google.picker, act = pk && pk.Action;
+    if (!data || (act && data.action === act.CANCEL)){ driveSetStatus("선택을 취소했습니다", "wait"); return; }
+    if (act && data.action && data.action !== act.PICKED) return;
+    var docs = (data.docs || []).filter(function(d){ return d && d.id; }).slice(0, 10);
+    if (!docs.length){ driveSetStatus("고른 동영상이 없습니다", "err"); return; }
+    legoImportDocs(docs);
+  }
+  function legoProbeUrl(url){
+    return new Promise(function(resolve){
+      var v = document.createElement("video"), done = false;
+      v.preload = "metadata"; v.muted = true; v.src = url;
+      function fin(){ if (done) return; done = true; resolve({ dur:Number(v.duration) || 0, w:v.videoWidth || 0, h:v.videoHeight || 0 }); }
+      v.onloadedmetadata = fin; v.onerror = fin;
+      setTimeout(fin, 7000);
+    });
+  }
+  function legoImportDocs(docs){
+    if (LEGO.busy) return;
+    LEGO.busy = true;
+    driveSetBusy(true);
+    var okN = 0, failN = 0;
+    var chain = Promise.resolve();
+    docs.forEach(function(doc, k){
+      chain = chain.then(function(){
+        driveSetStatus("동영상 받는 중… (" + (k + 1) + "/" + docs.length + ")", "wait");
+        return driveFetchFile(doc, DRIVE.token).then(function(blob){
+          var url = URL.createObjectURL(blob);
+          return legoProbeUrl(url).then(function(meta){
+            legoDrop(-1, { name:doc.name || ("clip-" + (k + 1) + ".mp4"), blob:blob, url:url,
+                           dur:meta.dur, w:meta.w, h:meta.h, size:blob.size, mute:true, in:0, len:0 });
+            okN++;
+          });
+        }).catch(function(e){
+          if (e && e.auth) driveDropToken();
+          failN++; DRIVE.lastError = (e && e.message) || "fetch";
+        });
+      });
+    });
+    chain.then(function(){
+      LEGO.busy = false; driveSetBusy(false);
+      buildLego(); refreshAll(); saveState();
+      if (okN && !failN){ driveSetStatus("동영상 " + okN + "개를 블록으로 놓았습니다 — 3~5초로 잘라 보세요", "ok"); toast("동영상 " + okN + "개를 블록으로 놓았습니다"); }
+      else if (okN){ driveSetStatus(okN + "개는 들어갔고 " + failN + "개는 실패했습니다", "wait"); }
+      else { driveSetStatus("동영상을 가져오지 못했습니다 — 다시 눌러 주세요", "err"); toast(MSG_DRIVE_FAIL); }
+    });
+  }
+
+  /* ── 블록 UI ── */
+  function legoFitText(){
+    var t = totalSec();
+    if (t < 40) return { txt:(40 - t).toFixed(0) + "초 더 붙이면 40초", cls:"warn" };
+    if (t > 60) return { txt:(t - 60).toFixed(0) + "초 깁니다 — 60초까지", cls:"warn" };
+    return { txt:"40~60초 안 — 좋습니다", cls:"ok" };
+  }
+  function syncLego(){
+    var badge = $("#legoBadge");
+    if (badge) badge.textContent = clipCount() + " 블록 / " + state.scenes.length + "장면";
+    var tot = $("#legoTotal");
+    if (tot) tot.textContent = totalSec().toFixed(1) + "초";
+    var bar = $("#legoBar");
+    if (bar) bar.style.width = Math.min(100, (totalSec() / 60) * 100).toFixed(1) + "%";
+    var fit = $("#legoFit");
+    if (fit){ var f = legoFitText(); fit.textContent = f.txt; fit.className = f.cls; }
+  }
+  function legoThumb(i, cell){
+    var g = cell.getContext("2d");
+    if (!g) return;
+    var R = RATIOS[state.ratio], w = cell.width, h = cell.height;
+    g.clearRect(0, 0, w, h);
+    var sc = state.scenes[i];
+    if (sc && sc.clip){
+      var v = clipElFor(i);
+      if (v && v.videoWidth){ try { drawVideoCover(g, v, w, h, { z:1, dx:0, dy:0 }); return; } catch (e){} }
+    }
+    try { paint(g, w, h, sceneStart(i) + 0.001, { guides:false }); } catch (e){}
+  }
+  function buildLego(){
+    var host = $("#legoList");
+    if (!host) return;
+    host.innerHTML = "";
+    state.scenes.forEach(function(sc, i){
+      var row = document.createElement("div");
+      row.className = "lego";
+      var c = sc.clip;
+      var chips = c ? partChips(c.name) : null;
+      var ratioWarn = c && chips && ratioOfPart(chips.ratio) && ratioOfPart(chips.ratio) !== state.ratio;
+      var name = c ? escHtml(c.name) : "사진·무드 장면 (컷 없음)";
+      var html = '<div class="lthumb"><canvas width="120" height="120" data-lego-thumb="' + i + '"></canvas><span class="lnum">' + (i + 1) + "</span></div>" +
+        '<div class="lmain">' +
+          '<div class="lname" title="' + (c ? escHtml(c.name) : "") + '">' + name + "</div>";
+      if (c && chips && (chips.theme || chips.place)){
+        html += '<div class="lchips">' +
+          (chips.theme ? '<span class="lchip">' + escHtml(chips.theme) + "</span>" : "") +
+          (chips.place ? '<span class="lchip">' + escHtml(chips.place) + "</span>" : "") +
+          (chips.mood ? '<span class="lchip">' + escHtml(chips.mood) + "</span>" : "") +
+          (chips.length ? '<span class="lchip">' + escHtml(chips.length) + "</span>" : "") +
+          (chips.ratio ? '<span class="lchip' + (ratioWarn ? " warn" : "") + '">' + escHtml(chips.ratio) + (ratioWarn ? " · 지금 " + state.ratio : "") + "</span>" : "") +
+          (IS_TEAM && chips.team ? '<span class="lchip">' + escHtml(chips.team) + "</span>" : "") +
+        "</div>";
+      }
+      if (c){
+        var maxIn = Math.max(0, Math.round(((c.dur || CLIP_MAX) - CLIP_MIN) * 10) / 10);
+        var end = Math.min(Number(c.dur) || CLIP_MAX, (Number(c.in) || 0) + (Number(c.len) || CLIP_MIN));
+        html += '<div class="trim"><span>시작</span><input type="range" min="0" max="' + maxIn.toFixed(1) + '" step="0.1" value="' + (Number(c.in) || 0).toFixed(1) + '" data-lego-in="' + i + '" aria-label="' + (i + 1) + '번 블록 시작 지점"><output data-lego-inout="' + i + '">' + (Number(c.in) || 0).toFixed(1) + "s</output></div>" +
+          '<div class="trim"><span>끝</span><input type="range" min="0" max="' + (Number(c.dur) || CLIP_MAX).toFixed(1) + '" step="0.1" value="' + end.toFixed(1) + '" data-lego-end="' + i + '" aria-label="' + (i + 1) + '번 블록 끝 지점"><output data-lego-endout="' + i + '">' + end.toFixed(1) + "s</output></div>" +
+          '<div class="lrow">' +
+            '<span class="lchip">길이 ' + (Number(c.len) || 0).toFixed(1) + "초 (3~5초)</span>" +
+            '<button type="button" class="btn sm ghost mini" data-lego-mute="' + i + '">' + (c.mute === false ? "🔊 원음 켜짐" : "🔇 원음 끔") + "</button>" +
+            '<button type="button" class="btn sm ghost mini" data-lego-up="' + i + '" aria-label="' + (i + 1) + '번 블록 위로">▲</button>' +
+            '<button type="button" class="btn sm ghost mini" data-lego-down="' + i + '" aria-label="' + (i + 1) + '번 블록 아래로">▼</button>' +
+            '<button type="button" class="btn sm ghost mini" data-lego-clear="' + i + '">컷 빼기</button>' +
+          "</div>";
+      } else {
+        html += '<div class="lrow">' +
+            '<button type="button" class="btn sm ghost mini" data-lego-up="' + i + '" aria-label="' + (i + 1) + '번 블록 위로">▲</button>' +
+            '<button type="button" class="btn sm ghost mini" data-lego-down="' + i + '" aria-label="' + (i + 1) + '번 블록 아래로">▼</button>' +
+            '<button type="button" class="btn sm ghost mini" data-lego-del="' + i + '">블록 빼기</button>' +
+          "</div>";
+      }
+      html += '<div class="lnarr" title="' + escHtml(sc.sub || "") + '">' + (sc.sub ? "🎤 " + escHtml(sc.sub) : "자막 없음 — 1단계 대본을 나누거나 아래 버튼으로 채우세요") + "</div>" +
+        "</div>";
+      row.innerHTML = html;
+      row.setAttribute("data-lego-row", String(i));
+      if (i === state.scene) row.classList.add("on");
+      row.addEventListener("click", function(e){
+        if (e.target && /^(BUTTON|INPUT|OUTPUT)$/.test(e.target.tagName)) return;
+        state.scene = i; renderIdle(); syncLegoSelection();
+      });
+      host.appendChild(row);
+      try { legoThumb(i, row.querySelector("[data-lego-thumb]")); } catch (e){}
+    });
+    $all("[data-lego-in]").forEach(function(el){
+      el.addEventListener("input", function(){
+        var i = Number(el.getAttribute("data-lego-in"));
+        var c = state.scenes[i] && state.scenes[i].clip;
+        if (!c) return;
+        var inSec = Number(el.value);
+        var maxIn = Math.max(0, (Number(c.dur) || CLIP_MAX) - CLIP_MIN);
+        inSec = Math.min(inSec, maxIn);
+        var out = el.parentNode.querySelector("[data-lego-inout]");
+        if (out) out.textContent = inSec.toFixed(1) + "s";
+        c.in = Math.round(inSec * 10) / 10;
+        var endEl = document.querySelector('[data-lego-end="' + i + '"]');
+        var end = Math.min(Number(c.dur) || CLIP_MAX, c.in + Math.max(CLIP_MIN, Math.min(CLIP_MAX, Number(c.len) || CLIP_MIN)));
+        if (endEl) endEl.value = end.toFixed(1);
+        c.len = Math.round((end - c.in) * 10) / 10;
+        state.scenes[i].dur = c.len;
+        clipSeekActive(); updateTotals(); saveState();
+      });
+    });
+    $all("[data-lego-end]").forEach(function(el){
+      el.addEventListener("input", function(){
+        var i = Number(el.getAttribute("data-lego-end"));
+        var c = state.scenes[i] && state.scenes[i].clip;
+        if (!c) return;
+        var end = Number(el.value);
+        var bad = false;
+        if (end - c.in < CLIP_MIN){ end = c.in + CLIP_MIN; bad = true; }
+        if (end - c.in > CLIP_MAX){ end = c.in + CLIP_MAX; bad = true; }
+        if (end > (Number(c.dur) || CLIP_MAX)) end = Number(c.dur) || CLIP_MAX;
+        el.value = end.toFixed(1);
+        var out = el.parentNode.querySelector("[data-lego-endout]");
+        if (out) out.textContent = end.toFixed(1) + "s";
+        c.len = Math.round((end - c.in) * 10) / 10;
+        state.scenes[i].dur = c.len;
+        var inEl = document.querySelector('[data-lego-in="' + i + '"]');
+        if (inEl) inEl.max = Math.max(0, ((Number(c.dur) || CLIP_MAX) - CLIP_MIN)).toFixed(1);
+        if (!bad) { clipSeekActive(); }
+        updateTotals(); saveState();
+      });
+    });
+    $all("[data-lego-mute]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = Number(b.getAttribute("data-lego-mute"));
+        var c = state.scenes[i] && state.scenes[i].clip;
+        if (!c) return;
+        c.mute = (c.mute === false);      /* 끄기 ↔ 켜기 */
+        applyClipAudio(i);
+        buildLego(); saveState();
+        toast((i + 1) + "번 블록 원음을 " + (c.mute ? "껐습니다(무음)" : "켰습니다 — BGM·성우와 함께 섞입니다"));
+      });
+    });
+    $all("[data-lego-up]").forEach(function(b){ b.addEventListener("click", function(){ legoMove(Number(b.getAttribute("data-lego-up")), -1); }); });
+    $all("[data-lego-down]").forEach(function(b){ b.addEventListener("click", function(){ legoMove(Number(b.getAttribute("data-lego-down")), 1); }); });
+    $all("[data-lego-clear]").forEach(function(b){ b.addEventListener("click", function(){ legoClearClip(Number(b.getAttribute("data-lego-clear"))); }); });
+    $all("[data-lego-del]").forEach(function(b){ b.addEventListener("click", function(){ legoRemoveBlock(Number(b.getAttribute("data-lego-del"))); }); });
+
+    /* 가져온 부품(아직 놓지 않음) */
+    var bin = $("#legoBin"), bl = $("#legoBinList");
+    if (bin && bl){
+      bin.hidden = !LEGO.bin.length;
+      bl.innerHTML = "";
+      LEGO.bin.forEach(function(clip, k){
+        var row = document.createElement("div");
+        row.className = "bitem";
+        var ch = partChips(clip.name);
+        row.innerHTML = '<span class="bn" title="' + escHtml(clip.name) + '">' + escHtml(clip.name) + " · " + (clip.dur || 0).toFixed(1) + "초</span>" +
+          (ch.ratio ? '<span class="lchip">' + escHtml(ch.ratio) + "</span>" : "") +
+          '<button type="button" class="btn sm mini" data-bin-add="' + k + '">블록으로</button>';
+        bl.appendChild(row);
+      });
+      $all("[data-bin-add]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var clip = LEGO.bin[Number(b.getAttribute("data-bin-add"))];
+          if (!clip) return;
+          var idx = legoAddBlock(state.scenes.length - 1);
+          if (idx >= 0) legoDrop(idx, clip);
+        });
+      });
+    }
+    syncLego();
+  }
+  function syncLegoSelection(){
+    $all("[data-lego-row]").forEach(function(r){
+      r.classList.toggle("on", Number(r.getAttribute("data-lego-row")) === state.scene);
+    });
+  }
+  function legoFillFromScript(){
+    var sents = splitSentences(state.text.script);
+    if (!sents.length){ toast("대본이 비어 있습니다 — 1단계에 대본을 먼저 넣어 주세요."); return; }
+    var n = state.scenes.length;
+    var picks = balanceToN(sents, n);
+    state.scenes.forEach(function(sc, i){ sc.sub = picks[i] || ""; sc.narr = ""; });
+    buildSceneList(); buildLego(); renderIdle(); syncCredit(); markVoiceStale(); saveState();
+    toast("대본을 블록 " + n + "개 순서에 맞춰 자막으로 나눴습니다 — 4단계에서 성우 음성을 만들면 그 순서대로 읽습니다.");
+  }
+  function bindLego(){
+    var pb = $("#legoPartsBtn");
+    if (pb) pb.addEventListener("click", function(){
+      if (!WAREHOUSE.id){ toast("부품 창고 연결 정보가 없습니다 — 내부 작업실에서 열어 주세요."); }
+      legoPick("warehouse");
+    });
+    var mb = $("#legoMineBtn");
+    if (mb) mb.addEventListener("click", function(){ legoPick("mine"); });
+    var ab = $("#legoAddBtn");
+    if (ab) ab.addEventListener("click", function(){ legoAddBlock(state.scene); });
+    var sb = $("#legoSplitBtn");
+    if (sb) sb.addEventListener("click", legoFillFromScript);
+  }
+
+
+  /* v3.3 — 검증용 짧은 컷 만들기(브라우저 안에서 캔버스→WebM). 실제 사용 흐름은 드라이브 Picker 다. */
+  function demoClip(sec, name){
+    return new Promise(function(resolve, reject){
+      try {
+        var W = 320, H = 180, cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        var g = cv.getContext("2d"), t0 = performance.now();
+        var st = cv.captureStream(30);
+        var mime = (window.MediaRecorder && MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) ? "video/webm;codecs=vp9" : "video/webm";
+        var mr = new MediaRecorder(st, { mimeType:mime, videoBitsPerSecond: 900000 });
+        var chunks = [];
+        mr.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function(){
+          var blob = new Blob(chunks, { type:"video/webm" });
+          var url = URL.createObjectURL(blob);
+          legoProbeUrl(url).then(function(meta){
+            legoDrop(-1, { name:name || ("test_" + sec + "s_916_C.webm"), blob:blob, url:url,
+                           dur:meta.dur, w:meta.w || W, h:meta.h || H, size:blob.size, mute:true, in:0, len:0 });
+            buildLego(); refreshAll();
+            resolve({ dur:meta.dur, size:blob.size });
+          });
+        };
+        mr.start(100);
+        var iv = setInterval(function(){
+          var el = (performance.now() - t0) / 1000;
+          g.fillStyle = "hsl(" + Math.round(el * 90) + ",70%,45%)"; g.fillRect(0, 0, W, H);
+          g.fillStyle = "#fff"; g.font = "bold 22px sans-serif"; g.fillText("TEST " + el.toFixed(1) + "s", 14, H / 2);
+          if (el >= sec){ clearInterval(iv); try { mr.stop(); } catch (e){} }
+        }, 33);
+      } catch (e){ reject(e); }
+    });
+  };
+
   function init(){
     applyModeCopy();          /* v3.2 — 대외(public) 화면 문구·팀 표시 정리 */
     restored = loadState();
@@ -6705,8 +7399,11 @@
     buildSceneList();
     buildImageCards();
     buildMotionList();
+    buildLego();              /* v3.3 — 레고 블록 조립판 */
     buildShapeButtons();
     bindAll();
+    bindLego();               /* v3.3 */
+    bindLockBtn();            /* v3.3 — 내부 작업실 잠그기 */
     bindApi();
     bindDrive();
     reflectAudioSwitches();
@@ -7252,7 +7949,7 @@
      ══════════════════════════════════════════════════════════ */
   var LAST = { video: null, videoName: "", videoMode: "", videoType: "", videoUrl: "", bytes: 0, at: 0, videoW: 0, videoH: 0, duration: 0 };
   var DRVU = {
-    busy: false, folders: { B: "[팀폴더ID_B]" }, resolved: {},
+    busy: false, folders: {}, resolved: {},   /* v3.3 — 팀 폴더 ID는 내부 금고에서만 온다 */
     lastStatus: "", lastKind: "", items: [], uploaded: 0, failed: 0
   };
 
@@ -7483,7 +8180,7 @@
     var sents = pkgSentences(narr.join(" "));
     return { title:title, topic:topic, tagline:tagline, price:price, subs:subs, narr:narr,
              intro:sents.slice(0, 2).join(" "), total:total, n:n,
-             which: state.mode === "long" ? "롱폼" : "숏폼", team: IS_TEAM ? (TEAMS[state.team] || "[A팀]") : "" };
+             which: state.mode === "long" ? "롱폼" : "숏폼", team: IS_TEAM ? (TEAMS[state.team] || "") : "" };
   }
   function pkgFileBase(lang){
     var c = pkgContext();
@@ -7806,7 +8503,7 @@
         return (t === cur) ? ("<b>" + escHtml(name) + "</b> (지금 팀)") : escHtml(name);
       });
       var ids = DRVU.folders[cur] ? (" · 폴더 ID <code>" + escHtml(String(DRVU.folders[cur])) + "</code>") : " · 연결하면 폴더를 찾아 올립니다";
-      note.innerHTML = "보관실 " + parts.join(" · ") + ids;
+      note.innerHTML = "팀 폴더 " + parts.join(" · ") + ids;
     }
     syncBgmKit();
   }
@@ -7934,7 +8631,7 @@
             return driveUploadOne(token, job, parent).catch(function(e){
               if (e && e.auth) throw e;
               if (e && e.net) throw e;
-              /* 보관실 폴더에 쓸 권한이 없으면(403·404) 루트에 다시 올린다 */
+              /* 팀 폴더에 쓸 권한이 없으면(403·404) 루트에 다시 올린다 */
               if (parent && (e.status === 403 || e.status === 404)){
                 return driveUploadOne(token, job, "").then(function(f){ if (f) f.__root = true; return f; });
               }
@@ -7942,7 +8639,7 @@
             }).then(function(f){
               if (!f) return;
               var link = f.webViewLink ? ' · <a href="' + escHtml(f.webViewLink) + '" target="_blank" rel="noopener">파일 열기 ↗</a>' : "";
-              driveUploadRemember(job.kind, f, link, f.__root ? "보관실 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다" : "");
+              driveUploadRemember(job.kind, f, link, f.__root ? "팀 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다" : "");
             });
           });
         });
@@ -8086,7 +8783,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.2.2",          /* v3.2.2 — 3단계 비율↔6단계 채널 즉시 연동 · 화면 버전 라벨 v3.2.2 통일 · 검증 체크리스트 zh 문구 순화 */
+    patch: "3.3",          /* v3.2.2 — 3단계 비율↔6단계 채널 즉시 연동 · 화면 버전 라벨 v3.2.2 통일 · 검증 체크리스트 zh 문구 순화 */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
@@ -8354,7 +9051,10 @@
         return r.width > 1 && r.height > 1 && st.display !== "none" && st.visibility !== "hidden" && Number(st.opacity) > 0.05;
       }
       function norm(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
-      var FORBID = ["[A팀]","[B팀]","[C팀]","[D팀]","보관실","[내부계정]","Korea25c","[내부상황판]","/hub/","studio 포털","수석자문","[이름]","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"];
+      /* v3.3 — 금지어 목록은 팀 이름·내부 계정을 소스에 두지 않도록 실행 중에 만든다 */
+      var FORBID = ["보관실","[내부상황판]","/hub/","studio 포털","수석자문","🔑 API","API 키","GEMINI_API_KEY","Google Apps Script","RMS","CDN 0","네트워크 0","팀 월 한도","Lite"]
+        .concat(TEAM_ORDER.map(function(t){ return (TEAMS[t] || "") + ""; }).filter(function(n){ return n && n !== "A" && n !== "B" && n !== "C" && n !== "D"; }))
+        .concat(VAULT && VAULT.drive && VAULT.drive.account ? [VAULT.drive.account, String(VAULT.drive.account).split("@")[0]] : []);
       var bodyText = norm(document.body.innerText || "");
       var found = FORBID.filter(function(w){ return bodyText.indexOf(w) >= 0; });
       var verHits = (bodyText.match(/v3\.[0-9]/g) || []);
@@ -8382,7 +9082,7 @@
       /* drvSync 4팀 목록(내부 모드) */
       var drvNote = norm($("#drvWhereNote") ? $("#drvWhereNote").textContent : "");
       var teamCounts = {};
-      ["[A팀]","[B팀]","[C팀]","[D팀]"].forEach(function(n){ teamCounts[n] = drvNote.split(n).length - 1; });
+      TEAM_ORDER.forEach(function(t){ if (TEAMS[t]) teamCounts[TEAMS[t]] = drvNote.split(TEAMS[t]).length - 1; });
       /* 프로젝트 카드 시각(KST) */
       var firstMeta = $(".projlist .pmeta") ? norm($(".projlist .pmeta").textContent) : "";
       var nowKst = kstNowShort();
@@ -8607,6 +9307,45 @@
     },
     driveStart: driveStart,
     driveImport: function(docs, startIndex){ driveImportDocs(docs || [], startIndex || 0); },
+    /* ── v3.3 검증용 — 내부 금고·레고 블록 조립 ── */
+    v33: function(){
+      return {
+        version: VERSION, mode: MODE, vaultOpen: !!VAULT,
+        warehouse: WAREHOUSE.id ? { linked: true, name: WAREHOUSE.name } : { linked: false },
+        teams: TEAM_ORDER.map(function(t){ return TEAMS[t]; }),
+        teamStore: FOOT_DRIVE[state.team] || "",
+        teamDriveLinked: !!VAULT_ACCOUNT,
+        clips: clipCount(), blocks: state.scenes.length, total: totalSec(), bin: LEGO.bin.length,
+        starters: { keys: Object.keys(TEAM_STARTERS || {}).length, bTitle: ((TEAM_STARTERS.B || {}).short || {}).title || "" },
+        fit: legoFitText(),
+        gate: { present: !!$("#teamGate"), visible: !!($("#teamGate") && !$("#teamGate").hidden), locked: document.body.classList.contains("team-locked") },
+        list: state.scenes.map(function(sc, i){
+          return { i:i, dur:Number(sc.dur) || 0, sub:sc.sub || "",
+                   clip: sc.clip ? { name:sc.clip.name, in:Number(sc.clip.in) || 0, len:Number(sc.clip.len) || 0,
+                                     mute: sc.clip.mute !== false, hasBlob: !!sc.clip.blob,
+                                     ready: !!(sc.clip.el && sc.clip.el.readyState >= 2),
+                                     w: Number(sc.clip.w) || 0, h: Number(sc.clip.h) || 0 } : null };
+        })
+      };
+    },
+    v33SetClip: function(sec, name){ return demoClip(sec, name); },
+    v33Range: function(i, a, b){
+      var sc = state.scenes[i];
+      if (!sc || !sc.clip) return false;
+      var d = Number(sc.clip.dur) || CLIP_MAX;
+      var inSec = clampNum(Number(a), 0, Math.max(0, d - CLIP_MIN));
+      var end = clampNum(Number(b), inSec + CLIP_MIN, Math.min(d, inSec + CLIP_MAX));
+      sc.clip.in = Math.round(inSec * 10) / 10;
+      sc.clip.len = Math.round((end - inSec) * 10) / 10;
+      sc.dur = sc.clip.len;
+      buildLego(); renderIdle(); updateTotals(); saveState();
+      return { in:sc.clip.in, len:sc.clip.len };
+    },
+    v33Move: function(i, dir){ legoMove(i, dir); return true; },
+    v33Mute: function(i){ var sc = state.scenes[i]; if (!sc || !sc.clip) return false; sc.clip.mute = (sc.clip.mute === false); applyClipAudio(i); buildLego(); saveState(); return { mute: sc.clip.mute }; },
+    v33Fill: function(){ legoFillFromScript(); return true; },
+    v33AddBlock: function(){ return legoAddBlock(state.scene); },
+    v33Remove: function(i){ legoRemoveBlock(typeof i === "number" ? i : state.scenes.length - 1); return true; },
     goStep: function(n){ goStep(n); },
     play: startPlay,
     stop: function(){ stopPlay(); renderIdle(); },
@@ -8627,9 +9366,9 @@
   };
 
   if (document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    init();
+    boot();
   }
 })();
 </script>
