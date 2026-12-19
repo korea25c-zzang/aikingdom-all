@@ -8799,7 +8799,7 @@
       phHead: "🌏 Distribution copy · 5 languages",
       note: "Builds copy from the original Korean and generates the same structure in <b>English, Japanese, Vietnamese and Spanish</b>. <b>Chinese is not included.</b> Titles and scene lines stay in the original Korean — edit the fields directly if you need to.",
       langLabel: "Language", langSegAria: "Distribution language",
-      langLabels: { ko:"Korean", en:"English", ja:"Japanese", vi:"Vietnamese", es:"Spanish" },
+      langLabels: { ko:"Korean", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" },
       scopeNote: "<b>Localization scope</b> — disclosures, CTA and hashtags are localized into the selected language (title and body keep the source text you entered).",
       channelLabel: "Channel", videoRatio: "Video {ratio}",
       channels: { youtube_long:"YouTube long-form", youtube_shorts:"YouTube Shorts", wordpress:"WordPress blog", naver_blog:"Naver blog", naver_clip:"Naver Clip", threads:"Threads" },
@@ -8847,7 +8847,7 @@
       phHead: "🌏 配信用コピー・5言語",
       note: "韓国語の原文からコピーを作り、同じ構成を<b>英語・日本語・ベトナム語・スペイン語</b>でも作成します。<b>中国語は含めません。</b>タイトルとシーンの文は原文（韓国語）のままです。必要なら欄で直接書き換えてください。",
       langLabel: "言語", langSegAria: "配信言語",
-      langLabels: { ko:"韓国語", en:"英語", ja:"日本語", vi:"ベトナム語", es:"スペイン語" },
+      langLabels: { ko:"韓国語", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" },
       scopeNote: "<b>ローカライズ範囲</b> — 注意書き・CTA・ハッシュタグが選択した言語になります（タイトル・本文は入力した原文のままです）。",
       channelLabel: "チャンネル", videoRatio: "動画 {ratio}",
       channels: { youtube_long:"YouTube ロング", youtube_shorts:"YouTube ショート", wordpress:"WordPress ブログ", naver_blog:"Naver ブログ", naver_clip:"Naver クリップ", threads:"Threads" },
@@ -8895,7 +8895,7 @@
       phHead: "🌏 Nội dung phân phối · 5 ngôn ngữ",
       note: "Tạo nội dung từ bản gốc tiếng Hàn và dựng cùng cấu trúc bằng <b>tiếng Anh, tiếng Nhật, tiếng Việt và tiếng Tây Ban Nha</b>. <b>Không bao gồm tiếng Trung.</b> Tiêu đề và câu từng cảnh giữ nguyên bản gốc tiếng Hàn — hãy sửa trực tiếp trong ô nếu cần.",
       langLabel: "Ngôn ngữ", langSegAria: "Ngôn ngữ phân phối",
-      langLabels: { ko:"Tiếng Hàn", en:"Tiếng Anh", ja:"Tiếng Nhật", vi:"Tiếng Việt", es:"Tiếng Tây Ban Nha" },
+      langLabels: { ko:"Tiếng Hàn", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" },
       scopeNote: "<b>Phạm vi bản địa hóa</b> — thông báo, CTA và hashtag được đổi sang ngôn ngữ đã chọn (tiêu đề và nội dung giữ nguyên bản gốc bạn đã nhập).",
       channelLabel: "Kênh", videoRatio: "Video {ratio}",
       channels: { youtube_long:"YouTube video dài", youtube_shorts:"YouTube Shorts", wordpress:"Blog WordPress", naver_blog:"Blog Naver", naver_clip:"Naver Clip", threads:"Threads" },
@@ -8943,7 +8943,7 @@
       phHead: "🌏 Textos de distribución · 5 idiomas",
       note: "Crea los textos a partir del original en coreano y genera la misma estructura en <b>inglés, japonés, vietnamita y español</b>. <b>No se incluye el chino.</b> El título y las frases de las escenas se quedan en el coreano original; edítalos directamente en los campos si lo necesitas.",
       langLabel: "Idioma", langSegAria: "Idioma de distribución",
-      langLabels: { ko:"Coreano", en:"Inglés", ja:"Japonés", vi:"Vietnamita", es:"Español" },
+      langLabels: { ko:"Coreano", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" },
       scopeNote: "<b>Alcance de localización</b> — avisos, CTA y hashtags se localizan al idioma elegido (el título y el cuerpo conservan el original que escribiste).",
       channelLabel: "Canal", videoRatio: "Vídeo {ratio}",
       channels: { youtube_long:"YouTube largo", youtube_shorts:"YouTube Shorts", wordpress:"Blog WordPress", naver_blog:"Blog Naver", naver_clip:"Naver Clip", threads:"Threads" },
@@ -9712,7 +9712,7 @@
       return drvTarget(token).then(function(target){
         var parent = target.id;
         drvSetStatus("올리는 중 — " + target.label + (jobs.length ? " · " + jobs.length + "개 파일" : ""), "wait");
-        if (target.created) drvItemRow("note", "새 폴더 ‘" + escHtml(target.want || PUBLIC_FOLDER_NAME) + "’를 만들어 그 안에 저장합니다.", "");
+        if (target.created) drvItemRow("note", "‘" + escHtml(target.want || PUBLIC_FOLDER_NAME) + "’ 폴더를 새로 만들어 그 안에 저장합니다.", "");
         if (target.missing) drvItemRow("note", target.folderFailed
           ? ("‘" + escHtml(target.want || PUBLIC_FOLDER_NAME) + "’ 폴더를 만들지 못해 <b>내 드라이브 루트</b>에 올립니다.")
           : ("‘" + escHtml(target.want || "") + "’ 폴더를 찾지 못해 <b>내 드라이브 루트</b>에 올립니다."), "");
