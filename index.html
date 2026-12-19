@@ -31,7 +31,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FACC15' text-anchor='middle'%3EAi%3C/text%3E%3C/svg%3E">
 <!--
   ============================================================================
-   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.5 (2026-12-19 · 3단계)
+   Ai KingDom 올인원 스튜디오 · all.korea24c.com · v3.6 (2026-12-19 · 3단계)
+   - v3.6 (P2 보완 · 2026-12-19): ① 드라이브 이어올리기 진행률(%) — 8MB 조각마다 ‘올리는 중 (1/3) — 38% · 영상 · 조각 2/12’
+     ② 파일명 정리 — 해상도 중복(_1080p_1080p) 제거, 포스터·SRT 이름을 영상과 같은 기준({제목}_{비율}_{해상도}_{lang})으로 통일
+     ③ 공개 모드 드라이브 저장 — 전용 폴더 ‘AiKingDom_완성작’ 자동 생성/재사용(폴더 생성 실패 시에만 루트 + 안내)
+     ④ 새 프로젝트는 늘 기본(숏폼 5장면 · 9:16)으로 초기화 ⑤ 롱폼에서는 레고 40~60초 안내를 띄우지 않음
+     ⑥ 6단계 5개국어 배포 문안 — 비한국어 선택 시 남아 있던 한국어 고정 문구·경고·버튼·툴팁·문안 골격까지 번역
+     ⑦ 저장 완료 뒤 상태줄(#recText)을 완료 문구로 갱신 ⑧ 파일명 언어 태그는 문안 언어(PKG.lang)가 아니라 실제 음성·영상 언어(ko) 기준
+     ⑨ 숏폼↔롱폼 전환 시 직접 쓴 대본이 있으면 확인(confirm) 후 전환
    - v3.5 (P1 수리 · 2026-12-19): ① 소리 — 실시간 캡처 대신 OfflineAudioContext 로 전 길이를 한 번에
      렌더(성우·BGM·덕킹·페이드·블록 원음)한 뒤 Opus 로 압축 → 오디오 누락 0%(기존 36% 누락 해결)
      ② 화면 — 1/30초 고정 스텝으로 프레임을 그려 VideoEncoder(VP9/VP8)로 인코딩하고 자체 WebM muxer
@@ -800,7 +807,7 @@
       <a class="btn ghost" href="./">대외 화면으로</a>
     </div>
     <p class="tgstat" id="tgStat" role="status" aria-live="polite"></p>
-    <p class="tgfoot">잊었을 때는 내부 운영팀에 열쇠말 재발급을 요청하세요. · <span id="tgVer">v3.5</span></p>
+    <p class="tgfoot">잊었을 때는 내부 운영팀에 열쇠말 재발급을 요청하세요. · <span id="tgVer">v3.6</span></p>
   </div>
 </div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -816,7 +823,7 @@
     </a>
     <span class="adv" id="advTop" data-team-only data-tk="t1"></span>
     <span class="assign" id="assignTop" data-team-only title="지금 배정된 팀 — 팀을 바꾸면 이 표시가 바로 바뀝니다" aria-live="polite" data-tk="t2"></span>
-    <span class="ver" id="verTag" data-team-only data-tk="t3">v3.5</span>
+    <span class="ver" id="verTag" data-team-only data-tk="t3">v3.6</span>
     <button type="button" class="lnk" id="lockBtn" data-team-only title="내부 작업실을 잠그고 대외 화면으로 돌아갑니다">🔒 잠그기</button>
     <button type="button" class="savechip" id="saveChip" title="프로젝트 자동 저장 — 누르면 6단계 저장 목록으로 갑니다"><span id="saveChipText">저장 준비</span></button>
     <span class="tcstat wait" id="tcHead" title="성우 음성 연결 상태"><span class="hdot" aria-hidden="true"></span><span id="tcHeadText">타입캐스트 연결 확인 중…</span></span>
@@ -1194,9 +1201,9 @@
           <label class="fl" for="drvWhere">올릴 곳</label>
           <select class="inp" id="drvWhere">
             <option value="team" data-team-only data-tk="t14"></option>
-            <option value="root" data-pub="내 Google 드라이브" data-tk="p28">내 Google 드라이브</option>
+            <option value="root" data-pub="내 Google 드라이브 › AiKingDom_완성작" data-tk="p28">내 Google 드라이브</option>
           </select>
-          <p class="hint" id="drvWhereNote" data-pub="영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다." data-tk="p29">영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다.</p>
+          <p class="hint" id="drvWhereNote" data-pub="영상·자막·포스터를 <b>내 Google 드라이브의 ‘AiKingDom_완성작’ 폴더</b>에 저장합니다(폴더가 없으면 자동으로 만듭니다). 연결하면 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다." data-tk="p29">영상·자막·포스터를 <b>내 Google 드라이브</b>에 저장합니다. 연결하면 내 드라이브에 파일이 만들어지고, 목록에서 <b>파일 열기</b>로 바로 확인할 수 있습니다.</p>
           <div class="drvrow">
             <button type="button" class="btn sm gold" id="drvConnectBtn">🔗 구글 드라이브 연결하기</button>
             <button type="button" class="btn sm" id="drvUploadBtn" data-pub="☁ 드라이브에 저장" data-tk="p30">☁ 드라이브에 저장</button>
@@ -1204,60 +1211,60 @@
           <p class="drvstat" id="drvStat" role="status" aria-live="polite" hidden></p>
           <ul class="drvlist" id="drvList"></ul>
           <div class="pkgbox" id="pkgBox">
-            <div class="ph">🌏 배포 문안 · 5개국어<span class="badge2" id="pkgBadge">ko · 기본</span></div>
-            <p class="hint" id="pkgNote">한국어 원문으로 문안을 만들고, 같은 구조를 <b>영어·일본어·베트남어·스페인어</b>로도 만듭니다. <b>중국어는 넣지 않습니다.</b> 제목·장면 문장은 원문(한국어)을 그대로 두었으니, 필요하면 칸에서 직접 고쳐 쓰세요.</p>
+            <div class="ph"><span data-pkg="phHead">🌏 배포 문안 · 5개국어</span><span class="badge2" id="pkgBadge">ko · 기본</span></div>
+            <p class="hint" id="pkgNote" data-pkg="note">한국어 원문으로 문안을 만들고, 같은 구조를 <b>영어·일본어·베트남어·스페인어</b>로도 만듭니다. <b>중국어는 넣지 않습니다.</b> 제목·장면 문장은 원문(한국어)을 그대로 두었으니, 필요하면 칸에서 직접 고쳐 쓰세요.</p>
 
-            <label class="fl">언어 <span class="cnt" id="pkgLangCnt">1 / 5</span></label>
-            <div class="langseg" id="langSeg" role="group" aria-label="배포 언어">
+            <label class="fl"><span data-pkg="langLabel">언어</span> <span class="cnt" id="pkgLangCnt">1 / 5</span></label>
+            <div class="langseg" id="langSeg" role="group" aria-label="배포 언어" data-pkg-aria="langSegAria">
               <button type="button" data-lang="ko" class="on" aria-pressed="true">한국어</button>
               <button type="button" data-lang="en" aria-pressed="false">English</button>
               <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
               <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
               <button type="button" data-lang="es" aria-pressed="false">Español</button>
             </div>
-            <p class="pkgscope" id="pkgScopeNote"><b>현지화 범위</b> — 고지·CTA·해시태그가 선택 언어로 현지화됩니다 (제목·본문은 입력한 원문 유지).</p>
+            <p class="pkgscope" id="pkgScopeNote" data-pkg="scopeNote"><b>현지화 범위</b> — 고지·CTA·해시태그가 선택 언어로 현지화됩니다 (제목·본문은 입력한 원문 유지).</p>
 
-            <label class="fl" for="pkgChannel">채널 <span class="cnt" id="pkgChannelRatio">영상 9:16</span></label>
+            <label class="fl" for="pkgChannel"><span data-pkg="channelLabel">채널</span> <span class="cnt" id="pkgChannelRatio">영상 9:16</span></label>
             <select class="inp" id="pkgChannel">
-              <option value="youtube_long">유튜브 롱폼</option>
-              <option value="youtube_shorts">유튜브 쇼츠</option>
-              <option value="wordpress">워드프레스 블로그</option>
-              <option value="naver_blog">네이버 블로그</option>
-              <option value="naver_clip">네이버 클립</option>
-              <option value="threads">스레드</option>
+              <option value="youtube_long" data-pkg-ch="youtube_long">유튜브 롱폼</option>
+              <option value="youtube_shorts" data-pkg-ch="youtube_shorts">유튜브 쇼츠</option>
+              <option value="wordpress" data-pkg-ch="wordpress">워드프레스 블로그</option>
+              <option value="naver_blog" data-pkg-ch="naver_blog">네이버 블로그</option>
+              <option value="naver_clip" data-pkg-ch="naver_clip">네이버 클립</option>
+              <option value="threads" data-pkg-ch="threads">스레드</option>
             </select>
             <p class="hint" id="pkgChannelNote">1단계 비율에 맞춰 자동 선택됩니다 — 직접 바꾸면 그대로 유지합니다.</p>
 
-            <label class="fl" for="srcUrl">원문 URL <span class="cnt" id="srcUrlState">필수</span></label>
-            <input class="inp" id="srcUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://blog.naver.com/... (자료 원문 주소)">
+            <label class="fl" for="srcUrl"><span data-pkg="srcUrlLabel">원문 URL</span> <span class="cnt" id="srcUrlState">필수</span></label>
+            <input class="inp" id="srcUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://blog.naver.com/... (자료 원문 주소)" data-pkg-ph="srcPlaceholder">
 
-            <div class="swrow"><span>금액·날짜·숫자 <b>2회 이상 대조</b> 완료</span><label class="switch"><input type="checkbox" id="swVerified" aria-label="금액 날짜 숫자 2회 이상 대조 완료"><span class="tr"></span><span class="kn"></span></label></div>
-            <div class="swrow"><span>공공누리 제4유형(변경금지) 자료 포함</span><label class="switch"><input type="checkbox" id="swPublicNuri" aria-label="공공누리 제4유형 자료 포함"><span class="tr"></span><span class="kn"></span></label></div>
-            <div class="swrow"><span>제휴(쿠팡·네이버) 링크 사용</span><label class="switch"><input type="checkbox" id="swAffiliate" aria-label="제휴 링크 사용"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow"><span data-pkg="swVerified">금액·날짜·숫자 <b>2회 이상 대조</b> 완료</span><label class="switch"><input type="checkbox" id="swVerified" aria-label="금액 날짜 숫자 2회 이상 대조 완료" data-pkg-aria="swVerifiedAria"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow"><span data-pkg="swPublicNuri">공공누리 제4유형(변경금지) 자료 포함</span><label class="switch"><input type="checkbox" id="swPublicNuri" aria-label="공공누리 제4유형 자료 포함" data-pkg-aria="swPublicNuriAria"><span class="tr"></span><span class="kn"></span></label></div>
+            <div class="swrow"><span data-pkg="swAffiliate">제휴(쿠팡·네이버) 링크 사용</span><label class="switch"><input type="checkbox" id="swAffiliate" aria-label="제휴 링크 사용" data-pkg-aria="swAffiliateAria"><span class="tr"></span><span class="kn"></span></label></div>
             <div class="swrow" data-team-only data-tk="t15"></div>
             <p class="hint" id="affNote">공공누리 제4유형을 켜면 제휴 링크는 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.</p>
 
-            <p class="fl">검증 5항목 <span class="cnt" id="pkgCheckCnt">0 / 5</span></p>
+            <p class="fl"><span data-pkg="checkLabel">검증 5항목</span> <span class="cnt" id="pkgCheckCnt">0 / 5</span></p>
             <ul class="checklist" id="pkgCheck"></ul>
             <ul class="warnlist" id="pkgWarn"></ul>
 
-            <label class="fl" for="pkgTitle">제목 <span class="cnt" id="pkgTitleCnt">0자</span></label>
+            <label class="fl" for="pkgTitle"><span data-pkg="titleLabel">제목</span> <span class="cnt" id="pkgTitleCnt">0자</span></label>
             <input class="inp" id="pkgTitle" type="text" autocomplete="off">
 
-            <label class="fl" for="pkgYt">설명란 — 요약 · CTA · 원문 URL · AI 표시 · 해시태그</label>
-            <textarea class="pkgtext" id="pkgYt" rows="12" aria-label="설명란 문안"></textarea>
+            <label class="fl" for="pkgYt" data-pkg="descLabel">설명란 — 요약 · CTA · 원문 URL · AI 표시 · 해시태그</label>
+            <textarea class="pkgtext" id="pkgYt" rows="12" aria-label="설명란 문안" data-pkg-aria="descAria"></textarea>
 
-            <label class="fl" for="pkgPinned">고정댓글</label>
-            <textarea class="pkgtext" id="pkgPinned" rows="3" aria-label="고정댓글 문안"></textarea>
+            <label class="fl" for="pkgPinned" data-pkg="pinLabel">고정댓글</label>
+            <textarea class="pkgtext" id="pkgPinned" rows="3" aria-label="고정댓글 문안" data-pkg-aria="pinAria"></textarea>
 
             <div class="copyrow">
-              <button type="button" class="btn sm gold" id="pkgYtCopy">이 언어 복사</button>
-              <button type="button" class="btn sm" id="pkgAllCopy">5개 언어 전체 복사</button>
-              <button type="button" class="btn sm ghost" id="pkgRefreshBtn">문안 다시 만들기</button>
+              <button type="button" class="btn sm gold" id="pkgYtCopy" data-pkg="copyOne">이 언어 복사</button>
+              <button type="button" class="btn sm" id="pkgAllCopy" data-pkg="copyAll">5개 언어 전체 복사</button>
+              <button type="button" class="btn sm ghost" id="pkgRefreshBtn" data-pkg="refresh">문안 다시 만들기</button>
             </div>
-            <p class="hint" id="pkgFileNote">파일명 규격 — <b>{제목}_{비율}_{해상도}_{lang}</b> · 예: <code id="pkgFileName">…</code></p>
-            <p class="hint" id="pkgSrtNote">자막 파일 — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code></p>
-            <p class="hint" id="pkgMetaNote">유튜브 제목은 60자 이내, 블로그 제목은 월·계절 + 지역 + 마감(D-Day)을 넣습니다.</p>
+            <p class="hint" id="pkgFileNote" data-pkg="fileNote">파일명 규격 — <b>{제목}_{비율}_{해상도}_{lang}</b> · 예: <code id="pkgFileName">…</code></p>
+            <p class="hint" id="pkgSrtNote" data-pkg="srtNote">자막 파일 — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code></p>
+            <p class="hint" id="pkgMetaNote" data-pkg="metaNote">유튜브 제목은 60자 이내, 블로그 제목은 월·계절 + 지역 + 마감(D-Day)을 넣습니다.</p>
           </div>
           <button type="button" class="btn sm ghost" id="pubPlanBtn" data-public-only aria-expanded="false">유료 플랜 안내 보기</button>
           <div class="planbox" id="pubPlanBox" data-public-only hidden>
@@ -1352,7 +1359,7 @@
   /* ══════════════════════════════════════════════════════════
      0. 기본값 · 상태
      ══════════════════════════════════════════════════════════ */
-  var VERSION = "3.5";
+  var VERSION = "3.6";
   /* v3.2 — 내·외부 모드: 기본 public(대외) · ?mode=team 이면 internal(내부 작업실) */
   var MODE = (document.documentElement.getAttribute("data-mode") === "internal") ? "internal" : "public";
   var IS_TEAM = MODE === "internal";
@@ -1620,6 +1627,17 @@
   function setMode(m, silent){
     m = (m === "long") ? "long" : "short";
     var changed = (m !== state.mode);
+    /* v3.6 — 작업 중인 대본(직접 쓴 글)이 있으면 숏폼↔롱폼 전환 전에 확인한다(바로 재분할해 덮어쓰지 않는다) */
+    if (!silent && changed){
+      var curScript = String(state.text.script || "").trim();
+      if (curScript && !sampleScriptMap()[curScript]){
+        var mName = (m === "long") ? "롱폼(11장면 · 110초 · 16:9)" : "숏폼(5장면 · 50초 · 9:16)";
+        if (!window.confirm("지금 작업 중인 대본이 있습니다.\n" + mName + "으로 바꾸면 대본·장면이 새 길이에 맞춰 다시 나뉩니다.\n계속 바꿀까요?")){
+          syncModeUI();   /* 취소하면 버튼 표시도 원래 모드로 되돌린다 */
+          return;
+        }
+      }
+    }
     state.mode = m;
     var sample = String(state.text.script || "").trim();
     var isSample = !sample || !!sampleScriptMap()[sample];
@@ -3160,13 +3178,16 @@
 
       /* 5) 저장 완료 — 기존 저장 경로와 같은 이름·기록·카드 갱신 */
       var mimeFinal = "video/webm", ext = "webm";
-      var name = pkgFileBase(PKG.lang || "ko") + "." + ext;
+      var name = pkgFileBase(videoLang()) + "." + ext;   /* v3.6 — 언어 태그는 실제 영상·음성 언어(ko) 기준 */
       var recDur = Math.round(T * 10) / 10;
       LAST.duration = recDur;
       LAST.fastSave = { engine: "fast30", codec: res.codecId, fps: FAST.fps, frames: res.count,
                         elapsedSec: Math.round((Date.now() - startedAt) / 100) / 10,
                         audio: !!audioPack, audioSec: audioPack ? Math.round(audioPack.chunks.length * 0.02 * 10) / 10 : 0,
                         mode: mode, at: new Date().toISOString() };
+      /* v3.6 — 완료 뒤에도 상태줄(#recText)에 ‘파일 묶는 중…’이 남지 않게 완료 문구로 갱신 */
+      setText("recText", (mode === "final" ? "1080p 최종 저장 완료" : "480p 초안 저장 완료") + " — " + name + " · " + fmtMB(blob.size) + " · " + recDur.toFixed(1) + "초");
+      setText("recFlagText", "저장 완료");
       cleanupRec();
       download(blob, name);
       rememberSavedVideo(blob, name, mode, mimeFinal, dims);
@@ -3175,8 +3196,9 @@
       var wasCanceled = !!(e && (e.canceled || e.message === "canceled")) || rec.canceled;
       try { cleanupRec(); } catch (e2){}
       renderIdle();
-      if (wasCanceled){ toast("저장을 중단했습니다 — 파일을 만들지 않았습니다."); return; }
+      if (wasCanceled){ setText("recText", "저장을 중단했습니다 — 파일을 만들지 않았습니다."); toast("저장을 중단했습니다 — 파일을 만들지 않았습니다."); return; }
       var msg = (e && e.message) || String(e);
+      setText("recText", "저장하지 못했습니다 — " + msg);
       toast("저장하지 못했습니다 — " + msg);
       var el = $("#savedInfo");
       if (el){
@@ -3479,14 +3501,16 @@
     rec.chunks = [];
     cleanupRec();
     if (canceled){
+      setText("recText", "저장을 중단했습니다 — 파일을 만들지 않았습니다.");
       toast("녹화를 중단했습니다 — 파일을 저장하지 않았습니다.");
       renderIdle();
       return;
     }
     var blob = new Blob(chunks, { type: String(mime).split(";")[0] });
     var ext = extOf(mime);
-    var name = pkgFileBase(PKG.lang || "ko") + "." + ext;   /* v3.2 — {제목}_{비율}_{해상도}_{lang} */
+    var name = pkgFileBase(videoLang()) + "." + ext;   /* v3.2 — {제목}_{비율}_{해상도}_{lang} · v3.6 — lang 은 실제 영상 언어(ko) */
     if (blob.size < 1000){
+      setText("recText", "녹화 파일이 비어 있습니다 — 다시 시도해 주세요.");
       toast("녹화 파일이 비어 있습니다. 한 번 더 시도해 주세요.");
       renderIdle();
       return;
@@ -3494,6 +3518,9 @@
     var t0 = rec.startedAt ? (Date.now() - rec.startedAt) / 1000 : totalSec();
     var recDur = Math.max(1, Math.min(totalSec() + 2, Math.round(t0 * 10) / 10));
     var finish = function(blobOut){
+      /* v3.6 — 상태줄을 완료 문구로 갱신 */
+      setText("recText", (mode === "final" ? "1080p 최종 저장 완료" : "480p 초안 저장 완료") + " — " + name + " · " + fmtMB(blobOut.size) + " · " + recDur.toFixed(1) + "초");
+      setText("recFlagText", "저장 완료");
       download(blobOut, name);
       rememberSavedVideo(blobOut, name, mode, mime, dims);   /* v3.1 — 마무리 카드·드라이브 업로드용 */
       LAST.duration = recDur;
@@ -3570,7 +3597,7 @@
     var g = cv.getContext("2d");
     var t = sceneStart(state.scene) + 0.001;
     paint(g, d.w, d.h, t, { guides:false });
-    var name = "AiKingDom_all_" + RATIOS[state.ratio].file + "_poster_" + stamp() + ".png";
+    var name = videoBaseName() + "_poster.png";   /* v3.6 — 영상 제목·해상도와 일치 */
     var done = function(blob){
       if (!blob){ toast("PNG를 만들지 못했습니다. 다시 시도해 주세요."); return; }
       download(blob, name);
@@ -4418,7 +4445,7 @@
     var id = newProjId();
     try {
       localStorage.setItem(curKeyFor(state.team), id);
-      localStorage.setItem(V2.projPrefix + id, JSON.stringify({ projId: id, fresh: true, team: state.team, mode: state.mode, savedAt: new Date().toISOString() }));
+      localStorage.setItem(V2.projPrefix + id, JSON.stringify({ projId: id, fresh: true, team: state.team, mode: "short", savedAt: new Date().toISOString() }));
     } catch (e){}
     location.reload();
   }
@@ -5029,7 +5056,7 @@
     $("#srtDownloadBtn").addEventListener("click", function(){
       var srt = buildSRT();
       if (!srt){ toast("장면 자막이 비어 있습니다. 대본을 나누거나 자막을 넣어 주세요."); return; }
-      downloadText(srt, "AiKingDom_all_" + RATIOS[state.ratio].file + "_" + stamp() + ".srt", "application/x-subrip");
+      downloadText(srt, videoBaseName() + ".srt", "application/x-subrip");   /* v3.6 — 영상 제목·해상도와 일치 */
       setText("srtMeta", "내려받음 · " + totalSec().toFixed(1) + "초");
       toast("SRT 파일을 내려받았습니다.");
     });
@@ -5187,9 +5214,10 @@
     var d;
     try { d = JSON.parse(raw); } catch (e){ d = null; }
     if (!d || d.fresh){
-      if (d && d.mode === "long") state.mode = "long";
-      state.text = defaultTextForMode(state.mode, state.team);
-      state.ratio = (state.mode === "long") ? "16:9" : "9:16";
+      /* v3.6 — ‘새 프로젝트’는 직전 모드(예: 롱폼)를 이어받지 않고 늘 기본(숏폼 5장면·9:16)으로 초기화한다 */
+      state.mode = "short";
+      state.ratio = "9:16";
+      state.text = defaultTextForMode("short", state.team);
       state.scenes = defaultScenes(sceneCount());
       return false;
     }
@@ -5906,8 +5934,9 @@
         : (extScenes.length
             ? extScenes.join("·") + "장면만 음성에 맞춰 늘렸고 나머지는 그대로입니다(총 " + fmtSec(totalSec()) + ")."
             : "장면 길이는 그대로 두었습니다(총 " + fmtSec(totalSec()) + "). 남는 시간은 마지막 화면과 BGM이 채웁니다.");
-      if (vsum < 32) ln.textContent = "음성 " + fmtSec(vsum) + " — 40~60초보다 짧습니다. 나레이션을 조금 더 쓰거나 속도를 0.9배로 낮춰 다시 만들어 보세요.";
-      else if (vsum > 62) ln.textContent = "음성 " + fmtSec(vsum) + " — 60초를 넘습니다. 나레이션을 줄이거나 속도를 1.1배로 올려 보세요.";
+      /* v3.6 — 40~60초 기준 경고는 숏폼 전용. 롱폼(110초)에서는 같은 문구가 오경고로 뜨지 않게 한다 */
+      if (state.mode !== "long" && vsum < 32) ln.textContent = "음성 " + fmtSec(vsum) + " — 40~60초보다 짧습니다. 나레이션을 조금 더 쓰거나 속도를 0.9배로 낮춰 다시 만들어 보세요.";
+      else if (state.mode !== "long" && vsum > 62) ln.textContent = "음성 " + fmtSec(vsum) + " — 60초를 넘습니다. 나레이션을 줄이거나 속도를 1.1배로 올려 보세요.";
       else ln.textContent = "음성 " + fmtSec(vsum) + " — " + durNote;
     }
     updateVoiceFit();
@@ -7523,7 +7552,7 @@
     return -1;
   }
   function legoAddBlock(after){
-    if (state.scenes.length >= LEGO.blockMax){ toast("블록은 " + LEGO.blockMax + "개까지입니다 — 한 편 길이(40~60초)에 맞춰 주세요."); return -1; }
+    if (state.scenes.length >= LEGO.blockMax){ toast("블록은 " + LEGO.blockMax + "개까지입니다 — " + (state.mode === "long" ? "롱폼 기준 길이에 맞춰 주세요." : "한 편 길이(40~60초)에 맞춰 주세요.")); return -1; }
     var sc = { sub:"", narr:"", mood:"", dur:5, motion:"in", seed:(state.scenes.length + 1), variant:0, img:null, imgName:"",
                imgBlob:null, imgPrompt:"", aiVideo:0, aiVideoStatus:"", hasImgFlag:false, preset:"", clip:null };
     var at = (typeof after === "number" && after >= 0) ? after + 1 : state.scenes.length;
@@ -7715,19 +7744,30 @@
   /* ── 블록 UI ── */
   function legoFitText(){
     var t = totalSec();
+    /* v3.6 — 롱폼(11장면·110초)에서는 숏폼용 40~60초 기준 안내를 띄우지 않는다 */
+    if (state.mode === "long") return { txt:"", cls:"" };
     if (t < 40) return { txt:(40 - t).toFixed(0) + "초 더 붙이면 40초", cls:"warn" };
     if (t > 60) return { txt:(t - 60).toFixed(0) + "초 깁니다 — 60초까지", cls:"warn" };
     return { txt:"40~60초 안 — 좋습니다", cls:"ok" };
   }
   function syncLego(){
+    var longMode = (state.mode === "long");
     var badge = $("#legoBadge");
     if (badge) badge.textContent = clipCount() + " 블록 / " + state.scenes.length + "장면";
     var tot = $("#legoTotal");
     if (tot) tot.textContent = totalSec().toFixed(1) + "초";
     var bar = $("#legoBar");
-    if (bar) bar.style.width = Math.min(100, (totalSec() / 60) * 100).toFixed(1) + "%";
+    var denom = longMode ? Math.max(1, modeTotal()) : 60;
+    if (bar) bar.style.width = Math.min(100, (totalSec() / denom) * 100).toFixed(1) + "%";
     var fit = $("#legoFit");
-    if (fit){ var f = legoFitText(); fit.textContent = f.txt; fit.className = f.cls; }
+    if (fit){ var f = legoFitText(); fit.textContent = f.txt; fit.className = f.cls; fit.hidden = longMode; }
+    var note = $("#legoNote");
+    if (note){
+      var nm = longMode
+        ? "부품 창고의 컷을 불러오면 장면이 <b>블록</b>이 됩니다. 블록마다 <b>3~5초 구간</b>만 남기고, <b>원음을 끄거나 BGM과 섞고</b>, 순서를 바꿔 <b>롱폼</b> 한 편으로 붙입니다. 사진 장면과 영상 블록을 섞어도 됩니다."
+        : "부품 창고의 컷을 불러오면 장면이 <b>블록</b>이 됩니다. 블록마다 <b>3~5초 구간</b>만 남기고, <b>원음을 끄거나 BGM과 섞고</b>, 순서를 바꿔 <b>40~60초</b> 한 편으로 붙입니다. 사진 장면과 영상 블록을 섞어도 됩니다.";
+      if (note.innerHTML !== nm) note.innerHTML = nm;
+    }
   }
   function legoThumb(i, cell){
     var g = cell.getContext("2d");
@@ -8515,12 +8555,21 @@
   var LAST = { video: null, videoName: "", videoMode: "", videoType: "", videoUrl: "", bytes: 0, at: 0, videoW: 0, videoH: 0, duration: 0, fastSave: null };
   var DRVU = {
     busy: false, folders: {}, resolved: {},   /* v3.3 — 팀 폴더 ID는 내부 금고에서만 온다 */
+    publicFolder: null,                        /* v3.6 — 공개 모드 전용 폴더 ‘AiKingDom_완성작’ 캐시 */
     lastStatus: "", lastKind: "", items: [], uploaded: 0, failed: 0
   };
 
+  /* v3.6 — 파일명 언어 태그는 배포 문안 언어(PKG.lang)가 아니라 실제 음성·영상 언어를 따른다.
+     이 앱이 만드는 성우 음성은 표준 한국어 보이스만 지원하므로 영상·음성 언어는 항상 ‘ko’. */
+  function videoLang(){ return "ko"; }
   function finishBaseName(){
-    /* v3.2 — 파일명 규격 {제목}_{비율}_{해상도}_{lang} */
-    return pkgFileBase(PKG.lang || "ko");
+    /* v3.2 — 파일명 규격 {제목}_{비율}_{해상도}_{lang} · v3.6 — lang 은 실제 영상·음성 언어 */
+    return pkgFileBase(videoLang());
+  }
+  /* v3.6 — 포스터·자막 파일명도 ‘해당 영상’ 이름을 기준으로 맞춘다(영상 이름이 아직 없으면 현재 규격) */
+  function videoBaseName(){
+    var vn = String(LAST.videoName || "").replace(/\.(webm|mp4)$/i, "");
+    return vn || finishBaseName();
   }
   function dataUrlToBlob(url){
     try {
@@ -8638,36 +8687,345 @@
           pinLong:"궁금한 점은 댓글로 남겨 주세요 — 다음 영상에서 하나씩 답해 드리겠습니다.",
           aff:"이 글에는 제휴 링크가 포함되어 있으며, 구매 시 일정 수수료를 받을 수 있습니다.",
           linkNote:"마지막 이미지 아래에 원문 링크를 넣었습니다.",
-          scenes:"장면" },
+          scenes:"장면",
+          /* v3.6 — 문안 골격(제목·기호)도 언어별로 */
+          titleTag:"[제목]", introTag:"[도입 요약]", capTag:"[이미지 캡션]", bodyTag:"[본문 첫 문단]", affTag:"[대가성 문구]",
+          pinTag:"[고정댓글]", srtTag:"[자막]", fileTag:"[파일명]", urlNote:"(원문 URL을 넣어 주세요)",
+          whichShort:"숏폼", whichLong:"롱폼",
+          blogIntroTpl:"{topic} 이야기를 {sec}초 영상으로 정리했습니다.",
+          blogTailTpl:" {which} {sec}초, {n}장면으로 담았습니다." },
     en: { cta:"If this video helped, please subscribe and like.", ai:"This video was produced with AI.",
           src:"Source", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#Longform"],
           pinShort:"External links do not open on Shorts — please copy the source link from the description. The full video is in 16:9.",
           pinLong:"Leave your questions in the comments — we answer them in the next video.",
           aff:"This post contains affiliate links; we may receive a small commission.",
           linkNote:"The source link is placed under the last image.",
-          scenes:"Scene" },
+          scenes:"Scene",
+          titleTag:"[Title]", introTag:"[Intro summary]", capTag:"[Image captions]", bodyTag:"[Opening paragraph]", affTag:"[Affiliation disclosure]",
+          pinTag:"[Pinned comment]", srtTag:"[Subtitles]", fileTag:"[File name]", urlNote:"(enter the source URL)",
+          whichShort:"Shorts", whichLong:"Long-form",
+          blogIntroTpl:"{topic} — summed up in a {sec}-second video.",
+          blogTailTpl:" {which} · {sec}s · {n} scenes." },
     ja: { cta:"お役に立ったら、チャンネル登録と高評価をお願いします。", ai:"この動画はAIで制作しました。",
           src:"出典", tags:["#AiKingDom", "#ショート"], tagsLong:["#AiKingDom", "#ロング"],
           pinShort:"ショートでは外部リンクが開けません。概要欄の出典URLをご利用ください。本編は16:9の動画でご覧いただけます。",
           pinLong:"ご質問はコメントへどうぞ。次の動画でお答えします。",
           aff:"この記事にはアフィリエイトリンクが含まれています。",
           linkNote:"最後の画像の下に出典リンクを置いています。",
-          scenes:"シーン" },
+          scenes:"シーン",
+          titleTag:"[タイトル]", introTag:"[導入概要]", capTag:"[画像キャプション]", bodyTag:"[本文の冒頭]", affTag:"[PR表記]",
+          pinTag:"[固定コメント]", srtTag:"[字幕]", fileTag:"[ファイル名]", urlNote:"（出典URLを入力してください）",
+          whichShort:"ショート", whichLong:"ロング",
+          blogIntroTpl:"{topic} の話を{sec}秒の動画にまとめました。",
+          blogTailTpl:" {which} {sec}秒・{n}シーンで構成。" },
     vi: { cta:"Nếu video hữu ích, hãy đăng ký kênh và nhấn thích giúp mình nhé.", ai:"Video này được tạo bằng AI.",
           src:"Nguồn", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#VideoDai"],
           pinShort:"Video ngắn không mở được liên kết ngoài — vui lòng sao chép liên kết nguồn trong phần mô tả. Bản đầy đủ ở dạng 16:9.",
           pinLong:"Bạn có câu hỏi hãy để lại bình luận — mình sẽ trả lời ở video sau.",
           aff:"Bài viết có chứa liên kết tiếp thị; mình có thể nhận hoa hồng nhỏ.",
           linkNote:"Liên kết nguồn được đặt dưới ảnh cuối cùng.",
-          scenes:"Cảnh" },
+          scenes:"Cảnh",
+          titleTag:"[Tiêu đề]", introTag:"[Tóm tắt mở đầu]", capTag:"[Chú thích ảnh]", bodyTag:"[Đoạn mở đầu]", affTag:"[Công bố tài trợ]",
+          pinTag:"[Bình luận ghim]", srtTag:"[Phụ đề]", fileTag:"[Tên tệp]", urlNote:"(nhập URL nguồn)",
+          whichShort:"video ngắn", whichLong:"video dài",
+          blogIntroTpl:"Tóm tắt câu chuyện {topic} trong video {sec} giây.",
+          blogTailTpl:" {which} {sec} giây, {n} cảnh." },
     es: { cta:"Si te resultó útil, suscríbete y deja tu me gusta.", ai:"Este vídeo se produjo con IA.",
           src:"Fuente", tags:["#AiKingDom", "#Shorts"], tagsLong:["#AiKingDom", "#FormatoLargo"],
           pinShort:"En Shorts no se abren enlaces externos: copia la fuente desde la descripción. El vídeo completo está en 16:9.",
           pinLong:"Deja tus preguntas en los comentarios; las respondemos en el próximo vídeo.",
           aff:"Esta publicación incluye enlaces de afiliado; podemos recibir una comisión.",
           linkNote:"El enlace de la fuente está bajo la última imagen.",
-          scenes:"Escena" }
+          scenes:"Escena",
+          titleTag:"[Título]", introTag:"[Resumen de introducción]", capTag:"[Títulos de imagen]", bodyTag:"[Primer párrafo]", affTag:"[Aviso de afiliación]",
+          pinTag:"[Comentario fijado]", srtTag:"[Subtítulos]", fileTag:"[Nombre del archivo]", urlNote:"(introduce la URL de la fuente)",
+          whichShort:"vídeo corto", whichLong:"vídeo largo",
+          blogIntroTpl:"Resumen de {topic} en un vídeo de {sec} segundos.",
+          blogTailTpl:" {which} · {sec} s · {n} escenas." }
   };
+  /* v3.6 — 5개국어 정적 UI 문구 (6단계 배포 문안 패널)
+     · 비한국어(ko 제외)를 고르면 이 표의 문구로 패널의 고정 라벨·안내·경고·버튼·툴팁·체크리스트가 바뀐다.
+     · 값에 <b> 등 태그가 있으면 innerHTML, 없으면 textContent 로 적용한다. 고유 브랜드명만 원문 유지. */
+  var PKG_UI = {
+    ko: {
+      phHead: "🌏 배포 문안 · 5개국어",
+      note: "한국어 원문으로 문안을 만들고, 같은 구조를 <b>영어·일본어·베트남어·스페인어</b>로도 만듭니다. <b>중국어는 넣지 않습니다.</b> 제목·장면 문장은 원문(한국어)을 그대로 두었으니, 필요하면 칸에서 직접 고쳐 쓰세요.",
+      langLabel: "언어", langSegAria: "배포 언어",
+      langLabels: { ko:"한국어", en:"English", ja:"日本語", vi:"Tiếng Việt", es:"Español" },
+      scopeNote: "<b>현지화 범위</b> — 고지·CTA·해시태그가 선택 언어로 현지화됩니다 (제목·본문은 입력한 원문 유지).",
+      channelLabel: "채널", videoRatio: "영상 {ratio}",
+      channels: { youtube_long:"유튜브 롱폼", youtube_shorts:"유튜브 쇼츠", wordpress:"워드프레스 블로그", naver_blog:"네이버 블로그", naver_clip:"네이버 클립", threads:"스레드" },
+      chNoteManual: "6단계에서 직접 고른 채널입니다 — 영상 비율을 바꾸어도 이 채널을 그대로 씁니다.",
+      chNoteNoChannel: "1:1 비율은 채널이 따로 없습니다 — 지금 고른 ‘{channel}’ 그대로 씁니다. 채널을 직접 고르면 그대로 유지합니다.",
+      chNoteAuto: "영상 비율 {ratio}에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.",
+      srcUrlLabel: "원문 URL", srcRequired: "필수", srcNeedCheck: "대조 필요", srcChecked: "확인됨",
+      srcPlaceholder: "https://blog.naver.com/... (자료 원문 주소)",
+      swVerified: "금액·날짜·숫자 <b>2회 이상 대조</b> 완료", swVerifiedAria: "금액 날짜 숫자 2회 이상 대조 완료",
+      swPublicNuri: "공공누리 제4유형(변경금지) 자료 포함", swPublicNuriAria: "공공누리 제4유형 자료 포함",
+      swAffiliate: "제휴(쿠팡·네이버) 링크 사용", swAffiliateAria: "제휴 링크 사용",
+      affNotePublic: "공공누리 제4유형이 켜져 있어 <b>제휴 링크는 꺼졌습니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.",
+      affNoteOn: "제휴 링크가 <b>켜져 있습니다</b> — 대가성 문구가 문안에 들어갑니다.",
+      affNoteOff: "공공누리 제4유형을 켜면 제휴 링크가 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.",
+      checkLabel: "검증 5항목", titleLabel: "제목", titleCnt: "{n}자",
+      descLabel: "설명란 — 요약 · CTA · 원문 URL · AI 표시 · 해시태그", descAria: "설명란 문안",
+      pinLabel: "고정댓글", pinAria: "고정댓글 문안",
+      copyOne: "이 언어 복사", copyAll: "5개 언어 전체 복사", refresh: "문안 다시 만들기",
+      fileNote: "파일명 규격 — <b>{제목}_{비율}_{해상도}_{lang}</b> · 예: <code id=\"pkgFileName\">…</code>",
+      srtNote: "자막 파일 — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code>",
+      metaNote: "유튜브 제목은 60자 이내, 블로그 제목은 월·계절 + 지역 + 마감(D-Day)을 넣습니다.",
+      zhLabel: "중국어 배포 없음", zhOk: "5개 언어 고정 · 중국 채널 없음", zhFound: "발견: {items}",
+      splitLabel: "공공/수익 분리 · 금지어 0건", splitBanned: "금지어: {items}",
+      splitPublicnuri: "공공누리 제4유형 — 제휴 링크 자동 꺼짐", splitAffOn: "제휴 링크 사용", splitAffOff: "제휴 링크 미사용",
+      chLabel: "채널별 필수 요소", chNote: "{channel} · 제목 {len}/{max}자 · 태그 {tags}개{ai}",
+      chAiOn: " · AI 표시 있음", chAiOff: " · AI 표시 없음",
+      srcLabel: "원문 URL · 금액·날짜·숫자 2회 대조", srcDone: "대조 완료", srcNeedToggle: "대조 체크가 필요합니다", srcMissing: "원문 URL을 넣어 주세요",
+      copyLabel: "언어별 복사 · 파일명 규격", copyNote: "예: {file}.webm",
+      warnBanned: "금지어가 있습니다: {items} — 표현을 바꿔 주세요.",
+      warnPublicnuri: "공공누리 제4유형 자료에는 제휴 링크를 넣을 수 없어 자동으로 꺼집니다.",
+      warnUrl: "원문 URL이 비어 있거나 형식이 맞지 않습니다.",
+      warnVerified: "금액·날짜·숫자를 2회 이상 대조했는지 확인해 주세요.",
+      warnTitle: "제목이 {max}자를 넘습니다({len}자).",
+      warnTags: "해시태그는 3~5개로 맞춰 주세요(지금 {n}개).",
+      warnZh: "중국어 표현이 들어 있습니다: {items} — 중국어는 배포하지 않습니다.",
+      copyAllLabel: "5개 언어 배포 문안", copyOneLabel: "{lang} 문안",
+      copied: "{label} 복사했습니다 — 붙여넣기 하세요.",
+      copyEmpty: "복사할 문안이 없습니다 — [문안 다시 만들기]를 먼저 눌러 주세요.",
+      copyBlocked: "이 브라우저가 자동 복사를 막았습니다 — 문안을 길게 눌러 직접 복사해 주세요.",
+      copyFailed: "복사하지 못했습니다 — 문안을 길게 눌러 직접 복사해 주세요.",
+      toastRebuilt: "문안을 다시 만들었습니다 — 5개 언어 모두 새로 만들었습니다.",
+      toastAffBlocked: "공공누리 제4유형이 켜져 있어 제휴 링크는 쓸 수 없습니다."
+    },
+    en: {
+      phHead: "🌏 Distribution copy · 5 languages",
+      note: "Builds copy from the original Korean and generates the same structure in <b>English, Japanese, Vietnamese and Spanish</b>. <b>Chinese is not included.</b> Titles and scene lines stay in the original Korean — edit the fields directly if you need to.",
+      langLabel: "Language", langSegAria: "Distribution language",
+      langLabels: { ko:"Korean", en:"English", ja:"Japanese", vi:"Vietnamese", es:"Spanish" },
+      scopeNote: "<b>Localization scope</b> — disclosures, CTA and hashtags are localized into the selected language (title and body keep the source text you entered).",
+      channelLabel: "Channel", videoRatio: "Video {ratio}",
+      channels: { youtube_long:"YouTube long-form", youtube_shorts:"YouTube Shorts", wordpress:"WordPress blog", naver_blog:"Naver blog", naver_clip:"Naver Clip", threads:"Threads" },
+      chNoteManual: "You picked this channel in step 6 — it stays even if the video ratio changes.",
+      chNoteNoChannel: "The 1:1 ratio has no dedicated channel — the selected “{channel}” is used as is. If you pick a channel yourself, it stays.",
+      chNoteAuto: "Selected automatically to match the video ratio {ratio} — if you change the channel yourself, it stays.",
+      srcUrlLabel: "Source URL", srcRequired: "Required", srcNeedCheck: "Needs check", srcChecked: "Verified",
+      srcPlaceholder: "https://blog.naver.com/... (source article URL)",
+      swVerified: "Amounts, dates and numbers <b>checked twice or more</b>", swVerifiedAria: "Amounts, dates and numbers checked twice or more",
+      swPublicNuri: "Includes KOGL Type 4 (No Derivatives) material", swPublicNuriAria: "Includes KOGL Type 4 material",
+      swAffiliate: "Use affiliate links (Coupang · Naver)", swAffiliateAria: "Use affiliate links",
+      affNotePublic: "KOGL Type 4 is on, so <b>affiliate links are off</b> — public material and revenue links are never mixed.",
+      affNoteOn: "Affiliate links are <b>on</b> — a disclosure line is added to the copy.",
+      affNoteOff: "Turning on KOGL Type 4 switches affiliate links <b>off automatically</b> — public material and revenue links are never mixed.",
+      checkLabel: "5 checks", titleLabel: "Title", titleCnt: "{n} chars",
+      descLabel: "Description — summary · CTA · source URL · AI disclosure · hashtags", descAria: "Description text",
+      pinLabel: "Pinned comment", pinAria: "Pinned comment text",
+      copyOne: "Copy this language", copyAll: "Copy all 5 languages", refresh: "Rebuild copy",
+      fileNote: "File name standard — <b>{title}_{ratio}_{resolution}_{lang}</b> · e.g. <code id=\"pkgFileName\">…</code>",
+      srtNote: "Subtitle files — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code>",
+      metaNote: "YouTube titles stay within 60 characters; blog titles include month/season + region + deadline (D-Day).",
+      zhLabel: "No Chinese distribution", zhOk: "Fixed 5 languages · no Chinese channels", zhFound: "Found: {items}",
+      splitLabel: "Public / revenue separated · no banned words", splitBanned: "Banned words: {items}",
+      splitPublicnuri: "KOGL Type 4 — affiliate links turned off automatically", splitAffOn: "Affiliate links in use", splitAffOff: "Affiliate links not used",
+      chLabel: "Channel requirements", chNote: "{channel} · title {len}/{max} chars · tags {tags}{ai}",
+      chAiOn: " · AI disclosure present", chAiOff: " · AI disclosure missing",
+      srcLabel: "Source URL · amounts, dates, numbers checked twice", srcDone: "Cross-check done", srcNeedToggle: "Tick the cross-check box", srcMissing: "Enter the source URL",
+      copyLabel: "Copy per language · file name standard", copyNote: "e.g. {file}.webm",
+      warnBanned: "Banned words found: {items} — please rephrase.",
+      warnPublicnuri: "KOGL Type 4 material cannot carry affiliate links, so they were switched off automatically.",
+      warnUrl: "The source URL is empty or malformed.",
+      warnVerified: "Please confirm that amounts, dates and numbers were cross-checked at least twice.",
+      warnTitle: "The title exceeds {max} characters ({len}).",
+      warnTags: "Keep hashtags between 3 and 5 (now {n}).",
+      warnZh: "Chinese wording found: {items} — Chinese distribution is not used.",
+      copyAllLabel: "5-language distribution copy", copyOneLabel: "{lang} copy",
+      copied: "{label} copied — paste it now.",
+      copyEmpty: "Nothing to copy — press [Rebuild copy] first.",
+      copyBlocked: "This browser blocked automatic copying — press and hold the text to copy it yourself.",
+      copyFailed: "Copy failed — press and hold the text to copy it yourself.",
+      toastRebuilt: "Copy rebuilt — all 5 languages were regenerated.",
+      toastAffBlocked: "KOGL Type 4 is on, so affiliate links cannot be used."
+    },
+    ja: {
+      phHead: "🌏 配信用コピー・5言語",
+      note: "韓国語の原文からコピーを作り、同じ構成を<b>英語・日本語・ベトナム語・スペイン語</b>でも作成します。<b>中国語は含めません。</b>タイトルとシーンの文は原文（韓国語）のままです。必要なら欄で直接書き換えてください。",
+      langLabel: "言語", langSegAria: "配信言語",
+      langLabels: { ko:"韓国語", en:"英語", ja:"日本語", vi:"ベトナム語", es:"スペイン語" },
+      scopeNote: "<b>ローカライズ範囲</b> — 注意書き・CTA・ハッシュタグが選択した言語になります（タイトル・本文は入力した原文のままです）。",
+      channelLabel: "チャンネル", videoRatio: "動画 {ratio}",
+      channels: { youtube_long:"YouTube ロング", youtube_shorts:"YouTube ショート", wordpress:"WordPress ブログ", naver_blog:"Naver ブログ", naver_clip:"Naver クリップ", threads:"Threads" },
+      chNoteManual: "6ステップで手動選択したチャンネルです — 動画の比率を変えてもこのチャンネルのままです。",
+      chNoteNoChannel: "1:1 比率には専用チャンネルがありません — 現在の「{channel}」をそのまま使います。手動で選べばそのまま固定です。",
+      chNoteAuto: "動画の比率 {ratio} に合わせて自動選択されます — 手動で変えるとそのまま固定されます。",
+      srcUrlLabel: "出典URL", srcRequired: "必須", srcNeedCheck: "照合が必要", srcChecked: "確認済み",
+      srcPlaceholder: "https://blog.naver.com/...（資料の出典URL）",
+      swVerified: "金額・日付・数字を<b>2回以上照合</b>済み", swVerifiedAria: "金額・日付・数字を2回以上照合済み",
+      swPublicNuri: "KOGL 第4類型（改変禁止）の資料を含む", swPublicNuriAria: "KOGL 第4類型の資料を含む",
+      swAffiliate: "アフィリエイト（Coupang・Naver）リンクを使用", swAffiliateAria: "アフィリエイトリンクを使用",
+      affNotePublic: "KOGL 第4類型がオンなので<b>アフィリエイトリンクはオフです</b> — 公共資料と収益リンクは混ぜません。",
+      affNoteOn: "アフィリエイトリンクは<b>オン</b>です — PR表記がコピーに入ります。",
+      affNoteOff: "KOGL 第4類型をオンにするとアフィリエイトリンクが<b>自動でオフ</b>になります — 公共資料と収益リンクは混ぜません。",
+      checkLabel: "検証5項目", titleLabel: "タイトル", titleCnt: "{n}文字",
+      descLabel: "説明欄 — 要約・CTA・出典URL・AI表記・ハッシュタグ", descAria: "説明欄のコピー",
+      pinLabel: "固定コメント", pinAria: "固定コメントのコピー",
+      copyOne: "この言語をコピー", copyAll: "5言語すべてコピー", refresh: "コピーを作り直す",
+      fileNote: "ファイル名規格 — <b>{タイトル}_{比率}_{解像度}_{lang}</b>・例: <code id=\"pkgFileName\">…</code>",
+      srtNote: "字幕ファイル — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code>",
+      metaNote: "YouTubeのタイトルは60文字以内、ブログのタイトルは月・季節＋地域＋締切（D-Day）を入れます。",
+      zhLabel: "中国語配信なし", zhOk: "5言語固定・中国向けチャンネルなし", zhFound: "検出: {items}",
+      splitLabel: "公共／収益の分離・禁止語0件", splitBanned: "禁止語: {items}",
+      splitPublicnuri: "KOGL 第4類型 — アフィリエイトリンク自動オフ", splitAffOn: "アフィリエイトリンク使用中", splitAffOff: "アフィリエイトリンク未使用",
+      chLabel: "チャンネル必須要素", chNote: "{channel}・タイトル {len}/{max}文字・タグ {tags}個{ai}",
+      chAiOn: "・AI表記あり", chAiOff: "・AI表記なし",
+      srcLabel: "出典URL・金額／日付／数字の2回照合", srcDone: "照合完了", srcNeedToggle: "照合チェックが必要です", srcMissing: "出典URLを入力してください",
+      copyLabel: "言語別コピー・ファイル名規格", copyNote: "例: {file}.webm",
+      warnBanned: "禁止語があります: {items} — 表現を変えてください。",
+      warnPublicnuri: "KOGL 第4類型の資料にはアフィリエイトリンクを入れられないため、自動でオフになります。",
+      warnUrl: "出典URLが空か、形式が正しくありません。",
+      warnVerified: "金額・日付・数字を2回以上照合したか確認してください。",
+      warnTitle: "タイトルが{max}文字を超えています（{len}文字）。",
+      warnTags: "ハッシュタグは3〜5個にしてください（現在{n}個）。",
+      warnZh: "中国語の表現が含まれています: {items} — 中国語は配信しません。",
+      copyAllLabel: "5言語の配信コピー", copyOneLabel: "{lang} のコピー",
+      copied: "{label} をコピーしました — 貼り付けてください。",
+      copyEmpty: "コピーする文章がありません — 先に [コピーを作り直す] を押してください。",
+      copyBlocked: "このブラウザが自動コピーを止めました — 文章を長押しして直接コピーしてください。",
+      copyFailed: "コピーできませんでした — 文章を長押しして直接コピーしてください。",
+      toastRebuilt: "コピーを作り直しました — 5言語すべてを新しくしました。",
+      toastAffBlocked: "KOGL 第4類型がオンなのでアフィリエイトリンクは使えません。"
+    },
+    vi: {
+      phHead: "🌏 Nội dung phân phối · 5 ngôn ngữ",
+      note: "Tạo nội dung từ bản gốc tiếng Hàn và dựng cùng cấu trúc bằng <b>tiếng Anh, tiếng Nhật, tiếng Việt và tiếng Tây Ban Nha</b>. <b>Không bao gồm tiếng Trung.</b> Tiêu đề và câu từng cảnh giữ nguyên bản gốc tiếng Hàn — hãy sửa trực tiếp trong ô nếu cần.",
+      langLabel: "Ngôn ngữ", langSegAria: "Ngôn ngữ phân phối",
+      langLabels: { ko:"Tiếng Hàn", en:"Tiếng Anh", ja:"Tiếng Nhật", vi:"Tiếng Việt", es:"Tiếng Tây Ban Nha" },
+      scopeNote: "<b>Phạm vi bản địa hóa</b> — thông báo, CTA và hashtag được đổi sang ngôn ngữ đã chọn (tiêu đề và nội dung giữ nguyên bản gốc bạn đã nhập).",
+      channelLabel: "Kênh", videoRatio: "Video {ratio}",
+      channels: { youtube_long:"YouTube video dài", youtube_shorts:"YouTube Shorts", wordpress:"Blog WordPress", naver_blog:"Blog Naver", naver_clip:"Naver Clip", threads:"Threads" },
+      chNoteManual: "Bạn đã tự chọn kênh này ở bước 6 — đổi tỷ lệ video vẫn giữ kênh này.",
+      chNoteNoChannel: "Tỷ lệ 1:1 không có kênh riêng — dùng kênh “{channel}” đang chọn. Nếu bạn tự chọn kênh thì giữ nguyên.",
+      chNoteAuto: "Tự động chọn theo tỷ lệ video {ratio} — nếu bạn tự đổi kênh thì giữ nguyên lựa chọn đó.",
+      srcUrlLabel: "URL nguồn", srcRequired: "Bắt buộc", srcNeedCheck: "Cần đối chiếu", srcChecked: "Đã xác nhận",
+      srcPlaceholder: "https://blog.naver.com/... (địa chỉ bài gốc)",
+      swVerified: "Đã <b>đối chiếu số tiền, ngày tháng, con số từ 2 lần</b>", swVerifiedAria: "Đã đối chiếu số tiền, ngày tháng, con số từ 2 lần",
+      swPublicNuri: "Có tài liệu KOGL Loại 4 (cấm chỉnh sửa)", swPublicNuriAria: "Có tài liệu KOGL Loại 4",
+      swAffiliate: "Dùng liên kết tiếp thị (Coupang · Naver)", swAffiliateAria: "Dùng liên kết tiếp thị",
+      affNotePublic: "Đang bật KOGL Loại 4 nên <b>liên kết tiếp thị đã tắt</b> — không trộn tài liệu công với liên kết kiếm tiền.",
+      affNoteOn: "Liên kết tiếp thị đang <b>bật</b> — dòng công bố tài trợ sẽ được thêm vào nội dung.",
+      affNoteOff: "Bật KOGL Loại 4 sẽ <b>tự động tắt</b> liên kết tiếp thị — không trộn tài liệu công với liên kết kiếm tiền.",
+      checkLabel: "5 mục kiểm tra", titleLabel: "Tiêu đề", titleCnt: "{n} ký tự",
+      descLabel: "Mô tả — tóm tắt · CTA · URL nguồn · nhãn AI · hashtag", descAria: "Nội dung mô tả",
+      pinLabel: "Bình luận ghim", pinAria: "Nội dung bình luận ghim",
+      copyOne: "Sao chép ngôn ngữ này", copyAll: "Sao chép cả 5 ngôn ngữ", refresh: "Tạo lại nội dung",
+      fileNote: "Quy cách tên tệp — <b>{tiêu đề}_{tỷ lệ}_{độ phân giải}_{lang}</b> · VD: <code id=\"pkgFileName\">…</code>",
+      srtNote: "Tệp phụ đề — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code>",
+      metaNote: "Tiêu đề YouTube trong 60 ký tự; tiêu đề blog gồm tháng/mùa + khu vực + hạn chót (D-Day).",
+      zhLabel: "Không phân phối tiếng Trung", zhOk: "Cố định 5 ngôn ngữ · không có kênh Trung", zhFound: "Phát hiện: {items}",
+      splitLabel: "Tách tài liệu công / kiếm tiền · 0 từ bị cấm", splitBanned: "Từ bị cấm: {items}",
+      splitPublicnuri: "KOGL Loại 4 — tự động tắt liên kết tiếp thị", splitAffOn: "Đang dùng liên kết tiếp thị", splitAffOff: "Không dùng liên kết tiếp thị",
+      chLabel: "Yếu tố bắt buộc theo kênh", chNote: "{channel} · tiêu đề {len}/{max} ký tự · {tags} thẻ{ai}",
+      chAiOn: " · có nhãn AI", chAiOff: " · thiếu nhãn AI",
+      srcLabel: "URL nguồn · đối chiếu số tiền/ngày/số 2 lần", srcDone: "Đã đối chiếu", srcNeedToggle: "Cần tích ô đối chiếu", srcMissing: "Hãy nhập URL nguồn",
+      copyLabel: "Sao chép theo ngôn ngữ · quy cách tên tệp", copyNote: "VD: {file}.webm",
+      warnBanned: "Có từ bị cấm: {items} — hãy đổi cách diễn đạt.",
+      warnPublicnuri: "Tài liệu KOGL Loại 4 không được gắn liên kết tiếp thị nên đã tự động tắt.",
+      warnUrl: "URL nguồn đang trống hoặc sai định dạng.",
+      warnVerified: "Hãy xác nhận đã đối chiếu số tiền, ngày và con số ít nhất 2 lần.",
+      warnTitle: "Tiêu đề vượt quá {max} ký tự ({len} ký tự).",
+      warnTags: "Giữ hashtag từ 3–5 (hiện {n}).",
+      warnZh: "Có biểu đạt tiếng Trung: {items} — không phân phối tiếng Trung.",
+      copyAllLabel: "Nội dung phân phối 5 ngôn ngữ", copyOneLabel: "Nội dung {lang}",
+      copied: "Đã sao chép {label} — hãy dán ngay.",
+      copyEmpty: "Không có nội dung để sao chép — hãy bấm [Tạo lại nội dung] trước.",
+      copyBlocked: "Trình duyệt đã chặn sao chép tự động — hãy nhấn giữ văn bản để tự sao chép.",
+      copyFailed: "Không sao chép được — hãy nhấn giữ văn bản để tự sao chép.",
+      toastRebuilt: "Đã tạo lại nội dung — cả 5 ngôn ngữ đều được làm mới.",
+      toastAffBlocked: "Đang bật KOGL Loại 4 nên không thể dùng liên kết tiếp thị."
+    },
+    es: {
+      phHead: "🌏 Textos de distribución · 5 idiomas",
+      note: "Crea los textos a partir del original en coreano y genera la misma estructura en <b>inglés, japonés, vietnamita y español</b>. <b>No se incluye el chino.</b> El título y las frases de las escenas se quedan en el coreano original; edítalos directamente en los campos si lo necesitas.",
+      langLabel: "Idioma", langSegAria: "Idioma de distribución",
+      langLabels: { ko:"Coreano", en:"Inglés", ja:"Japonés", vi:"Vietnamita", es:"Español" },
+      scopeNote: "<b>Alcance de localización</b> — avisos, CTA y hashtags se localizan al idioma elegido (el título y el cuerpo conservan el original que escribiste).",
+      channelLabel: "Canal", videoRatio: "Vídeo {ratio}",
+      channels: { youtube_long:"YouTube largo", youtube_shorts:"YouTube Shorts", wordpress:"Blog WordPress", naver_blog:"Blog Naver", naver_clip:"Naver Clip", threads:"Threads" },
+      chNoteManual: "Elegiste este canal en el paso 6: se mantiene aunque cambie la proporción del vídeo.",
+      chNoteNoChannel: "La proporción 1:1 no tiene canal propio: se usa el canal «{channel}» seleccionado. Si eliges uno a mano, se mantiene.",
+      chNoteAuto: "Se elige automáticamente según la proporción del vídeo {ratio}; si cambias el canal a mano, se mantiene.",
+      srcUrlLabel: "URL de la fuente", srcRequired: "Obligatorio", srcNeedCheck: "Falta comprobar", srcChecked: "Verificado",
+      srcPlaceholder: "https://blog.naver.com/... (URL del artículo original)",
+      swVerified: "Importes, fechas y cifras <b>comprobados dos veces o más</b>", swVerifiedAria: "Importes, fechas y cifras comprobados dos veces o más",
+      swPublicNuri: "Incluye material KOGL Tipo 4 (sin modificación)", swPublicNuriAria: "Incluye material KOGL Tipo 4",
+      swAffiliate: "Usar enlaces de afiliado (Coupang · Naver)", swAffiliateAria: "Usar enlaces de afiliado",
+      affNotePublic: "KOGL Tipo 4 está activado, así que <b>los enlaces de afiliado están desactivados</b> — no mezclamos material público con enlaces de ingresos.",
+      affNoteOn: "Los enlaces de afiliado están <b>activados</b>: se añade un aviso de afiliación al texto.",
+      affNoteOff: "Al activar KOGL Tipo 4, los enlaces de afiliado se <b>desactivan automáticamente</b>: no mezclamos material público con enlaces de ingresos.",
+      checkLabel: "5 comprobaciones", titleLabel: "Título", titleCnt: "{n} car.",
+      descLabel: "Descripción — resumen · CTA · URL de la fuente · aviso de IA · hashtags", descAria: "Texto de la descripción",
+      pinLabel: "Comentario fijado", pinAria: "Texto del comentario fijado",
+      copyOne: "Copiar este idioma", copyAll: "Copiar los 5 idiomas", refresh: "Volver a generar",
+      fileNote: "Norma de nombre — <b>{título}_{proporción}_{resolución}_{lang}</b> · Ej.: <code id=\"pkgFileName\">…</code>",
+      srtNote: "Archivos de subtítulos — <code>ko.srt</code> · <code>en.srt</code> · <code>ja.srt</code> · <code>vi.srt</code> · <code>es.srt</code>",
+      metaNote: "El título de YouTube va dentro de 60 caracteres; el de blog incluye mes/estación + región + fecha límite (D-Day).",
+      zhLabel: "Sin distribución en chino", zhOk: "5 idiomas fijos · sin canales en chino", zhFound: "Encontrado: {items}",
+      splitLabel: "Separación público / ingresos · 0 palabras prohibidas", splitBanned: "Palabras prohibidas: {items}",
+      splitPublicnuri: "KOGL Tipo 4 — enlaces de afiliado desactivados automáticamente", splitAffOn: "Enlaces de afiliado en uso", splitAffOff: "Enlaces de afiliado sin usar",
+      chLabel: "Requisitos por canal", chNote: "{channel} · título {len}/{max} car. · {tags} etiquetas{ai}",
+      chAiOn: " · aviso de IA presente", chAiOff: " · falta aviso de IA",
+      srcLabel: "URL de la fuente · importes, fechas y cifras comprobados dos veces", srcDone: "Comprobación hecha", srcNeedToggle: "Falta marcar la comprobación", srcMissing: "Introduce la URL de la fuente",
+      copyLabel: "Copia por idioma · norma de nombre", copyNote: "Ej.: {file}.webm",
+      warnBanned: "Hay palabras prohibidas: {items} — cámbialas.",
+      warnPublicnuri: "El material KOGL Tipo 4 no admite enlaces de afiliado; se desactivaron automáticamente.",
+      warnUrl: "La URL de la fuente está vacía o tiene un formato incorrecto.",
+      warnVerified: "Confirma que los importes, fechas y cifras se comprobaron al menos dos veces.",
+      warnTitle: "El título supera los {max} caracteres ({len}).",
+      warnTags: "Usa entre 3 y 5 hashtags (ahora {n}).",
+      warnZh: "Hay texto en chino: {items} — no se distribuye en chino.",
+      copyAllLabel: "Textos de distribución en 5 idiomas", copyOneLabel: "Texto en {lang}",
+      copied: "{label} copiado — pégalo ahora.",
+      copyEmpty: "No hay texto que copiar — pulsa antes [Volver a generar].",
+      copyBlocked: "Este navegador bloqueó la copia automática: mantén pulsado el texto para copiarlo a mano.",
+      copyFailed: "No se pudo copiar: mantén pulsado el texto para copiarlo a mano.",
+      toastRebuilt: "Textos regenerados: se han creado de nuevo los 5 idiomas.",
+      toastAffBlocked: "KOGL Tipo 4 está activado: no se pueden usar enlaces de afiliado."
+    }
+  };
+  function pkgUI(){ return PKG_UI[PKG.lang] || PKG_UI.ko; }
+  function pkgFmt(tpl, vars){
+    var s = String(tpl == null ? "" : tpl);
+    if (!vars) return s;
+    Object.keys(vars).forEach(function(k){ s = s.split("{" + k + "}").join(String(vars[k] == null ? "" : vars[k])); });
+    return s;
+  }
+  function pkgT(key, vars){
+    var u = pkgUI(), v = (u[key] != null) ? u[key] : PKG_UI.ko[key];
+    return pkgFmt(v, vars);
+  }
+  function pkgLangName(code){
+    var u = pkgUI();
+    return (u.langLabels && u.langLabels[code]) || PKG_LANG_NAME[code] || String(code || "");
+  }
+  function pkgChannelNameFor(code, lang){
+    var ch = PKG_CHANNELS[code], U = PKG_UI[lang] || PKG_UI.ko;
+    if (!ch) return String(code || "");
+    return (U.channels && U.channels[code]) || ch.name;
+  }
+  function pkgApplyLang(){
+    var ui = pkgUI();
+    $all("#pkgBox [data-pkg]").forEach(function(el){
+      var k = el.getAttribute("data-pkg"), v = (ui[k] != null) ? ui[k] : PKG_UI.ko[k];
+      if (v == null) return;
+      if (/[<]/.test(String(v))) el.innerHTML = v; else el.textContent = v;
+    });
+    $all("#pkgBox [data-pkg-aria]").forEach(function(el){
+      var k = el.getAttribute("data-pkg-aria"), v = (ui[k] != null) ? ui[k] : PKG_UI.ko[k];
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+    $all("#pkgBox [data-pkg-ph]").forEach(function(el){
+      var k = el.getAttribute("data-pkg-ph"), v = (ui[k] != null) ? ui[k] : PKG_UI.ko[k];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
+    $all("#langSeg button[data-lang]").forEach(function(b){ b.textContent = pkgLangName(b.getAttribute("data-lang")); });
+    $all("#pkgChannel option[data-pkg-ch]").forEach(function(o){ o.textContent = pkgChannelNameFor(o.getAttribute("data-pkg-ch"), PKG.lang); });
+  }
   var PKG_BANNED = ["평생 무료", "무제한", "하루 550원", "통신요금", "완전 무료", "100% 무료", "영구 무료", "반값 보장"];
   /* 중국어 간체·중국어 전용 표현 감지(일본어 가나가 있으면 일본어로 본다) */
   var PKG_ZH_MARK = ["视频", "免费", "无限", "订阅", "点赞", "分享", "链接", "中国", "欢迎", "这个", "我们", "韩国", "观看", "频道", "关注", "请", "无料"];
@@ -8737,7 +9095,7 @@
   }
   function pkgContext(){
     var t = state.text, n = state.scenes.length, total = Math.round(totalSec());
-    var title = pkgClean(t.title) || pkgClean(t.topic) || "Ai KingDom 영상";
+    var title = pkgClean(t.title) || pkgClean(t.topic) || "Ai KingDom";   /* v3.6 — 빈 제목 대체어는 브랜드명만 */
     var topic = pkgClean(t.topic) || title;
     var tagline = pkgClean(t.tagline), price = pkgClean(t.price);
     var subs = state.scenes.map(function(s){ return pkgClean(s.sub); }).filter(Boolean);
@@ -8756,15 +9114,29 @@
     var res = (state.saveQual === "final") ? "1080p" : "480p";
     return base + "_" + ratio + "_" + res + "_" + (lang || PKG.lang || "ko");
   }
-  function pkgBlogTitle(c){
-    /* 블로그 제목 — 월·계절 + 지역 + 마감(D-Day) 규격 */
+  var PKG_MONTHS = {
+    ko: ["", "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+    en: ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    ja: ["", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+    vi: ["", "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
+    es: ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+  };
+  function pkgBlogTitle(c, lang){
+    /* 블로그 제목 — 월·계절 + 지역 + 마감(D-Day) 규격 · v3.6 — 문안 언어에 맞춰 월·지역·마감을 번역 */
+    var lg = PKG_L10N[lang] ? lang : "ko";
     var base = String(c.title || "").trim();
     var all = (c.topic + " " + c.title + " " + (state.text.script || "")).slice(0, 600);
-    var month = (todayKst().split("-")[1] || "").replace(/^0/, "");
-    var mTxt = month ? (month + "월") : "";
-    var region = /수영구/.test(all) ? (/부산/.test(all) ? "부산 수영구" : "수영구")
-      : (/광안/.test(all) ? "부산 광안리" : (/부산/.test(all) ? "부산" : ""));
-    var dday = /오늘|마감|한정|선착/.test(c.price + " " + c.tagline) ? "오늘 마감" : "";
+    var monthN = Number((todayKst().split("-")[1] || "").replace(/^0/, "")) || 0;
+    var mTxt = monthN ? PKG_MONTHS[lg][monthN] : "";
+    var loc = {};
+    if (lg === "ko") loc = { sy:"수영구", bs_sy:"부산 수영구", gwang:"부산 광안리", bs:"부산", today:"오늘 마감" };
+    else if (lg === "ja") loc = { sy:"水営区", bs_sy:"釜山 水営区", gwang:"釜山 広安里", bs:"釜山", today:"本日締切" };
+    else if (lg === "vi") loc = { sy:"Suyeong-gu", bs_sy:"Busan Suyeong-gu", gwang:"Busan Gwangalli", bs:"Busan", today:"Hết hạn hôm nay" };
+    else if (lg === "es") loc = { sy:"Suyeong-gu", bs_sy:"Busan Suyeong-gu", gwang:"Busan Gwangalli", bs:"Busan", today:"Termina hoy" };
+    else loc = { sy:"Suyeong-gu", bs_sy:"Busan Suyeong-gu", gwang:"Busan Gwangalli", bs:"Busan", today:"Ends today" };
+    var region = /수영구/.test(all) ? (/부산/.test(all) ? loc.bs_sy : loc.sy)
+      : (/광안/.test(all) ? loc.gwang : (/부산/.test(all) ? loc.bs : ""));
+    var dday = /오늘|마감|한정|선착/.test(c.price + " " + c.tagline) ? loc.today : "";
     var parts = [];
     if (mTxt && base.indexOf(mTxt) < 0) parts.push(mTxt);
     if (region && base.indexOf(region.split(" ").pop()) < 0) parts.push(region);
@@ -8785,20 +9157,21 @@
     var head = c.tagline ? c.tagline + "\n" : "";
     if (c.price) head += c.price + "\n";
     var body = [];
+    var which = state.mode === "long" ? L.whichLong : L.whichShort;
     if (ch.kind === "blog"){
-      body.push("[제목] " + c.title);
+      body.push(L.titleTag + " " + c.title);
       body.push("");
-      body.push("[도입 요약] " + (c.intro || (c.topic + " 이야기를 " + c.total + "초 영상으로 정리했습니다.")));
+      body.push(L.introTag + " " + (c.intro || pkgFmt(L.blogIntroTpl, { topic:c.topic, sec:c.total })));
       body.push("");
-      body.push("[이미지 캡션]");
+      body.push(L.capTag);
       c.subs.forEach(function(t, i){ body.push("  " + (i + 1) + ". " + t); });
       body.push("");
-      body.push("[본문 첫 문단] " + head.replace(/\n/g, " ") + (c.intro ? " " + c.intro : "") + " " + c.which + " " + c.total + "초, " + c.n + "장면으로 담았습니다.");
+      body.push(L.bodyTag + " " + head.replace(/\n/g, " ") + (c.intro ? " " + c.intro : "") + pkgFmt(L.blogTailTpl, { which:which, sec:c.total, n:c.n }));
       body.push("");
       body.push(L.cta);
       body.push(L.ai);
-      if (aff) body.push("[대가성 문구] " + L.aff + " " + affLink);
-      body.push("[" + L.src + "] " + (url || "(원문 URL을 넣어 주세요)"));
+      if (aff) body.push(L.affTag + " " + L.aff + " " + affLink);
+      body.push("[" + L.src + "] " + (url || L.urlNote));
       body.push(L.linkNote);
       body.push("");
       body.push(tags.join(" "));
@@ -8807,7 +9180,7 @@
       body.push("");
       body.push(L.cta);
       body.push(L.ai);
-      body.push(L.src + ": " + (url || "(원문 URL을 넣어 주세요)"));
+      body.push(L.src + ": " + (url || L.urlNote));
       if (aff) body.push(L.aff + " " + affLink);
       body.push("");
       body.push(tags.join(" "));
@@ -8816,7 +9189,7 @@
       body.push("");
       body.push(L.cta);
       body.push(L.ai);
-      body.push(L.src + ": " + (url || "(원문 URL을 넣어 주세요)"));
+      body.push(L.src + ": " + (url || L.urlNote));
       if (aff) body.push(L.aff + " " + affLink);
       body.push("");
       body.push(tags.join(" "));
@@ -8825,13 +9198,14 @@
     var pinned = shortsCh ? L.pinShort : L.pinLong;
     var custom = PKG.custom[lang] || {};
     var out = {
-      lang: lang, langName: PKG_LANG_NAME[lang], channel: PKG.channel, channelName: ch.name,
-      title: custom.title != null ? custom.title : (ch.kind === "blog" ? pkgBlogTitle(c) : c.title),
+      lang: lang, langName: PKG_LANG_NAME[lang], channel: PKG.channel, channelName: pkgChannelNameFor(PKG.channel, lang),
+      title: custom.title != null ? custom.title : (ch.kind === "blog" ? pkgBlogTitle(c, lang) : c.title),
       desc: custom.desc != null ? custom.desc : body.join("\n").replace(/^\s*\n/, ""),
       pinned: custom.pinned != null ? custom.pinned : pinned,
       tags: tags, affiliate: aff, affiliateNote: (aff ? L.aff : ""),
       utm: !!PKG.utm, sourceUrl: url, ai: L.ai,
-      srt: lang + ".srt", fileName: pkgFileBase(lang)
+      /* v3.6 — 파일명은 문안 언어가 아니라 실제 영상·음성 언어(videoLang) 기준 */
+      srt: lang + ".srt", fileName: pkgFileBase(videoLang())
     };
     return out;
   }
@@ -8849,27 +9223,31 @@
     var aiOk = cur.desc.indexOf(cur.ai) >= 0;
     var channelOk = ch.kind === "video" ? (titleLen <= ch.titleMax && tagsOk && aiOk)
       : (cur.desc.indexOf(cur.affiliateNote || "대가성") >= 0 || cur.desc.indexOf("제휴") >= 0 || (cur.affiliate ? cur.desc.indexOf(cur.affiliateNote) >= 0 : true));
+    var T = function(k, v){ return pkgT(k, v); };
+    var chLabel = pkgChannelNameFor(PKG.channel, PKG.lang);
+    var zhItems = zh.join(", "), bannedItems = banned.join(", ");
     var checks = [
-      { key:"zh", label:"중국어 배포 없음", ok: zh.length === 0, note: zh.length ? ("발견: " + zh.join(", ")) : "5개 언어 고정 · 중국 채널 없음" },
-      { key:"split", label:"공공/수익 분리 · 금지어 0건", ok: (banned.length === 0) && (!PKG.publicnuri || !PKG.affiliate), note: banned.length ? ("금지어: " + banned.join(", ")) : (PKG.publicnuri ? "공공누리 제4유형 — 제휴 링크 자동 꺼짐" : "제휴 링크 " + (PKG.affiliate ? "사용" : "미사용")) },
-      { key:"channel", label:"채널별 필수 요소", ok: !!channelOk, note: ch.name + " · 제목 " + titleLen + "/" + ch.titleMax + "자 · 태그 " + cur.tags.length + "개" + (aiOk ? " · AI 표시 있음" : " · AI 표시 없음") },
-      { key:"source", label:"원문 URL · 금액·날짜·숫자 2회 대조", ok: pkgValidUrl(PKG.srcUrl) && PKG.verified, note: pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "대조 완료" : "대조 체크가 필요합니다") : "원문 URL을 넣어 주세요" },
-      { key:"copy", label:"언어별 복사 · 파일명 규격", ok: all.every(function(x){ return /_\d+x\d+_(480|1080)p_(ko|en|ja|vi|es)$/.test(x.fileName); }), note: "예: " + cur.fileName + ".webm" }
+      { key:"zh", label:T("zhLabel"), ok: zh.length === 0, note: zh.length ? T("zhFound", { items:zhItems }) : T("zhOk") },
+      { key:"split", label:T("splitLabel"), ok: (banned.length === 0) && (!PKG.publicnuri || !PKG.affiliate), note: banned.length ? T("splitBanned", { items:bannedItems }) : (PKG.publicnuri ? T("splitPublicnuri") : (PKG.affiliate ? T("splitAffOn") : T("splitAffOff"))) },
+      { key:"channel", label:T("chLabel"), ok: !!channelOk, note: T("chNote", { channel:chLabel, len:titleLen, max:ch.titleMax, tags:cur.tags.length, ai:(aiOk ? T("chAiOn") : T("chAiOff")) }) },
+      { key:"source", label:T("srcLabel"), ok: pkgValidUrl(PKG.srcUrl) && PKG.verified, note: pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? T("srcDone") : T("srcNeedToggle")) : T("srcMissing") },
+      { key:"copy", label:T("copyLabel"), ok: all.every(function(x){ return /_\d+x\d+_(480|1080)p_(ko|en|ja|vi|es)$/.test(x.fileName); }), note: T("copyNote", { file:cur.fileName }) }
     ];
     var warns = [];
-    if (banned.length) warns.push("금지어가 있습니다: " + banned.join(", ") + " — 표현을 바꿔 주세요.");
-    if (PKG.publicnuri && PKG.affiliate) warns.push("공공누리 제4유형 자료에는 제휴 링크를 넣을 수 없어 자동으로 꺼집니다.");
-    if (!pkgValidUrl(PKG.srcUrl)) warns.push("원문 URL이 비어 있거나 형식이 맞지 않습니다.");
-    if (!PKG.verified) warns.push("금액·날짜·숫자를 2회 이상 대조했는지 확인해 주세요.");
-    if (ch.kind === "video" && titleLen > ch.titleMax) warns.push("제목이 " + ch.titleMax + "자를 넘습니다(" + titleLen + "자).");
-    if (!tagsOk) warns.push("해시태그는 3~5개로 맞춰 주세요(지금 " + cur.tags.length + "개).");
-    if (zh.length) warns.push("중국어 표현이 들어 있습니다: " + zh.join(", ") + " — 중국어는 배포하지 않습니다.");
+    if (banned.length) warns.push(T("warnBanned", { items:bannedItems }));
+    if (PKG.publicnuri && PKG.affiliate) warns.push(T("warnPublicnuri"));
+    if (!pkgValidUrl(PKG.srcUrl)) warns.push(T("warnUrl"));
+    if (!PKG.verified) warns.push(T("warnVerified"));
+    if (ch.kind === "video" && titleLen > ch.titleMax) warns.push(T("warnTitle", { max:ch.titleMax, len:titleLen }));
+    if (!tagsOk) warns.push(T("warnTags", { n:cur.tags.length }));
+    if (zh.length) warns.push(T("warnZh", { items:zhItems }));
     return { checks: checks, warns: warns, okCount: checks.filter(function(c){ return c.ok; }).length, total: checks.length };
   }
   function pkgCurrent(){ return pkgBuildFor(PKG.lang); }
   function pkgTextBlock(x){
+    var L = PKG_L10N[x.lang] || PKG_L10N.ko;
     return "== " + x.langName + " (" + x.lang + ") · " + x.channelName + " ==\n"
-      + "[제목] " + x.title + "\n\n" + x.desc + "\n\n[고정댓글] " + x.pinned + "\n[자막] " + x.srt + "\n[파일명] " + x.fileName;
+      + L.titleTag + " " + x.title + "\n\n" + x.desc + "\n\n" + L.pinTag + " " + x.pinned + "\n" + L.srtTag + " " + x.srt + "\n" + L.fileTag + " " + x.fileName;
   }
   /* ══ v3.2.1 — 1단계 비율 ↔ 6단계 채널 연동 ══
      비율을 16:9 로 고르면 유튜브 롱폼, 9:16 이면 유튜브 쇼츠가 기본값이 된다.
@@ -8890,16 +9268,15 @@
     return true;
   }
   function pkgChannelName(v){
-    var ch = PKG_CHANNELS[v];
-    return ch ? ch.name : String(v || "");
+    return pkgChannelNameFor(v, PKG.lang);
   }
   function pkgChannelNoteText(){
-    if (PKG.channelAuto === false) return "6단계에서 직접 고른 채널입니다 — 영상 비율을 바꾸어도 이 채널을 그대로 씁니다.";
+    if (PKG.channelAuto === false) return pkgT("chNoteManual");
     var c = pkgChannelForRatio(state.ratio);
     /* v3.4 (P3) — 1:1 은 자동으로 바뀌는 채널이 없다. 선택기에 남아 있는 채널 이름을 그대로 불러
        ‘선택기 표기’와 ‘안내문’이 어긋나 보이지 않게 한다(비율 표기는 채널 라벨 옆 ‘영상 1:1’ 칩에만). */
-    if (!c) return "1:1 비율은 채널이 따로 없습니다 — 지금 고른 ‘" + pkgChannelName(PKG.channel) + "’ 그대로 씁니다. 채널을 직접 고르면 그대로 유지합니다.";
-    return "영상 비율 " + state.ratio + "에 맞춰 자동 선택됩니다 — 채널을 직접 바꾸면 그대로 유지합니다.";
+    if (!c) return pkgT("chNoteNoChannel", { channel: pkgChannelName(PKG.channel) });
+    return pkgT("chNoteAuto", { ratio: state.ratio });
   }
   function renderPkgSafe(){ try { renderPkg(); } catch (e){} }
   var PKG_LIVE_T = null;
@@ -8909,18 +9286,19 @@
     PKG_LIVE_T = setTimeout(function(){ PKG_LIVE_T = null; renderPkgSafe(); }, 150);
   }
   function renderPkg(){
+    pkgApplyLang();               /* v3.6 — 선택한 배포 언어로 패널의 고정 문구를 먼저 바꾼다 */
     var y = $("#pkgYt"), ti = $("#pkgTitle"), pin = $("#pkgPinned"), b = $("#pkgBadge");
     var cur = pkgCurrent(), ck = pkgCheck();
     if (ti && document.activeElement !== ti) ti.value = cur.title;
     if (y && document.activeElement !== y) y.value = cur.desc;
     if (pin && document.activeElement !== pin) pin.value = cur.pinned;
-    setText("pkgBadge", cur.lang + " · " + PKG_LANG_NAME[cur.lang]);
+    setText("pkgBadge", cur.lang + " · " + pkgLangName(cur.lang));
     setText("pkgLangCnt", (PKG_LANGS.indexOf(cur.lang) + 1) + " / " + PKG_LANGS.length);
-    setText("pkgTitleCnt", cur.title.length + "자");
+    setText("pkgTitleCnt", pkgT("titleCnt", { n: cur.title.length }));
     setText("pkgCheckCnt", ck.okCount + " / " + ck.total);
     setText("pkgChannelNote", pkgChannelNoteText());
-    setText("pkgChannelRatio", "영상 " + state.ratio);
-    setText("srcUrlState", pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? "확인됨" : "대조 필요") : "필수");
+    setText("pkgChannelRatio", pkgT("videoRatio", { ratio: state.ratio }));
+    setText("srcUrlState", pkgValidUrl(PKG.srcUrl) ? (PKG.verified ? pkgT("srcChecked") : pkgT("srcNeedCheck")) : pkgT("srcRequired"));
     var f = $("#pkgFileName"); if (f) f.textContent = cur.fileName + ".webm";
     var host = $("#pkgCheck");
     if (host){
@@ -8943,8 +9321,8 @@
     }
     var an = $("#affNote");
     if (an) an.innerHTML = PKG.publicnuri
-      ? "공공누리 제4유형이 켜져 있어 <b>제휴 링크는 꺼졌습니다</b> — 공공 자료와 수익 링크를 섞지 않습니다."
-      : (PKG.affiliate ? "제휴 링크가 <b>켜져 있습니다</b> — 대가성 문구가 문안에 들어갑니다." : "공공누리 제4유형을 켜면 제휴 링크가 <b>자동으로 꺼집니다</b> — 공공 자료와 수익 링크를 섞지 않습니다.");
+      ? pkgT("affNotePublic")
+      : (PKG.affiliate ? pkgT("affNoteOn") : pkgT("affNoteOff"));
     DRVU.pkg = { lang: cur.lang, title: cur.title, desc: cur.desc, yt: cur.desc, wp: cur.desc, tags: cur.tags, fileName: cur.fileName, all: pkgAll() };
     PKG.lastBuild = cur;
     return ck;
@@ -8975,7 +9353,7 @@
   }
   function pkgCopyAll(){
     var txt = pkgAll().map(pkgTextBlock).join("\n\n");
-    copyText(txt, "5개 언어 배포 문안");
+    copyText(txt, pkgT("copyAllLabel"));
   }
   function bindPkgUI(){
     $all("#langSeg button").forEach(function(b){
@@ -9008,30 +9386,30 @@
     if (!IS_TEAM) PKG.utm = false;
     var af = $("#swAffiliate");
     if (af) af.addEventListener("change", function(){
-      if (PKG.publicnuri){ af.checked = false; PKG.affiliate = false; toast("공공누리 제4유형이 켜져 있어 제휴 링크는 쓸 수 없습니다."); renderPkg(); return; }
+      if (PKG.publicnuri){ af.checked = false; PKG.affiliate = false; toast(pkgT("toastAffBlocked")); renderPkg(); return; }
       PKG.affiliate = !!af.checked; pkgSaveSettings(); renderPkg();
     });
     var ti = $("#pkgTitle");
-    if (ti) ti.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.title = ti.value; pkgSaveSettings(); setText("pkgTitleCnt", ti.value.length + "자"); pkgLiveUpdate(); });
+    if (ti) ti.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.title = ti.value; pkgSaveSettings(); setText("pkgTitleCnt", pkgT("titleCnt", { n: ti.value.length })); pkgLiveUpdate(); });
     var y = $("#pkgYt");
     if (y) y.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.desc = y.value; pkgSaveSettings(); pkgLiveUpdate(); });
     var pin = $("#pkgPinned");
     if (pin) pin.addEventListener("input", function(){ var c = PKG.custom[PKG.lang] || (PKG.custom[PKG.lang] = {}); c.pinned = pin.value; pkgSaveSettings(); pkgLiveUpdate(); });
     var yc = $("#pkgYtCopy");
-    if (yc) yc.addEventListener("click", function(){ copyText(pkgTextBlock(pkgCurrent()), PKG_LANG_NAME[PKG.lang] + " 문안"); });
+    if (yc) yc.addEventListener("click", function(){ copyText(pkgTextBlock(pkgCurrent()), pkgT("copyOneLabel", { lang: pkgLangName(PKG.lang) })); });
     var ac = $("#pkgAllCopy");
     if (ac) ac.addEventListener("click", pkgCopyAll);
     var rf = $("#pkgRefreshBtn");
     if (rf) rf.addEventListener("click", function(){
       PKG.custom = {}; pkgSaveSettings(); renderPkg();
-      toast("문안을 다시 만들었습니다 — 5개 언어 모두 새로 만들었습니다.");
+      toast(pkgT("toastRebuilt"));
     });
     pkgSyncInputs();
   }
   function copyText(txt, label){
     txt = String(txt || "");
-    if (!txt){ toast("복사할 문안이 없습니다 — [문안 다시 만들기]를 먼저 눌러 주세요."); return; }
-    var ok = function(){ toast(label + " 복사했습니다 — 붙여넣기 하세요."); };
+    if (!txt){ toast(pkgT("copyEmpty")); return; }
+    var ok = function(){ toast(pkgT("copied", { label: label })); };
     var fallback = function(){
       try {
         var ta = document.createElement("textarea");
@@ -9043,8 +9421,8 @@
         var done = document.execCommand && document.execCommand("copy");
         ta.parentNode.removeChild(ta);
         if (done) ok();
-        else toast("이 브라우저가 자동 복사를 막았습니다 — 문안을 길게 눌러 직접 복사해 주세요.");
-      } catch (e){ toast("복사하지 못했습니다 — 문안을 길게 눌러 직접 복사해 주세요."); }
+        else toast(pkgT("copyBlocked"));
+      } catch (e){ toast(pkgT("copyFailed")); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(ok, fallback);
@@ -9121,10 +9499,48 @@
       return null;
     });
   }
+  /* v3.6 — 공개 모드 드라이브 저장: 루트에 낚개로 흔어지지 않도록 전용 폴더 ‘AiKingDom_완성작’을 자동 생성/재사용한다.
+     (팀 모드의 팀 폴더는 기존 금고 경로 그대로 — 여기서는 ‘내 드라이브’ 선택 시에만 공개 모드에서 씀) */
+  var PUBLIC_FOLDER_NAME = "AiKingDom_완성작";
+  function driveCreateFolder(token, name, parentId){
+    var meta = { name: name, mimeType: "application/vnd.google-apps.folder" };
+    if (parentId) meta.parents = [parentId];
+    return fetch("https://www.googleapis.com/drive/v3/files?fields=" + encodeURIComponent("id,name,webViewLink"), {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json; charset=UTF-8" },
+      body: JSON.stringify(meta)
+    }).then(function(r){
+      if (r.status === 401){ driveDropToken(); var e = new Error("auth"); e.auth = true; throw e; }
+      if (!r.ok) return r.text().then(function(txt){
+        var err = new Error("http-" + r.status); err.status = r.status; err.detail = String(txt || "").slice(0, 120); throw err;
+      });
+      return r.json();
+    }, function(){ var e = new Error("net"); e.net = true; throw e; });
+  }
+  function drvPublicFolder(token, refresh){
+    if (!refresh && DRVU.publicFolder && DRVU.publicFolder.id) return Promise.resolve(DRVU.publicFolder);
+    return driveFindFolder(token, PUBLIC_FOLDER_NAME).then(function(f){
+      if (f && f.id){ DRVU.publicFolder = { id:f.id, name:PUBLIC_FOLDER_NAME, reused:true }; return DRVU.publicFolder; }
+      return driveCreateFolder(token, PUBLIC_FOLDER_NAME).then(function(nf){
+        if (nf && nf.id){ DRVU.publicFolder = { id:nf.id, name:PUBLIC_FOLDER_NAME, created:true }; return DRVU.publicFolder; }
+        return null;
+      });
+    }).catch(function(e){
+      if (e && e.auth) throw e;
+      return null;
+    });
+  }
   function drvTarget(token){
     var sel = $("#drvWhere");
     var mode = (sel && sel.value) || "team";
-    if (mode === "root") return Promise.resolve({ id:"", label:"내 드라이브 루트" });
+    if (mode === "root"){
+      if (IS_TEAM) return Promise.resolve({ id:"", label:"내 드라이브 루트" });
+      /* v3.6 — 공개 모드: 전용 폴더 자동 생성/재사용, 폴 생성 실패 시에만 루트로 내려간다 */
+      return drvPublicFolder(token).then(function(pf){
+        if (pf && pf.id) return { id:pf.id, label:"내 Google 드라이브 › " + pf.name, folder:true, created:!!pf.created, reused:!!pf.reused, want:pf.name };
+        return { id:"", label:"내 Google 드라이브 루트", missing:true, folderFailed:true, want:PUBLIC_FOLDER_NAME };
+      });
+    }
     var team = state.team, name = FOOT_DRIVE[team], known = DRVU.folders[team];
     if (known) return Promise.resolve({ id:known, label:name, known:true });
     return driveFindFolder(token, name).then(function(f){
@@ -9137,12 +9553,17 @@
      · 세션을 열고(Location) 8MB 조각을 차례로 PUT — 조각이 끊기면 그 자리에서 다시 보내고,
        조각을 4번 실패하면 세션을 새로 열어 처음부터 다시 올린다(최대 3번).
      · 외부 라이브러리 0 — Drive 공식 resumable 프로토콜만 쓴다. */
-  function driveUploadResumable(token, job, parentId){
+  function driveUploadResumable(token, job, parentId, onProgress){
     var CHUNK = 8 * 1024 * 1024;      /* 256KB 배수 */
     var blob = job.blob, total = blob.size;
+    var totalChunks = Math.max(1, Math.ceil(total / CHUNK));
     var meta = { name: job.name, mimeType: job.mime };
     if (parentId) meta.parents = [parentId];
     var api = "https://www.googleapis.com/upload/drive/v3/files";
+    function progress(doneBytes, doneChunks){
+      if (typeof onProgress !== "function") return;
+      try { onProgress(Math.max(0, Math.min(1, doneBytes / total)), Math.min(totalChunks, doneChunks), totalChunks); } catch (e){}
+    }
     function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
     function startSession(){
       return fetch(api + "?uploadType=resumable&fields=" + encodeURIComponent("id,name,size,webViewLink"), {
@@ -9185,14 +9606,17 @@
     }
     function pump(uri){
       var offset = 0, fails = 0;
+      progress(0, 0);
       function step(){
         if (offset >= total) return Promise.resolve(null);
         var end = Math.min(total, offset + CHUNK);
         return putChunk(uri, offset, end).then(function(res){
           fails = 0;
-          if (res.done) return res.file;
+          if (res.done){ progress(total, totalChunks); return res.file; }
           var m = res.range ? /(\d+)\s*$/.exec(res.range) : null;
           offset = m ? Math.max(offset, Number(m[1]) + 1) : end;
+          /* v3.6 — 8MB 조각을 한 장 올린 뒤마다 진행률(%)을 알린다 */
+          progress(offset, Math.min(totalChunks, Math.ceil(offset / CHUNK)));
           return step();
         }, function(err){
           if (err && err.auth) throw err;
@@ -9214,10 +9638,10 @@
     }
     return run(0).then(function(f){ return f || {}; });
   }
-  function driveUploadOne(token, job, parentId){
-    /* v3.5 — 8MB 를 넘으면 이어올리기, 작으면 기존 한 번에 올리기 */
+  function driveUploadOne(token, job, parentId, onProgress){
+    /* v3.5 — 8MB 를 넘으면 이어올리기, 작으면 기존 한 번에 올리기 · v3.6 — 진행률 콜백 */
     if (job && job.blob && job.blob.size > 8 * 1024 * 1024){
-      return driveUploadResumable(token, job, parentId).catch(function(e){
+      return driveUploadResumable(token, job, parentId, onProgress).catch(function(e){
         if (e && e.auth) throw e;
         if (e && e.noResume) return driveUploadOneMultipart(token, job, parentId);
         throw e;
@@ -9272,9 +9696,9 @@
     var token = DRIVE.token;
     drvSetStatus("올릴 파일을 준비하는 중…", "wait");
     buildPosterBlob().then(function(pb){
-      var jobs = [], base = finishBaseName();
+      var jobs = [], base = videoBaseName();   /* v3.6 — 해상도가 이미 들어간 영상 기준 이름(중복 접미사 없음) */
       if (LAST.video) jobs.push({ kind:"영상", blob:LAST.video, mime:LAST.videoType || "video/webm",
-        name: base + (LAST.videoMode === "final" ? "_1080p" : "_480p") + (isMp4(LAST.videoType) ? ".mp4" : ".webm") });
+        name: base + (isMp4(LAST.videoType) ? ".mp4" : ".webm") });
       var srt = buildSRT();
       if (String(srt).trim()) jobs.push({ kind:"자막", blob:new Blob(["\ufeff" + srt], { type:"text/plain;charset=utf-8" }), mime:"text/plain", name: base + ".srt" });
       if (pb) jobs.push({ kind:"포스터", blob:pb, mime:"image/png", name: base + "_poster.png" });
@@ -9288,23 +9712,34 @@
       return drvTarget(token).then(function(target){
         var parent = target.id;
         drvSetStatus("올리는 중 — " + target.label + (jobs.length ? " · " + jobs.length + "개 파일" : ""), "wait");
-        if (target.missing) drvItemRow("note", "‘" + escHtml(target.want || "") + "’ 폴더를 찾지 못해 <b>내 드라이브 루트</b>에 올립니다.", "");
+        if (target.created) drvItemRow("note", "새 폴더 ‘" + escHtml(target.want || PUBLIC_FOLDER_NAME) + "’를 만들어 그 안에 저장합니다.", "");
+        if (target.missing) drvItemRow("note", target.folderFailed
+          ? ("‘" + escHtml(target.want || PUBLIC_FOLDER_NAME) + "’ 폴더를 만들지 못해 <b>내 드라이브 루트</b>에 올립니다.")
+          : ("‘" + escHtml(target.want || "") + "’ 폴더를 찾지 못해 <b>내 드라이브 루트</b>에 올립니다."), "");
+        var rootNote = IS_TEAM ? "팀 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다"
+                              : "‘" + escHtml(PUBLIC_FOLDER_NAME) + "’ 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다";
         var chain = Promise.resolve();
         jobs.forEach(function(job, k){
           chain = chain.then(function(){
             drvSetStatus("올리는 중 (" + (k + 1) + "/" + jobs.length + ") — " + job.kind, "wait");
-            return driveUploadOne(token, job, parent).catch(function(e){
+            /* v3.6 — 8MB 조각 이어올리기 중 진행률(%) — 예: 올리는 중 (1/3) — 38% · 영상 · 조각 1/4 */
+            var onProg = function(frac, doneChunks, totalChunks){
+              var pct = Math.max(0, Math.min(100, Math.round(frac * 100)));
+              var chunkTxt = (totalChunks > 1) ? (" · 조각 " + Math.max(1, doneChunks) + "/" + totalChunks) : "";
+              drvSetStatus("올리는 중 (" + (k + 1) + "/" + jobs.length + ") — " + pct + "% · " + job.kind + chunkTxt, "wait");
+            };
+            return driveUploadOne(token, job, parent, onProg).catch(function(e){
               if (e && e.auth) throw e;
               if (e && e.net) throw e;
-              /* 팀 폴더에 쓸 권한이 없으면(403·404) 루트에 다시 올린다 */
+              /* 팀 폴더(또는 전용 폴더)에 쓸 권한이 없으면(403·404) 루트에 다시 올린다 */
               if (parent && (e.status === 403 || e.status === 404)){
-                return driveUploadOne(token, job, "").then(function(f){ if (f) f.__root = true; return f; });
+                return driveUploadOne(token, job, "", onProg).then(function(f){ if (f) f.__root = true; return f; });
               }
               throw e;
             }).then(function(f){
               if (!f) return;
               var link = f.webViewLink ? ' · <a href="' + escHtml(f.webViewLink) + '" target="_blank" rel="noopener">파일 열기 ↗</a>' : "";
-              driveUploadRemember(job.kind, f, link, f.__root ? "팀 폴더 쓰기 권한이 없어 <b>내 드라이브 루트</b>에 올렸습니다" : "");
+              driveUploadRemember(job.kind, f, link, f.__root ? rootNote : "");
             });
           });
         });
@@ -9448,7 +9883,7 @@
   /* 검증·외부 확인용 요약 API (읽기 중심) */
   window.AK_ALL = {
     version: VERSION,
-    patch: "3.5",          /* v3.5 — P1 수리: 오프라인 오디오 · 고정 30fps 인코딩 · 레고 컷 seek 고정 */
+    patch: "3.6",          /* v3.6 — P2 보완: 진행률(%) · 파일명 · 전용 폴더 · 새 프로젝트 초기화 · 5개국어 UI · 대본 보호 */
     info: function(){
       return {
         version: VERSION, step: state.step, ratio: state.ratio,
