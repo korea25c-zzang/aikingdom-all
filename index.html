@@ -9132,7 +9132,100 @@
       return { id:"", label:"내 드라이브 루트", missing:true, want:name };
     });
   }
+  /* v3.5 — 큰 파일 드라이브 이어올리기(Resumable upload)
+     · 1080p 30fps 롱폼 저장본은 100MB를 넘어 기존 ‘한 번에 올리기(multipart)’가 중간에 끊겼다(142MB 실측 실패).
+     · 세션을 열고(Location) 8MB 조각을 차례로 PUT — 조각이 끊기면 그 자리에서 다시 보내고,
+       조각을 4번 실패하면 세션을 새로 열어 처음부터 다시 올린다(최대 3번).
+     · 외부 라이브러리 0 — Drive 공식 resumable 프로토콜만 쓴다. */
+  function driveUploadResumable(token, job, parentId){
+    var CHUNK = 8 * 1024 * 1024;      /* 256KB 배수 */
+    var blob = job.blob, total = blob.size;
+    var meta = { name: job.name, mimeType: job.mime };
+    if (parentId) meta.parents = [parentId];
+    var api = "https://www.googleapis.com/upload/drive/v3/files";
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    function startSession(){
+      return fetch(api + "?uploadType=resumable&fields=" + encodeURIComponent("id,name,size,webViewLink"), {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json; charset=UTF-8",
+          "X-Upload-Content-Type": job.mime,
+          "X-Upload-Content-Length": String(total)
+        },
+        body: JSON.stringify(meta)
+      }).then(function(r){
+        if (r.status === 401){ driveDropToken(); var e = new Error("auth"); e.auth = true; throw e; }
+        if (!r.ok) return r.text().then(function(txt){
+          var err = new Error("http-" + r.status); err.status = r.status; err.detail = txt.slice(0, 160); throw err;
+        });
+        var loc = r.headers.get("Location") || r.headers.get("location") || "";
+        if (!loc){ var e2 = new Error("no-location"); e2.noResume = true; throw e2; }
+        return loc;
+      }, function(){ var e = new Error("net"); e.net = true; throw e; });
+    }
+    function putChunk(uri, start, end){
+      return fetch(uri, {
+        method: "PUT",
+        headers: { "Content-Range": "bytes " + start + "-" + (end - 1) + "/" + total },
+        body: blob.slice(start, end)
+      }).then(function(r){
+        if (r.status === 308) return { done: false, range: r.headers.get("Range") || r.headers.get("range") || "" };
+        if (r.status === 200 || r.status === 201) return r.json().then(function(j){ return { done: true, file: j }; });
+        if (r.status === 401){ driveDropToken(); var e = new Error("auth"); e.auth = true; throw e; }
+        return r.text().then(function(txt){
+          var err = new Error("http-" + r.status);
+          err.status = r.status;
+          err.detail = txt.slice(0, 120);
+          err.restart = (r.status === 400 || r.status === 404 || r.status === 410);
+          err.net = (r.status >= 500 || r.status === 429);
+          throw err;
+        });
+      }, function(){ var e = new Error("net"); e.net = true; throw e; });
+    }
+    function pump(uri){
+      var offset = 0, fails = 0;
+      function step(){
+        if (offset >= total) return Promise.resolve(null);
+        var end = Math.min(total, offset + CHUNK);
+        return putChunk(uri, offset, end).then(function(res){
+          fails = 0;
+          if (res.done) return res.file;
+          var m = res.range ? /(\d+)\s*$/.exec(res.range) : null;
+          offset = m ? Math.max(offset, Number(m[1]) + 1) : end;
+          return step();
+        }, function(err){
+          if (err && err.auth) throw err;
+          if (err && err.restart) throw err;
+          fails++;
+          if (fails >= 4){ var e3 = new Error("chunk-fail"); e3.net = true; throw e3; }
+          return wait(800 * fails).then(step);
+        });
+      }
+      return step();
+    }
+    function run(restarts){
+      return startSession().then(pump).catch(function(err){
+        if (err && err.auth) throw err;
+        if (err && err.noResume) throw err;
+        if (restarts < 3){ return wait(1200).then(function(){ return run(restarts + 1); }); }
+        throw err;
+      });
+    }
+    return run(0).then(function(f){ return f || {}; });
+  }
   function driveUploadOne(token, job, parentId){
+    /* v3.5 — 8MB 를 넘으면 이어올리기, 작으면 기존 한 번에 올리기 */
+    if (job && job.blob && job.blob.size > 8 * 1024 * 1024){
+      return driveUploadResumable(token, job, parentId).catch(function(e){
+        if (e && e.auth) throw e;
+        if (e && e.noResume) return driveUploadOneMultipart(token, job, parentId);
+        throw e;
+      });
+    }
+    return driveUploadOneMultipart(token, job, parentId);
+  }
+  function driveUploadOneMultipart(token, job, parentId){
     var boundary = "ak" + Date.now().toString(36) + Math.random().toString(36).slice(2);
     var meta = { name: job.name, mimeType: job.mime };
     if (parentId) meta.parents = [parentId];
